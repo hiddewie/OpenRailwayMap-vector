@@ -1,128 +1,117 @@
 # Setup
 
+Everything is built and run with [Nix](https://nixos.org/download/), with flakes enabled (`experimental-features = nix-command flakes` in `nix.conf`). How the Nix code fits together is described in [`nix/README.md`](nix/README.md), which also covers deployment.
+
 ## Fetching data
 
-Download an OpenStreetMap data file, for example from https://download.geofabrik.de/europe.html. Store the file as `data/data.osm.pbf` (you can customize the filename with `OSM2PGSQL_DATAFILE`).
+The development setup downloads its OpenStreetMap data itself, from the URL set in `services.openrailwaymap.osmDownloadUrl` in [`nix/example-host.nix`](nix/example-host.nix), for example an extract from https://download.geofabrik.de/. To use a file you already have instead, set `services.openrailwaymap.osmFile` to its path.
 
 ## Development
 
-Ensure [Docker](https://docs.docker.com/engine/install/) or [Podman](https://podman.io/docs/installation) is installed. In case of Podman, see the Podman specific instructions below.
+The development setup is the example host in `nix/example-host.nix`: the database, the data import, the tile server Martin, the API and the web server (nginx), as a NixOS system in a container on your machine. The import can take a few minutes, depending on the amount of data.
 
-Ensure you are authenticated to the Github Package registry:
+### On NixOS
+
+Make sure that `boot.enableContainers = true;` is set in the host's NixOS configuration (it provides the `nixos-container` command). Then:
 ```shell
-echo "$GITHUB_TOKEN" | docker login ghcr.io -u USERNAME --password-stdin
+sudo nixos-container create orm --flake .#container-x86_64-linux
+sudo nixos-container start orm
+sudo nixos-container show-ip orm
 ```
-with `USERNAME` replaced with your Github username and your personal Github token stored in the environment variable `GITHUB_TOKEN`.
+The OpenRailwayMap is now available on port 8000 of that address. On an ARM machine, use `.#container-aarch64-linux` instead.
 
-Start the services with:
+After changing anything, apply the changes with:
 ```shell
-docker compose up --build --watch db import martin proxy api
+sudo nixos-container update orm --flake .#container-x86_64-linux
 ```
 
-The command will start the database (service `db`), run the data import (service `import`), start the tile server Martin (service `martin`), start the API (service `api`) and the web server (service `proxy`). The import can take a few minutes depending on the amount of data to be imported.
+Follow the import with `sudo nixos-container run orm -- journalctl -fu openrailwaymap-import`.
 
-Docker Compose will automatically rebuild and restart the `martin` and `proxy` containers if relevant files are modified.
+### On other Linux distributions
 
-The OpenRailwayMap is now available on http://localhost:8000.
+With systemd and Nix installed, the same system runs directly under `systemd-nspawn`, sharing the host's Nix store:
+```shell
+sudo nix run .#nixosConfigurations.container-x86_64-linux.config.system.build.nspawn
+```
+The container's root filesystem is created in `./nixos-root`. The host gets a bridge `br1` at 192.168.1.254 and the container is 192.168.1.1, so the OpenRailwayMap is available on http://192.168.1.1:8000. The container has no route to the internet by default, so either NAT `br1` on the host, or use `osmFile` with a local extract (see above).
+
+### Rebuilding on changes
+
+[watchexec](https://watchexec.github.io/) can apply every change as it is saved:
+```shell
+nix run nixpkgs#watchexec -- --watch api --watch features --watch import --watch martin --watch proxy --watch nix \
+  sudo nixos-container update orm --flake .#container-x86_64-linux
+```
+Only what a change affects is rebuilt and restarted, for example the web server for a change in `proxy/`, or Martin for a change in `martin/`.
 
 ### Making changes
 
-If changes are made to features, the materialized views in the database have to be refreshed:
+If changes are made to features, the materialized views in the database have to be refreshed. In the container (`sudo nixos-container root-login orm`):
 ```shell
-docker compose run --no-deps --build --remove-orphans import refresh
+sudo -u openrailwaymap env ORM_DATA=/var/lib/openrailwaymap PGHOST=/run/postgresql orm-import refresh
 ```
 
 ### Updating the OSM data
 
-The OSM data file can be updated with:
+The container updates its OSM data daily, with a timer. To update it now:
 ```shell
-docker compose run --no-deps --build --remove-orphans import update
+sudo nixos-container run orm -- systemctl start openrailwaymap-update
 ```
-This command will request all updates in the region and process them into the OSM data file.
+This requests all updates in the region, processes them into the OSM data file, and imports the result.
 
-After updating the data, run a new import:
+### Running the pieces by hand
+
+The import, Martin and the API can also be run by hand, against any PostgreSQL with PostGIS, hstore and unaccent and the schema from `db/*.sql`:
 ```shell
-docker compose run --no-deps --build --remove-orphans import import
+nix develop                              # psql, osmium, osm2pgsql, hurl and:
+ORM_DATA=./data orm-import import        # also: update, refresh, filter
+DATABASE_URL=postgresql://... orm-martin # tiles on 127.0.0.1:3001 (MARTIN_LISTEN)
+POSTGRES_HOST=... orm-api                # API on 127.0.0.1:5002 (HOST, PORT)
 ```
 
 ### JOSM preset
 
-Download the generated JOSM preset on http://localhost:8000/preset.zip.
-
-### Enabling SSL
-
-SSL is supported by generating a trusted certificate, and installing it in the proxy.
-
-- [Install mkcert](https://github.com/FiloSottile/mkcert?tab=readme-ov-file)
-- Install the `mkcert` CA in the system:
-  ```shell
-  mkcert -install
-  ```
-- Restart your browser
-- Run `mkcert` to generate certificates for `localhost`:
-  ```shell
-  mkcert localhost
-  ```
-- Create a file `compose.override.yaml` with 
-  ```yaml
-  services:
-    proxy:
-      volumes:
-        - './localhost.pem:/etc/nginx/ssl/certificate.pem'
-        - './localhost-key.pem:/etc/nginx/ssl/key.pem'
-  ```
-- Restart the proxy with:
-  ```shell
-  docker compose up --build --watch proxy
-  ```
-
-The OpenRailwayMap is available on https://localhost, with SSL enabled and without browser warnings. 
-
-You can modify the TLS port 443 to port 8443 [in the Compose configuration](./compose.yaml), if you want the container to start without privileges, for example using Podman.
-
-### Podman
-
-Create a Docker context that uses Podman for building and running containers:
-```shell
-docker context create podman --docker host=unix://$XDG_RUNTIME_DIR/podman/podman.sock
-docker context use podman
-```
-
-This will let Docker (Compose) use the Podman daemon to build and run containers, rootless.
+Download the generated JOSM preset from the container, at `/preset.zip` on port 8000.
 
 ## Tests
 
+All the tests run with:
+```shell
+nix flake check
+```
+GitHub Actions runs the same. Each also runs on its own, as below.
+
 ### Import tests
 
-The import tests verify the correctness of the Lua import configuration.
-
-Run the tests with:
+The import tests verify the correctness of the Lua import configuration:
 ```shell
-docker compose run --rm --build import-test
+nix build .#checks.x86_64-linux.import-test
 ```
 
-If the process exists successfully, the tests have succeeded. If not, the assertion error will be displayed.
+### API and proxy tests
 
-### API tests
-
-API tests use [*hurl*](https://hurl.dev/docs/installation.html).
-
-The API tests depend on a fixed set of OpenStreetMap data found in `import/test/data/`. Copy the test data into `data/filtered/` and import with `OSM2PGSQL_DATAFILE=berlin.osm.pbf`.
-
-Run tests against the API:
+The API and proxy tests use [*hurl*](https://hurl.dev). They run in a NixOS container in the Nix build sandbox, which imports the fixed set of OpenStreetMap data in `import/test/data/`, and answers the API's Wikidata requests with the responses recorded in `nix/test/wikidata`:
 ```shell
-docker compose run --build --no-deps api-test
+nix build .#checks.x86_64-linux.container-test
 ```
 
-### Proxy tests
+The container needs Nix's user-namespace support. On NixOS, enable it with:
+```nix
+{
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" "auto-allocate-uids" "cgroups" ];
+    auto-allocate-uids = true;
+    use-cgroups = true;
+    system-features = [ "nixos-test" "benchmark" "big-parallel" "kvm" "uid-range" ];
+  };
+}
+```
+or put the same settings in `/etc/nix/nix.conf` and restart the Nix daemon. Without `uid-range`, Nix refuses to build the check (`required system features ... uid-range`).
 
-Proxy tests use [*hurl*](https://hurl.dev/docs/installation.html).
-
-The proxy tests depend on a fixed set of OpenStreetMap data found in `import/test/data/`. Copy the test data into `data/filtered/` and import with `OSM2PGSQL_DATAFILE=berlin.osm.pbf`.
-
-Run tests against the proxy:
+The suites can also be run against the development container, when it has imported the same data:
 ```shell
-docker compose run --build --no-deps proxy-test
+nix shell nixpkgs#hurl -c hurl --test --variable base_url=http://<container>:8000/api api/test/api.hurl
+nix shell nixpkgs#hurl -c hurl --test --variable base_url=http://<container>:8000 proxy/test/proxy.hurl
 ```
 
 ### UI tests
@@ -143,36 +132,23 @@ npx cypress open
 
 ### Feature tests
 
-The feature tests validate the contents of the `features` directory, by matching the files against the JSON schema specification.
-
-Run the feature tests with:
+The feature tests validate the contents of the `features` directory, by matching the files against the JSON schema specification:
 ```shell
-docker compose run --rm --build feature-test
+nix build .#checks.x86_64-linux.feature-test
 ```
 
-## Development
+### Formatting
 
-### Code generation
+`nix fmt` formats the Nix files, which `nix flake check` checks.
 
-The YAML files in the `features` directory are templated into SQL and Lua code.
+## Code generation
+
+The YAML files in the `features` directory are templated into SQL and Lua code, and the map styles.
 
 You can view the generated files:
 ```shell
-docker build --target build-signals --tag build-signals --file import/Dockerfile . \
-  && docker run --rm --entrypoint cat build-signals /build/signal_features.sql | less
-
-docker build --target build-operators --tag build-operators --file import/Dockerfile . \
-  && docker run --rm --entrypoint cat build-operators /build/operators.sql | less
-
-docker build --target build-lua --tag build-lua --file import/Dockerfile . \
-  && docker run --rm --entrypoint cat build-lua /build/tags.lua | less
-
-docker build --target build-styles --tag build-styles --file proxy.Dockerfile . \
-  && docker run --rm --entrypoint ls build-styles
-
-docker build --target build-styles --tag build-styles --file proxy.Dockerfile . \
-  && docker run --rm --entrypoint cat build-styles standard.json | jq . | less
-
-docker build --target build-features --tag build-features --file api.Dockerfile . \
-  && docker run --rm --entrypoint cat build-features features.json | jq . | less
+nix build .#generated
+ls result result/sql
+less result/tags.lua
+jq . result/style.json | less
 ```
