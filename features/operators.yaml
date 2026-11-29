@@ -963,9 +963,14 @@ operators:
   - country: ES
     names:
       - 'Adif'
-      - 'Adif AV'
       - 'ADIF'
     color: '#007139'
+
+  - country: ES
+    names:
+      - 'Adif AV'
+      - 'ADIF AV'
+    color: '#00ffef'
 
   - country: ES
     names:
