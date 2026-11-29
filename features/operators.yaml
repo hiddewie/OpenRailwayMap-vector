@@ -988,6 +988,12 @@ operators:
 
   - country: ES
     names:
+      - 'Infraestructures Ferroviàries de Catalunya'
+      - 'Ifercat'
+    color: '#f18f00'
+
+  - country: ES
+    names:
       - 'Metro de Madrid'
     color: '#ed1c23'
 
