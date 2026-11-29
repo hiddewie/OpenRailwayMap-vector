@@ -963,9 +963,14 @@ operators:
   - country: ES
     names:
       - 'Adif'
-      - 'Adif AV'
       - 'ADIF'
     color: '#007139'
+
+  - country: ES
+    names:
+      - 'Adif AV'
+      - 'ADIF AV'
+    color: '#00ffef'
 
   - country: ES
     names:
@@ -985,6 +990,12 @@ operators:
       - 'Ferrocarrils de la Generalitat Valenciana'
       - 'FGV'
     color: '#ffb20f'
+
+  - country: ES
+    names:
+      - 'Infraestructures Ferroviàries de Catalunya'
+      - 'Ifercat'
+    color: '#f18f00'
 
   - country: ES
     names:
