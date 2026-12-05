@@ -1469,6 +1469,10 @@ const features = {
   // Routes
 
   route: {
+    view: {
+      name: 'route_view',
+      id_type: 'numeric',
+    },
     labelProperties: ['name'],
     featureProperty: 'type',
     featureLinks: featureLinks.openstreetmap,
@@ -1525,14 +1529,12 @@ const features = {
         name: 'Brand',
       },
       interval: {
-        name: 'Miniature route',
-        type: 'relation',
+        name: 'Interval',
       },
       opening_hours: {
-        name: 'Miniature route',
-        type: 'relation',
+        name: 'Opening hours',
       },
-      line_routes: {
+      related_routes: {
         name: 'Related routes',
         list: {
           routeIdProperty: 'route_id',
