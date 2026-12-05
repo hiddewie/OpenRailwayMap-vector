@@ -561,6 +561,26 @@ local route_platform = osm2pgsql.define_table({
   },
 })
 
+local route_master = osm2pgsql.define_table({
+  name = 'route_master',
+  ids = { type = 'relation', id_column = 'osm_id', create_index = 'primary_key' },
+  columns = {
+  },
+  indexes = {},
+})
+
+local route_master_route = osm2pgsql.define_table({
+  name = 'route_master_route',
+  ids = { type = 'relation', id_column = 'route_master_id' },
+  columns = {
+    { column = 'route_id', sql_type = 'int8', not_null = true },
+  },
+  indexes = {
+    { column = 'route_master_id', method = 'btree' },
+    { column = 'route_id', method = 'btree' },
+  },
+})
+
 local stop_areas = osm2pgsql.define_table({
   name = 'stop_areas',
   ids = { type = 'relation', id_column = 'osm_id', create_index = 'primary_key' },
@@ -1784,6 +1804,21 @@ function osm2pgsql.process_relation(object)
         operator = tags.operator,
         brand = tags.brand,
         color = tags.colour,
+      })
+    end
+  end
+
+  if tags.type == 'route_master' and route_values(tags.route_master) then
+    local has_members = false
+    for _, member in ipairs(object.members) do
+      route_master_route:insert({
+        route_id = member.ref,
+      })
+      has_members = true
+    end
+
+    if has_members then
+      route_master:insert({
       })
     end
   end
