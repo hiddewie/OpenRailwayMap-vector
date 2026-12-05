@@ -963,9 +963,14 @@ operators:
   - country: ES
     names:
       - 'Adif'
-      - 'Adif AV'
       - 'ADIF'
     color: '#007139'
+
+  - country: ES
+    names:
+      - 'Adif AV'
+      - 'ADIF AV'
+    color: '#00ffef'
 
   - country: ES
     names:
@@ -985,6 +990,12 @@ operators:
       - 'Ferrocarrils de la Generalitat Valenciana'
       - 'FGV'
     color: '#ffb20f'
+
+  - country: ES
+    names:
+      - 'Infraestructures Ferroviàries de Catalunya'
+      - 'Ifercat'
+    color: '#f18f00'
 
   - country: ES
     names:
@@ -2369,6 +2380,36 @@ operators:
     names:
       - 'การรถไฟแห่งประเทศไทย'
     color: '#782325'
+
+  - country: TH
+    names:
+      - 'ระบบขนส่งมวลชนกรุงเทพ'
+    color: '#41a633'
+
+  - country: TH
+    names:
+      - 'ทางด่วนและรถไฟฟ้ากรุงเทพ'
+    color: '#132157'
+
+  - country: TH
+    names:
+      - 'กรุงเทพธนาคม'
+    color: '#2d693c'
+
+  - country: TH
+    names:
+      - 'นอร์ทเทิร์นบางกอกโมโนเรล'
+    color: '#c06080'
+
+  - country: TH
+    names:
+      - 'อีสเทิร์นบางกอกโมโนเรล'
+    color: '#97870c'
+
+  - country: TH
+    names:
+      - 'เอเชียเอราวัน'
+    color: '#77dca8'
 
   # --- TN --- #
 
