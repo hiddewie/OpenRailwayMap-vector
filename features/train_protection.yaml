@@ -263,11 +263,11 @@ features:
 
   - train_protection: ctcs_2
     tags:
-      - { tag: 'railway:ctcs', values: ['2'] }
+      - { tag: 'railway:ctcs', values: ['2', '3D'] }
 
   - train_protection: ctcs_3
     tags:
-      - { tag: 'railway:ctcs', values: ['3', '3D', '4'] }
+      - { tag: 'railway:ctcs', values: ['3', '4'] }
 
   - train_protection: ebicab
     tags:
