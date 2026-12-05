@@ -110,10 +110,10 @@ const electrificationLegends = {
     { legend: '< 750 V =', voltage: 749, frequency: 0 },
   ],
   maximumCurrent: [
-    { maximumCurrent: 500 },
+    { maximumCurrent: 200 },
+    { maximumCurrent: 400 },
     { maximumCurrent: 600 },
     { maximumCurrent: 1500 },
-    { maximumCurrent: 1600 },
     { maximumCurrent: 1800 },
     { maximumCurrent: 2000 },
     { maximumCurrent: 2400 },
