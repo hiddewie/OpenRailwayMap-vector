@@ -1,25 +1,5 @@
 local tag_functions = require('tags')
-
-local function dump(o)
-  if type(o) == 'table' then
-    local s = '{ '
-    local first = true
-    for k, v in pairs(o) do
-      if first then
-        first = false
-      else
-        s = s .. ', '
-      end
-      if type(k) ~= 'number' then
-        k = '"'..k..'"'
-      end
-      s = s .. '['..k..'] = ' .. dump(v)
-    end
-    return s .. ' }'
-  else
-    return tostring(o)
-  end
-end
+local debug_functions = require('debug')
 
 local function map(tbl, f)
   if not tbl then
@@ -514,11 +494,15 @@ local routes = osm2pgsql.define_table({
     { column = 'type', sql_type = 'route_type', not_null = true },
     { column = 'from', type = 'text' },
     { column = 'to', type = 'text' },
+    { column = 'via', type = 'text' },
     { column = 'name', type = 'text' },
     { column = 'ref', type = 'text' },
     { column = 'operator', type = 'text' },
+    { column = 'network', type = 'text' },
     { column = 'brand', type = 'text' },
     { column = 'color', type = 'text' },
+    { column = 'interval', type = 'text' },
+    { column = 'opening_hours', type = 'text' },
   },
   indexes = {},
 })
@@ -565,6 +549,14 @@ local route_master = osm2pgsql.define_table({
   name = 'route_master',
   ids = { type = 'relation', id_column = 'osm_id', create_index = 'primary_key' },
   columns = {
+    { column = 'type', sql_type = 'route_type', not_null = true },
+    { column = 'name', type = 'text' },
+    { column = 'ref', type = 'text' },
+    { column = 'operator', type = 'text' },
+    { column = 'network', type = 'text' },
+    { column = 'color', type = 'text' },
+    { column = 'opening_hours', type = 'text' },
+    { column = 'interval', type = 'text' },
   },
   indexes = {},
 })
@@ -1800,11 +1792,15 @@ function osm2pgsql.process_relation(object)
         type = tags.route,
         from = tags.from,
         to = tags.to,
+        via = tags.via,
         name = tags.name,
         ref = tags.ref,
         operator = tags.operator,
+        network = tags.network,
         brand = tags.brand,
         color = tags.colour,
+        interval = tags.interval,
+        opening_hours = tags.opening_hours,
       })
     end
   end
@@ -1812,14 +1808,24 @@ function osm2pgsql.process_relation(object)
   if tags.type == 'route_master' and route_values(tags.route_master) then
     local has_members = false
     for _, member in ipairs(object.members) do
-      route_master_route:insert({
-        route_id = member.ref,
-      })
-      has_members = true
+      if member.type == 'r' then
+        route_master_route:insert({
+          route_id = member.ref,
+        })
+        has_members = true
+      end
     end
 
     if has_members then
       route_master:insert({
+        type = tags.route_master,
+        name = tags.name,
+        ref = tags.ref,
+        operator = tags.operator,
+        network = tags.network,
+        color = tags.colour,
+        opening_hours = tags.opening_hours,
+        interval = tags.interval,
       })
     end
   end
@@ -2004,10 +2010,3 @@ function osm2pgsql.process_gen()
     importance_column = 'di_importance',
   })
 end
-
-return {
-  find_position_tags = find_position_tags,
-  parse_railway_positions = parse_railway_positions,
-  position_is_zero = position_is_zero,
-  dominant_speed_label = dominant_speed_label,
-}

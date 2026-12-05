@@ -5,23 +5,7 @@ local assert = require('assert')
 -- Global mock
 require('mock_osm2psql')
 
-local openrailwaymap = require('openrailwaymap')
-
-local polygon_way = {
-  centroid = function () end,
-  polygon = function () end,
-  area = function () return 2.0 end,
-}
-local as_polygon_mock = function ()
-  return {
-    centroid = function ()
-      return polygon_way
-    end,
-    transform = function ()
-      return polygon_way
-    end
-  }
-end
+require('openrailwaymap')
 
 -- Stop areas
 

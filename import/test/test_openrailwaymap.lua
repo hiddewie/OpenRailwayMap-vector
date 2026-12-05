@@ -5,7 +5,7 @@ local assert = require('assert')
 -- Global mock
 require('mock_osm2psql')
 
-local openrailwaymap = require('openrailwaymap')
+require('openrailwaymap')
 
 -- Parse single position
 local position1, position1_exact, position1_line_positions = openrailwaymap.find_position_tags({
