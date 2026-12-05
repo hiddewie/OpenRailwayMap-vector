@@ -1532,6 +1532,14 @@ const features = {
         name: 'Miniature route',
         type: 'relation',
       },
+      line_routes: {
+        name: 'Related routes',
+        list: {
+          routeIdProperty: 'route_id',
+          colorProperty: 'color',
+          labelProperty: 'label',
+        },
+      },
     },
   },
 
