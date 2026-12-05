@@ -622,6 +622,7 @@ const features = {
   'electrification_railway_line_low-electrification_railway_line_low': railwayLineFeatures,
   'track_railway_line_low-track_railway_line_low': railwayLineFeatures,
   'operator_railway_line_low-operator_railway_line_low': railwayLineFeatures,
+  'route_railway_line_low-route_railway_line_low': railwayLineFeatures,
   'openhistoricalmap-transport_lines': {
     labelProperties: ['name'],
     featureProperty: 'type',
@@ -1488,6 +1489,18 @@ const features = {
         name: 'Light rail route',
         type: 'relation',
       },
+      monorail: {
+        name: 'Monorail route',
+        type: 'relation',
+      },
+      funicular: {
+        name: 'Funicular route',
+        type: 'relation',
+      },
+      miniature: {
+        name: 'Miniature route',
+        type: 'relation',
+      },
     },
     properties: {
       ref: {
@@ -1499,11 +1512,25 @@ const features = {
       to: {
         name: 'To',
       },
+      via: {
+        name: 'To',
+      },
       operator: {
         name: 'Operator',
       },
+      network: {
+        name: 'Network',
+      },
       brand: {
         name: 'Brand',
+      },
+      interval: {
+        name: 'Miniature route',
+        type: 'relation',
+      },
+      opening_hours: {
+        name: 'Miniature route',
+        type: 'relation',
       },
     },
   },
