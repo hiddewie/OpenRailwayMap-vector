@@ -13,7 +13,7 @@ const trainProtectionTags = [...new Set(signals_railway_line.features.flatMap(fe
  * Template that builds Lua functions used in the Osm2Psql Lua import, and taking the YAML configuration into account
  */
 const lua = `
-function train_protection(tags, prefix)
+local function train_protection(tags, prefix)
   -- Match a known system
   local systems = {}
   local rank = 0
@@ -46,13 +46,13 @@ local poi_railway_values = {${pois.features.flatMap(feature => [...(feature.vari
   '${tag}',`).join('')}
 }
 
-function poi(tags)${pois.features.flatMap(feature => [...(feature.variants || []).map(variant => ({...variant, minzoom: feature.minzoom, type: feature.type })), feature]).map((feature, featureIndex) => `
+local function poi(tags)${pois.features.flatMap(feature => [...(feature.variants || []).map(variant => ({...variant, minzoom: feature.minzoom, type: feature.type })), feature]).map((feature, featureIndex) => `
   if ${feature.tags.map(tag => `${tag.value ? `tags['${tag.tag}'] == '${tag.value}'`: `(${tag.values.map(value => `tags['${tag.tag}'] == '${value}'`).join(' or ')})`}`).join(' and ')} then return '${feature.feature}', ${featureIndex + 1}, ${feature.minzoom}, '${feature.type}' end`).join('')}
   
   return nil, 0, 100
 end
 
-function map_station_reference(tags)
+local function map_station_reference(tags)
   return ${station_references.filter(ref => ref.map).flatMap(tag => tag.tags).map(tag => `tags['${tag}']`).join(` or
     `)}
 end
