@@ -1263,7 +1263,11 @@ const railwayLine = (text, layers) => [
         'text-size': 11,
         'text-padding': 10,
         'text-max-width': 5,
-        'symbol-spacing': 200,
+        'symbol-spacing': ['interpolate', ["exponential", .5], ['zoom'],
+          14, 200,
+          16, 500,
+          20, 1000,
+        ],
       },
     })),
 ];
