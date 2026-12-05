@@ -1,27 +1,7 @@
 local tag_functions = require('tags')
+local debug_functions = require('debug')
 
-function dump(o)
-  if type(o) == 'table' then
-    local s = '{ '
-    local first = true
-    for k, v in pairs(o) do
-      if first then
-        first = false
-      else
-        s = s .. ', '
-      end
-      if type(k) ~= 'number' then
-        k = '"'..k..'"'
-      end
-      s = s .. '['..k..'] = ' .. dump(v)
-    end
-    return s .. ' }'
-  else
-    return tostring(o)
-  end
-end
-
-function map(tbl, f)
+local function map(tbl, f)
   if not tbl then
     return nil
   end
@@ -34,7 +14,7 @@ function map(tbl, f)
   return t
 end
 
-function strip_prefix(value, prefix)
+local function strip_prefix(value, prefix)
   if osm2pgsql.has_prefix(value, prefix) then
     return value:sub(prefix:len() + 1)
   else
@@ -43,7 +23,7 @@ function strip_prefix(value, prefix)
 end
 
 -- Convert a speed number from text to integer but not convert units
-function speed_int_noconvert(value)
+local function speed_int_noconvert(value)
   if not value then
     return nil
   end
@@ -62,7 +42,7 @@ function speed_int_noconvert(value)
 end
 
 -- Convert a speed number from text to integer with unit conversion
-function speed_int(value)
+local function speed_int(value)
   if not value then
     return nil
   end
@@ -81,7 +61,7 @@ function speed_int(value)
 end
 
 -- Get the largest speed from a list of speed values (common at light speed signals)
-function largest_speed_noconvert(value)
+local function largest_speed_noconvert(value)
   if not value then
     return nil
   end
@@ -100,7 +80,7 @@ function largest_speed_noconvert(value)
 end
 
 -- Speed label and dominant speed, taking the preferred direction and forward, backward an non-directional speed into account
-function dominant_speed_label(state, preferred_direction, speed, forward_speed, backward_speed)
+local function dominant_speed_label(state, preferred_direction, speed, forward_speed, backward_speed)
   if state == 'abandoned' or state == 'razed' then
     return nil, nil
   elseif (not speed) and (not forward_speed) and (not backward_speed) then
@@ -134,7 +114,7 @@ end
 
 -- Protect against unwanted links in the UI
 local file_prefix_length = string.len('File:')
-function wikimedia_commons_or_image(wikimedia_commons, image)
+local function wikimedia_commons_or_image(wikimedia_commons, image)
     local image_https = (image and image:find('^https://') and image) or nil
     local image_wikimedia_commons_file = (image and image:find('^File:') and image:sub(file_prefix_length + 1)) or nil
     local wikimedia_commons_file = (wikimedia_commons and wikimedia_commons:find('^File:') and wikimedia_commons:sub(file_prefix_length + 1)) or nil
@@ -514,11 +494,15 @@ local routes = osm2pgsql.define_table({
     { column = 'type', sql_type = 'route_type', not_null = true },
     { column = 'from', type = 'text' },
     { column = 'to', type = 'text' },
+    { column = 'via', type = 'text' },
     { column = 'name', type = 'text' },
     { column = 'ref', type = 'text' },
     { column = 'operator', type = 'text' },
+    { column = 'network', type = 'text' },
     { column = 'brand', type = 'text' },
     { column = 'color', type = 'text' },
+    { column = 'interval', type = 'text' },
+    { column = 'opening_hours', type = 'text' },
   },
   indexes = {},
 })
@@ -558,6 +542,34 @@ local route_platform = osm2pgsql.define_table({
   indexes = {
     { column = 'route_id', method = 'btree' },
     { column = 'platform_id', method = 'btree' },
+  },
+})
+
+local route_master = osm2pgsql.define_table({
+  name = 'route_master',
+  ids = { type = 'relation', id_column = 'osm_id', create_index = 'primary_key' },
+  columns = {
+    { column = 'type', sql_type = 'route_type', not_null = true },
+    { column = 'name', type = 'text' },
+    { column = 'ref', type = 'text' },
+    { column = 'operator', type = 'text' },
+    { column = 'network', type = 'text' },
+    { column = 'color', type = 'text' },
+    { column = 'opening_hours', type = 'text' },
+    { column = 'interval', type = 'text' },
+  },
+  indexes = {},
+})
+
+local route_master_route = osm2pgsql.define_table({
+  name = 'route_master_route',
+  ids = { type = 'relation', id_column = 'route_master_id' },
+  columns = {
+    { column = 'route_id', sql_type = 'int8', not_null = true },
+  },
+  indexes = {
+    { column = 'route_master_id', method = 'btree' },
+    { column = 'route_id', method = 'btree' },
   },
 })
 
@@ -728,8 +740,8 @@ local interlocking_landuse = osm2pgsql.define_table({
 
 local railway_line_states = {}
 -- ordered from lower to higher importance
-local states = {'razed', 'abandoned', 'disused', 'proposed', 'construction'}
-for index, state in ipairs(states) do
+local line_states = {'razed', 'abandoned', 'disused', 'proposed', 'construction'}
+for index, state in ipairs(line_states) do
   railway_line_states[state] = {
     state = state,
     railway = state .. ':railway',
@@ -741,7 +753,7 @@ for index, state in ipairs(states) do
   }
 end
 
-function railway_line_state(tags)
+local function railway_line_state(tags)
   local preserved = tags['railway:preserved'] == 'yes' or tags['railway'] == 'preserved'
   local railway = tags['railway'] == 'preserved' and 'rail' or tags['railway']
   local usage = tags['usage']
@@ -764,6 +776,7 @@ function railway_line_state(tags)
       mapped_railway.rank
   else
 
+    local rank = 10
     if usage == 'main' and (not service) and highspeed then rank = 200
     elseif usage == 'main' and (not service) then rank = 110
     elseif usage == 'branch' and (not service) then rank = 100
@@ -784,14 +797,13 @@ function railway_line_state(tags)
     elseif service == 'siding' then rank = 37
     elseif service == 'yard' then rank = 36
     elseif service == 'crossover' then rank = 35
-    else rank = 10
     end
 
     return 'present', railway, usage, service, name, gauge, highspeed, preserved, rank
   end
 end
 
-function railway_line_name(name, tunnel, tunnel_name, bridge, bridge_name)
+local function railway_line_name(name, tunnel, tunnel_name, bridge, bridge_name)
   if tunnel then
     return tunnel_name or name
   elseif bridge then
@@ -802,7 +814,7 @@ function railway_line_name(name, tunnel, tunnel_name, bridge, bridge_name)
 end
 
 local electrification_values = osm2pgsql.make_check_values_func({'contact_line', 'yes', 'rail', 'ground-level_power_supply', '4th_rail', 'contact_line;rail', 'rail;contact_line'})
-function electrification_state(tags)
+local function electrification_state(tags)
   local electrified = tags['electrified']
 
   if electrification_values(electrified) then
@@ -830,7 +842,7 @@ function electrification_state(tags)
 end
 
 -- Split a value and trim the parts
-function split_semicolon(value)
+local function split_semicolon(value)
   if not value then
     return nil
   end
@@ -853,7 +865,7 @@ function split_semicolon(value)
 end
 
 -- Put the items in a table into a raw SQL array string (quoted and comma-delimited)
-function to_sql_array(items)
+local function to_sql_array(items)
   if not items then
     return nil
   end
@@ -877,7 +889,7 @@ function to_sql_array(items)
 end
 
 -- Split a value and turn it into a raw SQL array (quoted and comma-delimited)
-function split_semicolon_to_sql_array(value)
+local function split_semicolon_to_sql_array(value)
   return to_sql_array(split_semicolon(value))
 end
 
@@ -895,14 +907,14 @@ local railway_state_tags = {
 }
 -- ordered from higher to lower importance
 local states = {'construction', 'proposed', 'disused', 'abandoned', 'preserved', 'razed'}
-for index, state in ipairs(states) do
+for _, state in ipairs(states) do
   railway_state_tags[state] = {
     railway = state .. ':railway',
     name = state .. ':name',
   }
 end
 
-function railway_feature_and_state(tags, railway_value_func)
+local function railway_feature_and_state(tags, railway_value_func)
   for state, state_tags in pairs(railway_state_tags) do
     local feature = railway_value_func(tags[state_tags.railway])
     if feature then
@@ -914,7 +926,7 @@ function railway_feature_and_state(tags, railway_value_func)
 end
 
 local vehicles = {'train', 'subway', 'light_rail', 'tram', 'monorail', 'funicular', 'miniature'}
-function station_type(tags)
+local function station_type(tags)
   -- Determine the type of station
   local feature_stations = {}
   local has_entries = false
@@ -945,7 +957,7 @@ function station_type(tags)
 end
 
 local known_name_tags = {'name', 'alt_name', 'short_name', 'long_name', 'official_name', 'old_name', 'uic_name', 'construction:name', 'proposed:name', 'abandoned:name', 'disused:name', 'preserved:name'}
-function name_tags(tags)
+local function name_tags(tags)
   -- Gather name tags for searching
   local found_name_tags = {}
 
@@ -961,7 +973,7 @@ function name_tags(tags)
   return found_name_tags
 end
 
-function station_references(tags)
+local function station_references(tags)
   local found_references = {}
   local has_references = false
 
@@ -978,7 +990,7 @@ function station_references(tags)
   return has_references and found_references or nil
 end
 
-function position_is_zero(position)
+local function position_is_zero(position)
   if position:find('^%-?%d+$') or position:find('^%-?%d*[,/.]0*$') then
     return true
   else
@@ -986,7 +998,7 @@ function position_is_zero(position)
   end
 end
 
-function parse_railway_position(position, line)
+local function parse_railway_position(position, line)
   if not position then
     return nil
   end
@@ -1029,7 +1041,7 @@ function parse_railway_position(position, line)
   end
 end
 
-function find_position_tags(tags)
+local function find_position_tags(tags)
   local position, position_exact = tags['railway:position'], tags['railway:position:exact']
 
   local exact_line_position_prefix = 'railway:position:exact:'
@@ -1043,7 +1055,7 @@ function find_position_tags(tags)
   return position, position_exact, line_positions
 end
 
-function parse_railway_positions(position, position_exact, line_positions)
+local function parse_railway_positions(position, position_exact, line_positions)
   -- Collect positions, from both normal and exact positions, eliminating duplicates
   -- Parsing is ordered from least specific to most specific
 
@@ -1121,11 +1133,11 @@ function parse_railway_positions(position, position_exact, line_positions)
   end
 end
 
-function format_railway_position(item)
+local function format_railway_position(item)
   return item.text .. (item.exact and (' @ ' .. item.exact) or '') .. ' (' .. item.type .. ')' .. (item.line and (' on ' .. item.line) or '')
 end
 
-function is_railway_platform(tags)
+local function is_railway_platform(tags)
   -- Ignore non-railway platforms
   return tags.railway == 'platform'
     or (
@@ -1149,7 +1161,7 @@ function is_railway_platform(tags)
     )
 end
 
-function stop_position_type(tags)
+local function stop_position_type(tags)
   -- Assumption: a stop position is valid for a single transport modality
   if tags.train == 'yes' then
     return 'train'
@@ -1173,7 +1185,7 @@ function stop_position_type(tags)
   end
 end
 
-function format_voltage_frequency(voltage, frequency)
+local function format_voltage_frequency(voltage, frequency)
   local voltage_text = (voltage < 1000 and string.format('%d V', voltage)) or (voltage < 10000 and string.format('%.1f kV', voltage / 1000.0)) or string.format('%.0f kV', voltage / 1000.0)
 
   if frequency == 0 then
@@ -1183,7 +1195,7 @@ function format_voltage_frequency(voltage, frequency)
   end
 end
 
-function substation_voltage_frequency(voltage, frequency)
+local function substation_voltage_frequency(voltage, frequency)
   local voltages = map(split_semicolon(voltage), function(it)
     local parsed = tonumber(it)
     if parsed then
@@ -1257,7 +1269,7 @@ function osm2pgsql.process_node(object)
         name = name,
         station = station,
         name_tags = name_tags(tags),
-        map_reference = map_station_reference(tags),
+        map_reference = tag_functions.map_station_reference(tags),
         references = station_references(tags),
         operator = split_semicolon_to_sql_array(tags.operator),
         owner = tags.owner,
@@ -1392,7 +1404,7 @@ function osm2pgsql.process_node(object)
   end
 
   if railway_position_values(tags.railway) and (position or position_exact) then
-    for position_index, position in ipairs(parse_railway_positions(position, position_exact, line_positions)) do
+    for position_index, position in ipairs(parse_railway_positions(position, position_exact, line_positions) or {}) do
       railway_positions:insert({
         id = string.format("%d-%d", object.id, position_index),
         way = object:as_point(),
@@ -1565,7 +1577,7 @@ function osm2pgsql.process_way(object)
         name = name,
         station = station,
         name_tags = name_tags(tags),
-        map_reference = map_station_reference(tags),
+        map_reference = tag_functions.map_station_reference(tags),
         references = station_references(tags),
         operator = split_semicolon_to_sql_array(tags.operator),
         owner = tags.owner,
@@ -1731,6 +1743,7 @@ local route_stop_values = osm2pgsql.make_check_values_func({'stop_exit_only', 's
 local route_platform_relation_roles = osm2pgsql.make_check_values_func({'platform', 'platform_exit_only', 'platform_entry_only', 'forward:platform', 'backward:platform'})
 function osm2pgsql.process_relation(object)
   local tags = object.tags
+  local wikimedia_commons, wikimedia_commons_file, image = wikimedia_commons_or_image(tags.wikimedia_commons, tags.image)
 
   if is_railway_platform(tags) then
     platforms:insert({
@@ -1779,11 +1792,40 @@ function osm2pgsql.process_relation(object)
         type = tags.route,
         from = tags.from,
         to = tags.to,
+        via = tags.via,
         name = tags.name,
         ref = tags.ref,
         operator = tags.operator,
+        network = tags.network,
         brand = tags.brand,
         color = tags.colour,
+        interval = tags.interval,
+        opening_hours = tags.opening_hours,
+      })
+    end
+  end
+
+  if tags.type == 'route_master' and route_values(tags.route_master) then
+    local has_members = false
+    for _, member in ipairs(object.members) do
+      if member.type == 'r' then
+        route_master_route:insert({
+          route_id = member.ref,
+        })
+        has_members = true
+      end
+    end
+
+    if has_members then
+      route_master:insert({
+        type = tags.route_master,
+        name = tags.name,
+        ref = tags.ref,
+        operator = tags.operator,
+        network = tags.network,
+        color = tags.colour,
+        opening_hours = tags.opening_hours,
+        interval = tags.interval,
       })
     end
   end
@@ -1864,7 +1906,7 @@ function osm2pgsql.process_relation(object)
         name = name,
         station = station,
         name_tags = name_tags(tags),
-        map_reference = map_station_reference(tags),
+        map_reference = tag_functions.map_station_reference(tags),
         references = station_references(tags),
         operator = split_semicolon_to_sql_array(tags.operator),
         owner = tags.owner,

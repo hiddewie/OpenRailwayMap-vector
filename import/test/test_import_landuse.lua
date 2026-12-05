@@ -5,7 +5,7 @@ local assert = require('assert')
 -- Global mock
 require('mock_osm2psql')
 
-local openrailwaymap = require('openrailwaymap')
+require('openrailwaymap')
 
 local way = {
   length = function () return 1 end,

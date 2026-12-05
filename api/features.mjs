@@ -622,6 +622,7 @@ const features = {
   'electrification_railway_line_low-electrification_railway_line_low': railwayLineFeatures,
   'track_railway_line_low-track_railway_line_low': railwayLineFeatures,
   'operator_railway_line_low-operator_railway_line_low': railwayLineFeatures,
+  'route_railway_line_low-route_railway_line_low': railwayLineFeatures,
   'openhistoricalmap-transport_lines': {
     labelProperties: ['name'],
     featureProperty: 'type',
@@ -1468,6 +1469,10 @@ const features = {
   // Routes
 
   route: {
+    view: {
+      name: 'route_view',
+      id_type: 'numeric',
+    },
     labelProperties: ['name'],
     featureProperty: 'type',
     featureLinks: featureLinks.openstreetmap,
@@ -1488,6 +1493,18 @@ const features = {
         name: 'Light rail route',
         type: 'relation',
       },
+      monorail: {
+        name: 'Monorail route',
+        type: 'relation',
+      },
+      funicular: {
+        name: 'Funicular route',
+        type: 'relation',
+      },
+      miniature: {
+        name: 'Miniature route',
+        type: 'relation',
+      },
     },
     properties: {
       ref: {
@@ -1499,11 +1516,31 @@ const features = {
       to: {
         name: 'To',
       },
+      via: {
+        name: 'To',
+      },
       operator: {
         name: 'Operator',
       },
+      network: {
+        name: 'Network',
+      },
       brand: {
         name: 'Brand',
+      },
+      interval: {
+        name: 'Interval',
+      },
+      opening_hours: {
+        name: 'Opening hours',
+      },
+      related_routes: {
+        name: 'Related routes',
+        list: {
+          routeIdProperty: 'route_id',
+          colorProperty: 'color',
+          labelProperty: 'label',
+        },
       },
     },
   },
