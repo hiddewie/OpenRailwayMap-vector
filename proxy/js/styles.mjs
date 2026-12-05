@@ -319,7 +319,7 @@ const electrificationVoltageFrequencyColor = (voltageProperty, frequencyProperty
 
 const electrificationMaximumCurrentColor = (maximumCurrentProperty) => ['case',
   ['boolean', ['feature-state', 'hover'], false], colors.hover.main,
-  ['!=', ['get', maximumCurrentProperty], null], turboColorMap(['get', maximumCurrentProperty], 300, 4400, 0.9),
+  ['!=', ['get', maximumCurrentProperty], null], turboColorMap(['get', maximumCurrentProperty], 100, 4400, 0.8),
   ['any',
     ['==', ['get', 'electrification_state'], 'deelectrified'],
     ['==', ['get', 'electrification_state'], 'abandoned'],
