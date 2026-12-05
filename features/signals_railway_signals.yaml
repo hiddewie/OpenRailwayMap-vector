@@ -226,6 +226,7 @@ tags:
   - { tag: 'railway:signal:route:design', title: 'Route design' }
   - { tag: 'railway:signal:route:form', title: 'Route form' }
   - { tag: 'railway:signal:route:ref', title: 'Route signal reference' }
+  - { tag: 'railway:signal:route:shape', title: 'Route shape' }
   - { tag: 'railway:signal:route:states', title: 'Route states', type: array }
   - { tag: 'railway:signal:route_distant', title: 'Route distant' }
   - { tag: 'railway:signal:route_distant:caption', title: 'Route distant caption' }
@@ -7733,7 +7734,7 @@ features:
       - match: 'railway:signal:distant:states'
         cases:
           - { exact: 'off', value: 'fr/signals/R' }
-          - { any: [ 'FR:R+A', 'FR:R+(A)', 'FR:(R)+A', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/R-R-A' }
+          - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/R-R-A' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/R-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/R-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/R-VL' }
@@ -7751,6 +7752,7 @@ features:
     exampleIcon: 'fr/signals/examples/R-deactivated'
     icon:
       - default: 'fr/signals/R'
+      - default: 'fr/signals/aspects/R-D_cache'
       - default: 'fr/plates/ID_A'
         position: bottom
     tags:
@@ -7763,10 +7765,11 @@ features:
     exampleIcon: 'fr/signals/examples/R-A'
     icon:
       - default: 'fr/signals/R'
+      - default: 'fr/signals/aspects/R-D_cache'
       - match: 'railway:signal:distant:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/R' }
-          - { any: [ 'FR:R+A', 'FR:R+(A)', 'FR:(R)+A', 'FR:(R)+(A)' ], value: 'fr/signals/aspects/R-R-A' }
+          - { exact: 'off', value: 'fr/signals/aspects/R-D_cache' }
+          - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/R-R-A' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/R-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/R-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/R-VL' }
@@ -7798,7 +7801,7 @@ features:
     icon: [ default: 'fr/signals/S-mech' ]
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
-      - { tag: 'railway:signal:main:form', value: 'sign' }
+      - { tag: 'railway:signal:main:form', any: ['sign', 'semaphore'] }
 
   - description: Disque
     country: FR
@@ -8378,6 +8381,14 @@ features:
 
   - description: TLD
     country: FR
+    icon: [ default: 'fr/boxes/TLD' ]
+    tags:
+      - { tag: 'railway:signal:route', value: 'FR:TLD' }
+      - { tag: 'railway:signal:route:form', value: 'light' }
+      - { tag: 'railway:signal:route:shape', value: 'wide' }
+
+  - description: TLD
+    country: FR
     exampleIcon: 'fr/boxes/examples/TLD'
     icon:
       - default: 'fr/boxes/double'
@@ -8397,6 +8408,16 @@ features:
     tags:
       - { tag: 'railway:signal:route_distant', value: 'FR:TLD' }
       - { tag: 'railway:signal:route_distant:form', value: 'light' }
+
+  - description: TLD
+    country: FR
+    exampleIcon: 'fr/boxes/examples/TLD'
+    icon:
+      - default: 'fr/boxes/double'
+      - default: 'fr/boxes/double/TLD_{2}_right'
+    tags:
+      - { tag: 'railway:signal:route', value: 'FR:TLD' }
+      - { tag: 'railway:signal:route:form', value: 'light' }
 
   - description: Caisson double
     country: FR
@@ -8642,6 +8663,13 @@ features:
     tags:
       - { tag: 'railway:signal:departure', value: 'FR:DAMM' }
       - { tag: 'railway:signal:departure:form', value: 'light' }
+
+  - description: Dispositif d'Aide à la Mise en Mouvement (DAMM)
+    country: FR
+    icon: [ default: 'fr/signals/DAMM' ]
+    tags:
+      - { tag: 'railway:signal:main_repeated', value: 'FR:DAMM' }
+      - { tag: 'railway:signal:main_repeated:form', value: 'light' }
 
   - description: Répétiteur Lumineux d'Initinéraire (RLI)
     country: FR
