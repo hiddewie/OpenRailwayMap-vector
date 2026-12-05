@@ -103,9 +103,11 @@ docker compose run --rm --build import-test
 
 If the process exists successfully, the tests have succeeded. If not, the assertion error will be displayed.
 
-### Tile tests
+### API tests
 
-Tile tests use [*hurl*](https://hurl.dev/docs/installation.html).
+API tests use [*hurl*](https://hurl.dev/docs/installation.html).
+
+The API tests depend on a fixed set of OpenStreetMap data found in `import/test/data/`. Copy the test data into `data/filtered/` and import with `OSM2PGSQL_DATAFILE=berlin.osm.pbf`.
 
 Run tests against the API:
 ```shell
@@ -115,6 +117,8 @@ docker compose run --build --no-deps api-test
 ### Proxy tests
 
 Proxy tests use [*hurl*](https://hurl.dev/docs/installation.html).
+
+The proxy tests depend on a fixed set of OpenStreetMap data found in `import/test/data/`. Copy the test data into `data/filtered/` and import with `OSM2PGSQL_DATAFILE=berlin.osm.pbf`.
 
 Run tests against the proxy:
 ```shell
