@@ -27,7 +27,7 @@ class RouteAPI:
                     on rl.route_id = r.osm_id
                 join railway_line l
                     on rl.line_id = l.osm_id
-                where r.osm_id = $1::bigint
+                where r.osm_id = $1
                 group by r.osm_id
             ) row;
         """
