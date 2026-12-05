@@ -201,4 +201,4 @@ postgres:
     railway_diagnostics:
       schema: public
       function: railway_diagnostics
-      maxzoom: 13
+      minzoom: 13
