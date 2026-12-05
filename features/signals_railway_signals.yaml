@@ -7157,7 +7157,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:C' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:F' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:F', 'FR:E' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
   - description: Carré
@@ -7185,7 +7185,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', any: [ 'FR:CARRE', 'FR:C' ] }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:F' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:F', 'FR:E' ] }
 
   - description: Carré (Annulé)
     country: FR
@@ -7203,7 +7203,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:C' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:H' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:H', 'FR:G' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
   - description: Carré
@@ -7233,7 +7233,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', any: [ 'FR:CARRE', 'FR:C' ] }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:H' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:H', 'FR:G' ] }
 
   # C type head, fallback if no shape is tagged
   - description: Carré (Annulé)
@@ -7331,37 +7331,6 @@ features:
 
   - description: Carré violet (Annulé)
     country: FR
-    exampleIcon: 'fr/signals/examples/K-deactivated'
-    icon:
-      - default: 'fr/signals/K'
-      - default: 'fr/plates/ID_Nf'
-        position: bottom
-    tags:
-      - { tag: 'railway:signal:main', value: 'FR:Cv' }
-      - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:K' }
-      - { tag: 'railway:signal:main:deactivated' }
-
-  - description: Carré violet
-    country: FR
-    exampleIcon: 'fr/signals/examples/K-Cv'
-    icon:
-      - default: 'fr/signals/K'
-      - match: 'railway:signal:main:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/K' }
-          - { exact: 'FR:Cv', value: 'fr/signals/aspects/K-Cv' }
-          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/K-M' }
-        default: 'fr/signals/aspects/K-Cv'
-      - default: 'fr/plates/ID_Nf'
-        position: bottom
-    tags:
-      - { tag: 'railway:signal:main', any: ['FR:Cv', 'FR:CV'] }
-      - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:K' }
-
-  - description: Carré violet (Annulé)
-    country: FR
     exampleIcon: 'fr/signals/examples/A-deactivated'
     icon:
       - default: 'fr/signals/A'
@@ -7375,7 +7344,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:Cv' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:A' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:A', 'FR:K' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
   - description: Carré violet
@@ -7399,7 +7368,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', any: ['FR:Cv', 'FR:CV'] }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:A' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:A', 'FR:K' ] }
 
   - description: Carré violet (Annulé)
     country: FR
@@ -7416,7 +7385,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:Cv' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:F' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:F', 'FR:E' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
   - description: Carré violet
@@ -7444,7 +7413,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', any: ['FR:Cv', 'FR:CV'] }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:F' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:F', 'FR:E' ] }
 
   - description: Carré violet (Annulé)
     country: FR
@@ -7461,7 +7430,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:Cv' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:H' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:H', 'FR:G' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
   - description: Carré violet
@@ -7491,7 +7460,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', any: ['FR:Cv', 'FR:CV'] }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:H' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:H', 'FR:G' ] }
 
   # C type head, fallback if no shape is tagged
   - description: Carré violet (Annulé)
@@ -7541,45 +7510,6 @@ features:
 
   - description: Sémaphore (Annulé)
     country: FR
-    exampleIcon: 'fr/signals/examples/K-deactivated'
-    icon:
-      - default: 'fr/signals/K'
-      - match: 'railway:signal:main:type'
-        cases:
-          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
-          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
-          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
-        position: bottom
-    tags:
-      - { tag: 'railway:signal:main', value: 'FR:S' }
-      - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:K' }
-      - { tag: 'railway:signal:main:deactivated' }
-
-  - description: Sémaphore
-    country: FR
-    exampleIcon: 'fr/signals/examples/K-S'
-    icon:
-      - default: 'fr/signals/K'
-      - match: 'railway:signal:main:states'
-        cases:
-          - { exact: 'off', value: 'fr/signals/K' }
-          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/K-S' }
-          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/K-VL' }
-        default: 'fr/signals/aspects/K-S'
-      - match: 'railway:signal:main:type'
-        cases:
-          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
-          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
-          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
-        position: bottom
-    tags:
-      - { tag: 'railway:signal:main', value: 'FR:S' }
-      - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:K' }
-
-  - description: Sémaphore (Annulé)
-    country: FR
     exampleIcon: 'fr/signals/examples/A-deactivated'
     icon:
       - default: 'fr/signals/A'
@@ -7592,7 +7522,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:A' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:A', 'FR:K' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
   - description: Sémaphore
@@ -7616,7 +7546,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:A' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:A', 'FR:K' ] }
       - { tag: 'railway:signal:main:states', any: [ 'FR:A', 'FR:(A)' ] }
 
   - description: Sémaphore
@@ -7639,7 +7569,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:A' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:A', 'FR:K' ] }
 
   - description: Sémaphore (Annulé)
     country: FR
@@ -7656,7 +7586,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:F' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:F', 'FR:E' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
   - description: Sémaphore
@@ -7682,7 +7612,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:F' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:F', 'FR:E' ] }
 
   - description: Sémaphore (Annulé)
     country: FR
@@ -7699,7 +7629,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:H' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:H', 'FR:G' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
   - description: Sémaphore
@@ -7727,7 +7657,7 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:shape', value: 'FR:H' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:H', 'FR:G' ] }
 
   # C type head, fallback if no shape is tagged
   - description: Sémaphore (Annulé)
