@@ -4681,8 +4681,7 @@ const layers = [
     layout: {
       'visibility': ['case',
         ['<', ['global-state', 'date'], defaultDate], 'none',
-        ['==', ['global-state', 'stations'], 'station'], 'visible',
-        'none',
+        'visible',
       ],
       'symbol-z-order': 'source',
       'symbol-placement': 'line',
