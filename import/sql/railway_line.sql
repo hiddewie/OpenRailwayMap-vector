@@ -3,6 +3,7 @@
 UPDATE railway_line l SET name = rt.name FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.name IS NULL AND rt.name IS NOT NULL;
 UPDATE railway_line l SET ref = rt.ref FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.ref IS NULL AND rt.ref IS NOT NULL;
 UPDATE railway_line l SET operator = rt.operator FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.operator IS NULL AND rt.operator IS NOT NULL;
+UPDATE railway_line l SET owner = rt.owner FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.owner IS NULL AND rt.owner IS NOT NULL;
 UPDATE railway_line l SET wikidata = rt.wikidata FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.wikidata IS NULL AND rt.wikidata IS NOT NULL;
 UPDATE railway_line l SET wikimedia_commons = rt.wikimedia_commons FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.wikimedia_commons IS NULL AND rt.wikimedia_commons IS NOT NULL;
 UPDATE railway_line l SET wikimedia_commons_file = rt.wikimedia_commons_file FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.wikimedia_commons_file IS NULL AND rt.wikimedia_commons_file IS NOT NULL;
