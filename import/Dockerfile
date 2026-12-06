@@ -50,7 +50,7 @@ RUN apt-get update \
 COPY --from=build-lua \
   /build/tags.lua tags.lua
 
-COPY import/openrailwaymap.lua openrailwaymap.lua
+COPY import/openrailwaymap.lua import/osm2pgsql-openrailwaymap.lua import/debug_tools.lua ./
 COPY import/test test
 
 CMD ["lua", "test/test_all.lua"]

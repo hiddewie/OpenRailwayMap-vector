@@ -14,7 +14,7 @@ local function map(tbl, f)
 end
 
 local function strip_prefix(value, prefix)
-  if osm2pgsql.has_prefix(value, prefix) then
+  if value:find('^' .. prefix) then
     return value:sub(prefix:len() + 1)
   else
     return value
@@ -159,8 +159,7 @@ local function railway_line_name(name, tunnel, tunnel_name, bridge, bridge_name)
   end
 end
 
-local electrification_values = osm2pgsql.make_check_values_func({'contact_line', 'yes', 'rail', 'ground-level_power_supply', '4th_rail', 'contact_line;rail', 'rail;contact_line'})
-local function electrification_state(tags)
+local function electrification_state(tags, electrification_values)
   local electrified = tags['electrified']
 
   if electrification_values(electrified) then
@@ -391,9 +390,10 @@ local function find_position_tags(tags)
   local position, position_exact = tags['railway:position'], tags['railway:position:exact']
 
   local exact_line_position_prefix = 'railway:position:exact:'
+  local exact_line_position_prefix_find = '^' .. exact_line_position_prefix
   local line_positions = {}
   for tag, value in pairs(tags) do
-    if osm2pgsql.has_prefix(tag, exact_line_position_prefix) then
+    if tag:find(exact_line_position_prefix_find) then
       line_positions[tag:sub(exact_line_position_prefix:len() + 1)] = value
     end
   end
@@ -563,7 +563,6 @@ end
 
 return {
   map = map,
-  strip_prefix = strip_prefix,
   speed_int = speed_int,
   dominant_speed_label = dominant_speed_label,
   wikimedia_commons_or_image = wikimedia_commons_or_image,

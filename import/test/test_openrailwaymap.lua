@@ -1,11 +1,10 @@
-package.path = package.path .. ";test/?.lua"
+package.path = package.path .. ";./?.lua;test/?.lua"
 
 local assert = require('assert')
+local openrailwaymap = require('openrailwaymap')
 
 -- Global mock
-require('mock_osm2psql')
-
-require('openrailwaymap')
+--require('mock_osm2psql')
 
 -- Parse single position
 local position1, position1_exact, position1_line_positions = openrailwaymap.find_position_tags({

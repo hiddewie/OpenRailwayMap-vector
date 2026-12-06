@@ -843,7 +843,9 @@ function osm2pgsql.process_node(object)
 end
 
 local max_segment_length = 10000
-local railway_values = osm2pgsql.make_check_values_func({'rail', 'tram', 'light_rail', 'subway', 'narrow_gauge', 'disused', 'abandoned', 'razed', 'construction', 'proposed', 'preserved', 'monorail', 'miniature', 'funicular', 'ferry'})
+local railway_values = osm2pgsql.make_check_values_func({ 'rail', 'tram', 'light_rail', 'subway', 'narrow_gauge',
+  'disused', 'abandoned', 'razed', 'construction', 'proposed', 'preserved', 'monorail', 'miniature', 'funicular', 'ferry' })
+local electrification_values = osm2pgsql.make_check_values_func({'contact_line', 'yes', 'rail', 'ground-level_power_supply', '4th_rail', 'contact_line;rail', 'rail;contact_line'})
 function osm2pgsql.process_way(object)
   local tags = object.tags
   local wikimedia_commons, wikimedia_commons_file, image = openrailwaymap.wikimedia_commons_or_image(tags.wikimedia_commons, tags.image)
@@ -853,7 +855,7 @@ function osm2pgsql.process_way(object)
     local railway_train_protection, railway_train_protection_rank = tag_functions.train_protection(tags, '')
     local train_protection_construction, train_protection_construction_rank = tag_functions.train_protection(tags, 'construction:')
 
-    local current_electrification_state, voltage, frequency, maximum_current, future_voltage, future_frequency, future_maximum_current = openrailwaymap.electrification_state(tags)
+    local current_electrification_state, voltage, frequency, maximum_current, future_voltage, future_frequency, future_maximum_current = openrailwaymap.electrification_state(tags, electrification_values)
 
     local tunnel = tags['tunnel'] and tags['tunnel'] ~= 'no' or false
     local bridge = tags['bridge'] and tags['bridge'] ~= 'no' or false
