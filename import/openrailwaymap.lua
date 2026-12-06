@@ -21,25 +21,6 @@ local function strip_prefix(value, prefix)
   end
 end
 
--- Convert a speed number from text to integer but not convert units
-local function speed_int_noconvert(value)
-  if not value then
-    return nil
-  end
-
-  local _, _, match = value:find('^(%d+%.?%d*)$')
-  if match then
-    return tonumber(match)
-  end
-
-  local _, _, match = value:find('^(%d+%.?%d*) ?mph$')
-  if match then
-    return tonumber(match)
-  end
-
-  return nil
-end
-
 -- Convert a speed number from text to integer with unit conversion
 local function speed_int(value)
   if not value then
@@ -57,25 +38,6 @@ local function speed_int(value)
   end
 
   return nil
-end
-
--- Get the largest speed from a list of speed values (common at light speed signals)
-local function largest_speed_noconvert(value)
-  if not value then
-    return nil
-  end
-
-  local largest_speed = nil
-  for elem in string.gmatch(value, '[^;]+') do
-    if elem then
-      local speed = speed_int_noconvert(elem)
-      if speed ~= nil and (largest_speed == nil or largest_speed < speed) then
-        largest_speed = speed
-      end
-    end
-  end
-
-  return largest_speed
 end
 
 -- Speed label and dominant speed, taking the preferred direction and forward, backward an non-directional speed into account
