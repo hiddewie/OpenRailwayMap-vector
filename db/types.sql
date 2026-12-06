@@ -20,8 +20,3 @@ CREATE TYPE route_platform_type AS ENUM (
   'forward:platform',
   'backward:platform'
 );
-
-CREATE TYPE route_track_type AS ENUM (
-  'railway',
-  'tracks'
-);

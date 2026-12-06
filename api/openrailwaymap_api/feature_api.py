@@ -33,8 +33,7 @@ class FeatureAPI:
         self.wikidata_api = wikidata_api
 
     async def __call__(self, *, source, layer, id, lang=None):
-        source_layer = source if layer is None else f'{source}-{layer}'
-        catalog_data = await self.feature_catalog_data(source_layer, id, lang)
+        catalog_data = await self.feature_catalog_data(f'{source}-{layer}', id, lang)
         if not catalog_data:
             return None
 
