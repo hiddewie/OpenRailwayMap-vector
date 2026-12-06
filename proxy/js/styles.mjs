@@ -1947,7 +1947,7 @@ const routeText = {
     ],
     'symbol-z-order': 'source',
     'symbol-placement': 'line',
-    'text-field': ['coalesce', ['get', 'name'], ['get', 'ref'], ''],
+    'text-field': ['coalesce', ['get', 'label'], ''],
     'text-font': font.bold,
     'text-size': 11,
     'text-padding': 10,

@@ -395,14 +395,8 @@ Content-Type: application/geo+json
 [Asserts]
 jsonpath "$.id" == 64050
 jsonpath "$.type" == "Feature"
-jsonpath "$.properties.to" == "S Spindlersfeld"
-jsonpath "$.properties.ref" == "S47"
-jsonpath "$.properties.from" == "S Südkreuz"
-jsonpath "$.properties.name" == "S47: S Südkreuz => S Spindlersfeld"
-jsonpath "$.properties.type" == "light_rail"
-jsonpath "$.properties.color" == "#BA8A4D"
 jsonpath "$.properties.osm_id" == 64050
-jsonpath "$.properties.operator" == "S-Bahn Berlin GmbH"
+jsonpath "$.properties.label" == "S47: S Südkreuz => S Spindlersfeld"
 jsonpath "$.geometry.type" == "LineString"
 jsonpath "$.geometry.coordinates" count > 0
 
@@ -835,5 +829,24 @@ jsonpath "$.properties.usage" == "main"
 jsonpath "$.properties.voltage" == 15000
 jsonpath "$.properties.note" == null
 jsonpath "$.properties.description" == null
+
+# Route
+GET {{base_url}}/feature/route/142135
+HTTP 200
+Content-Type: application/json
+[Asserts]
+jsonpath "$.properties.osm_id" == 142135
+jsonpath "$.properties.osm_type" == "R"
+jsonpath "$.properties.type" == "tram"
+jsonpath "$.properties.from" == "Bahnhof Rehbrücke"
+jsonpath "$.properties.to" == "Glienicker Brücke"
+jsonpath "$.properties.via" == null
+jsonpath "$.properties.name" == "Tram 93: Bahnhof Rehbrücke => Glienicker Brücke"
+jsonpath "$.properties.ref" == "93"
+jsonpath "$.properties.operator" == "ViP Verkehrsbetrieb Potsdam GmbH"
+jsonpath "$.properties.network" == "Verkehrsverbund Berlin-Brandenburg"
+jsonpath "$.properties.brand" == null
+jsonpath "$.properties.interval" == "20"
+jsonpath "$.properties.opening_hours" == "Mo-Fr 05:37-19:37,19:54-20:34; Sa 08:57-19:37,19:54-20:34; PH,Su 10:57-19:37,19:54-20:34"
 
 # No test for interlocking because no such features exist in the test data

@@ -13,7 +13,8 @@ class RouteAPI:
             FROM (
                 SELECT
                     r.osm_id as osm_id,
-                    ST_LineMerge(st_collect(l.way)) as way
+                    ST_LineMerge(st_collect(l.way)) as way,
+                    any_value(COALESCE(r.name, r.ref)) as label
                 from routes r
                 join route_line rl
                     on rl.route_id = r.osm_id
