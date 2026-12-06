@@ -1,3 +1,9 @@
+-- Update tracks from railway and tracks routes
+
+UPDATE railway_line l SET name = rt.name FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.name IS NULL AND rt.name IS NOT NULL;
+UPDATE railway_line l SET ref = rt.ref FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.ref IS NULL AND rt.ref IS NOT NULL;
+UPDATE railway_line l SET operator = rt.operator FROM route_track_line rtl JOIN route_track rt on rtl.route_track_id = rt.osm_id WHERE l.osm_id = rtl.line_osm_id AND l.operator IS NULL AND rt.operator IS NOT NULL;
+
 -- Views for railway lines, materialized for more efficient queries
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS line_route_count AS

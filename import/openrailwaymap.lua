@@ -1875,6 +1875,7 @@ function osm2pgsql.process_relation(object)
         tags = tags,
         name = tags.name,
         ref = tags.ref,
+        -- TODO other railway line fields
         operator = split_semicolon_to_sql_array(tags.operator),
       })
     end
