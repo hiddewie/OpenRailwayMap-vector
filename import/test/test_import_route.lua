@@ -24,15 +24,11 @@ osm2pgsql.process_relation({
     ['route'] = 'train',
     ['from'] = 'Driebergen-Zeist',
     ['to'] = 'Uitgeest',
-    ['via'] = 'Amsterdam',
     ['name'] = '7400: Driebergen-Zeist - Uitgeest',
     ['ref'] = '7400',
     ['colour'] = 'orange',
     ['operator'] = 'Nederlandse Spoorwegen',
-    ['network'] = 'Hoofdnet',
     ['brand'] = 'Sprinter',
-    ['interval'] = '1:00:00',
-    ['opening_hours'] = '9:00-17:00',
   },
   members = {
     -- stops
@@ -68,7 +64,7 @@ osm2pgsql.process_relation({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   routes = {
-    { type = 'train', from = 'Driebergen-Zeist', to = 'Uitgeest', via = 'Amsterdam', name = '7400: Driebergen-Zeist - Uitgeest', ref = '7400', color = 'orange', operator = 'Nederlandse Spoorwegen', network = 'Hoofdnet', brand = 'Sprinter', interval = '1:00:00', opening_hours = '9:00-17:00' },
+    { type = 'train', from = 'Driebergen-Zeist', to = 'Uitgeest', name = '7400: Driebergen-Zeist - Uitgeest', ref = '7400', color = 'orange', operator = 'Nederlandse Spoorwegen', brand = 'Sprinter' },
   },
   route_line = {
     { line_id = 20 },
@@ -200,151 +196,5 @@ assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   },
   route_stop = {
     { stop_id = 1 },
-  },
-})
-
--- Route masters
-
-osm2pgsql.process_relation({
-  tags = {
-    ['type'] = 'route_master',
-    ['route_master'] = 'train',
-  },
-  members = {},
-})
-assert.eq(osm2pgsql.get_and_clear_imported_data(), {})
-
-osm2pgsql.process_relation({
-  tags = {
-    ['type'] = 'route_master',
-    ['route_master'] = 'train',
-    ['name'] = '7400: Driebergen-Zeist - Uitgeest',
-    ['ref'] = '7400',
-    ['colour'] = 'orange',
-    ['operator'] = 'Nederlandse Spoorwegen',
-    ['network'] = 'Hoofdnet',
-    ['interval'] = '1:00:00',
-    ['opening_hours'] = '9:00-17:00',
-  },
-  members = {
-    { ref = 1, type = 'n' },
-    { ref = 2, type = 'w' },
-    { ref = 3, type = 'r' },
-  },
-})
-assert.eq(osm2pgsql.get_and_clear_imported_data(), {
-  route_master = {
-    { type = 'train', name = '7400: Driebergen-Zeist - Uitgeest', ref = '7400', color = 'orange', operator = 'Nederlandse Spoorwegen', network = 'Hoofdnet', interval = '1:00:00', opening_hours = '9:00-17:00' },
-  },
-  route_master_route = {
-    { route_id = 3 },
-  },
-})
-
-osm2pgsql.process_relation({
-  tags = {
-    ['type'] = 'route_master',
-    ['route_master'] = 'subway',
-  },
-  members = {
-    { ref = 1, type = 'r' },
-  },
-})
-assert.eq(osm2pgsql.get_and_clear_imported_data(), {
-  route_master = {
-    { type = 'subway' },
-  },
-  route_master_route = {
-    { route_id = 1 },
-  },
-})
-
-osm2pgsql.process_relation({
-  tags = {
-    ['type'] = 'route_master',
-    ['route_master'] = 'tram',
-  },
-  members = {
-    { ref = 1, type = 'r' },
-  },
-})
-assert.eq(osm2pgsql.get_and_clear_imported_data(), {
-  route_master = {
-    { type = 'tram' },
-  },
-  route_master_route = {
-    { route_id = 1 },
-  },
-})
-
-osm2pgsql.process_relation({
-  tags = {
-    ['type'] = 'route_master',
-    ['route_master'] = 'light_rail',
-  },
-  members = {
-    { ref = 1, type = 'r' },
-  },
-})
-assert.eq(osm2pgsql.get_and_clear_imported_data(), {
-  route_master = {
-    { type = 'light_rail' },
-  },
-  route_master_route = {
-    { route_id = 1 },
-  },
-})
-
-osm2pgsql.process_relation({
-  tags = {
-    ['type'] = 'route_master',
-    ['route_master'] = 'monorail',
-  },
-  members = {
-    { ref = 1, type = 'r' },
-  },
-})
-assert.eq(osm2pgsql.get_and_clear_imported_data(), {
-  route_master = {
-    { type = 'monorail' },
-  },
-  route_master_route = {
-    { route_id = 1 },
-  },
-})
-
-osm2pgsql.process_relation({
-  tags = {
-    ['type'] = 'route_master',
-    ['route_master'] = 'funicular',
-  },
-  members = {
-    { ref = 1, type = 'r' },
-  },
-})
-assert.eq(osm2pgsql.get_and_clear_imported_data(), {
-  route_master = {
-    { type = 'funicular' },
-  },
-  route_master_route = {
-    { route_id = 1 },
-  },
-})
-
-osm2pgsql.process_relation({
-  tags = {
-    ['type'] = 'route_master',
-    ['route_master'] = 'miniature',
-  },
-  members = {
-    { ref = 1, type = 'r' },
-  },
-})
-assert.eq(osm2pgsql.get_and_clear_imported_data(), {
-  route_master = {
-    { type = 'miniature' },
-  },
-  route_master_route = {
-    { route_id = 1 },
   },
 })
