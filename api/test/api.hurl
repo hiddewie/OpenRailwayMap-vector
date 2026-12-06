@@ -848,5 +848,9 @@ jsonpath "$.properties.network" == "Verkehrsverbund Berlin-Brandenburg"
 jsonpath "$.properties.brand" == null
 jsonpath "$.properties.interval" == "20"
 jsonpath "$.properties.opening_hours" == "Mo-Fr 05:37-19:37,19:54-20:34; Sa 08:57-19:37,19:54-20:34; PH,Su 10:57-19:37,19:54-20:34"
+jsonpath "$.properties.related_routes" count == 4
+jsonpath "$.properties.related_routes[0].label" == "Tram 93: Glienicker Brücke => Bahnhof Rehbrücke"
+jsonpath "$.properties.related_routes[0].color" == "#FE9800"
+jsonpath "$.properties.related_routes[0].route_id" == "1509471"
 
 # No test for interlocking because no such features exist in the test data
