@@ -1,5 +1,4 @@
 local tag_functions = require('tags')
-local debug_functions = require('debug')
 
 local function map(tbl, f)
   if not tbl then
@@ -570,6 +569,32 @@ local route_master_route = osm2pgsql.define_table({
   indexes = {
     { column = 'route_master_id', method = 'btree' },
     { column = 'route_id', method = 'btree' },
+  },
+})
+
+local route_track = osm2pgsql.define_table({
+  name = 'route_track',
+  ids = { type = 'relation', id_column = 'osm_id', create_index = 'primary_key' },
+  columns = {
+    { column = 'type', sql_type = 'text', not_null = true }, -- TODO proper enum type
+    { column = 'name', type = 'text' },
+    { column = 'ref', type = 'text' },
+    -- TODO include from/to/via?
+    { column = 'operator', sql_type = 'text[]' },
+  },
+  indexes = {},
+})
+
+local route_track_line = osm2pgsql.define_table({
+  name = 'route_track_line',
+  ids = { type = 'relation', id_column = 'route_track_id' },
+  columns = {
+    -- May reference multiple (split) railway lines with the same OSM ID
+    { column = 'line_osm_id', sql_type = 'int8', not_null = true },
+  },
+  indexes = {
+    { column = 'route_track_id', method = 'btree' },
+    { column = 'line_osm_id', method = 'btree' },
   },
 })
 
@@ -1738,6 +1763,7 @@ function osm2pgsql.process_way(object)
 end
 
 local route_values = osm2pgsql.make_check_values_func(vehicles)
+local route_track_values = osm2pgsql.make_check_values_func({'railway', 'tracks'})
 local route_stop_relation_roles = osm2pgsql.make_check_values_func({'stop', 'station', 'stop_exit_only', 'stop_entry_only', 'forward_stop', 'backward_stop', 'forward:stop', 'backward:stop', 'stop_position', 'halt'})
 local route_stop_values = osm2pgsql.make_check_values_func({'stop_exit_only', 'stop_entry_only'}) -- Values from route_stop_relation_roles indicating special stop positions
 local route_platform_relation_roles = osm2pgsql.make_check_values_func({'platform', 'platform_exit_only', 'platform_entry_only', 'forward:platform', 'backward:platform'})
@@ -1826,6 +1852,30 @@ function osm2pgsql.process_relation(object)
         color = tags.colour,
         opening_hours = tags.opening_hours,
         interval = tags.interval,
+      })
+    end
+  end
+
+  if tags.type == 'route' and route_track_values(tags.route) then
+    local has_members = false
+    for _, member in ipairs(object.members) do
+      if member.type == 'w' and member.role == '' then
+        route_track_line:insert({
+          line_osm_id = member.ref,
+        })
+        has_members = true
+      end
+    end
+
+    -- TODO process nodes with site role
+
+    if has_members then
+      route_track:insert({
+        type = tags.route,
+        tags = tags,
+        name = tags.name,
+        ref = tags.ref,
+        operator = split_semicolon_to_sql_array(tags.operator),
       })
     end
   end
