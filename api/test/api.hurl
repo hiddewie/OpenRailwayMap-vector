@@ -6,8 +6,8 @@ HTTP 200
 GET {{base_url}}/replication_timestamp
 HTTP 200
 [Asserts]
-jsonpath "$.replication_timestamp" != null
-jsonpath "$.import_timestamp" != null
+jsonpath "$.replication_timestamp" == "2026-12-04T21:21:30Z"
+jsonpath "$.import_timestamp" == "2026-12-04T21:21:30Z"
 
 # Facility request
 GET {{base_url}}/facility
