@@ -521,6 +521,7 @@ tags:
   - { tag: 'railway:signal:train_protection_distant:ref', title: 'Train protection distant reference' }
   - { tag: 'railway:signal:traversable', title: 'Traversable' }
   - { tag: 'railway:signal:traversable:form', title: 'Traversable form' }
+  - { tag: 'railway:signal:traversable:passing_light', title: 'Traversable passing light', type: boolean }
   - { tag: 'railway:signal:traversable:type', title: 'Traversable type' }
   - { tag: 'railway:signal:whistle', title: 'Whistle' }
   - { tag: 'railway:signal:whistle:caption', title: 'Whistle caption' }
@@ -7070,6 +7071,11 @@ features:
       - default: 'fr/signals/Cn'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7095,6 +7101,11 @@ features:
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/Cn-VL' }
         default: 'fr/signals/aspects/Cn-C'
       - default: 'fr/plates/ID_Nf'
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
         position: bottom
       - match: 'railway:signal:main:type'
         cases:
@@ -7148,6 +7159,11 @@ features:
       - default: 'fr/signals/aspects/F-cache'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7176,6 +7192,11 @@ features:
         default: 'fr/signals/aspects/F-C'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7193,6 +7214,11 @@ features:
       - default: 'fr/signals/H'
       - default: 'fr/signals/aspects/H-cache'
       - default: 'fr/plates/ID_Nf'
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
         position: bottom
       - match: 'railway:signal:main:type'
         cases:
@@ -7224,6 +7250,11 @@ features:
         default: 'fr/signals/aspects/H-C'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7242,6 +7273,11 @@ features:
       - default: 'fr/signals/C'
       - default: 'fr/signals/aspects/C-cache'
       - default: 'fr/plates/ID_Nf'
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
         position: bottom
       - match: 'railway:signal:main:type'
         cases:
@@ -7270,6 +7306,11 @@ features:
         default: 'fr/signals/aspects/C-C'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7293,6 +7334,11 @@ features:
           - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/Cv_bas_V-M' }
         default: 'fr/signals/aspects/Cv_bas_V-Cv'
       - default: 'fr/plates/ID_Nf'
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
         position: bottom
       - match: 'railway:signal:main:type'
         cases:
@@ -7318,6 +7364,11 @@ features:
         default: 'fr/signals/aspects/Cv_bas-Cv'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7334,6 +7385,11 @@ features:
     icon:
       - default: 'fr/signals/A'
       - default: 'fr/plates/ID_Nf'
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
         position: bottom
       - match: 'railway:signal:main:type'
         cases:
@@ -7359,6 +7415,11 @@ features:
         default: 'fr/signals/aspects/A-Cv'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7375,6 +7436,11 @@ features:
     icon:
       - default: 'fr/signals/F'
       - default: 'fr/plates/ID_Nf'
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
         position: bottom
       - match: 'railway:signal:main:type'
         cases:
@@ -7404,6 +7470,11 @@ features:
         default: 'fr/signals/aspects/F-Cv'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7420,6 +7491,11 @@ features:
     icon:
       - default: 'fr/signals/H'
       - default: 'fr/plates/ID_Nf'
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
         position: bottom
       - match: 'railway:signal:main:type'
         cases:
@@ -7451,6 +7527,11 @@ features:
         default: 'fr/signals/aspects/H-Cv'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7468,6 +7549,11 @@ features:
     icon:
       - default: 'fr/signals/C'
       - default: 'fr/plates/ID_Nf'
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
         position: bottom
       - match: 'railway:signal:main:type'
         cases:
@@ -7496,6 +7582,11 @@ features:
         default: 'fr/signals/aspects/C-Cv'
       - default: 'fr/plates/ID_Nf'
         position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:BM', value: 'fr/plates/BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:BM', value: 'fr/plates/BM' }
@@ -7512,6 +7603,12 @@ features:
     exampleIcon: 'fr/signals/examples/A-deactivated'
     icon:
       - default: 'fr/signals/A'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
+          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -7536,6 +7633,12 @@ features:
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/A_BAL-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/A_BAL-VL' }
         default: 'fr/signals/aspects/A_BAL-S'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
+          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -7559,6 +7662,12 @@ features:
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/A-S' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/A-VL' }
         default: 'fr/signals/aspects/A-S'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
+          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -7576,6 +7685,12 @@ features:
     icon:
       - default: 'fr/signals/F'
       - default: 'fr/signals/aspects/F-cache'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
+          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -7602,6 +7717,12 @@ features:
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-VL' }
         default: 'fr/signals/aspects/F-S'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
+          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -7619,6 +7740,12 @@ features:
     icon:
       - default: 'fr/signals/H'
       - default: 'fr/signals/aspects/H-cache'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
+          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -7647,6 +7774,12 @@ features:
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-VL' }
         default: 'fr/signals/aspects/H-S'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
+          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -7665,6 +7798,12 @@ features:
     icon:
       - default: 'fr/signals/C'
       - default: 'fr/signals/aspects/C-cache'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
+          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -7689,6 +7828,12 @@ features:
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-VL' }
         default: 'fr/signals/aspects/C-S'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
+          - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
+          - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
+        position: bottom
       - match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -8831,9 +8976,18 @@ features:
         position: bottom
       - default: 'fr/signs/TVM_stop_marker_top'
         position: bottom
+      - match: 'railway:signal:traversable:passing_light'
+        cases:
+          - { value: 'fr/signals/passing_light' }
+        position: bottom
       - match: 'railway:signal:train_protection:main:passing_light'
         cases:
           - { value: 'fr/signals/passing_light' }
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:Nf', value: 'fr/plates/ID_Nf' }
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
         position: bottom
       - match: 'railway:signal:train_protection:main:type'
         cases:
@@ -8862,9 +9016,18 @@ features:
           - { exact: 'right', value: 'fr/signs/ETCS_stop_marker_right' }
         default: 'fr/signs/TVM_stop_marker_left'
         position: right
+      - match: 'railway:signal:traversable:passing_light'
+        cases:
+          - { value: 'fr/signals/passing_light' }
+        position: bottom
       - match: 'railway:signal:train_protection:main:passing_light'
         cases:
           - { value: 'fr/signals/passing_light' }
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:Nf', value: 'fr/plates/ID_Nf' }
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
         position: bottom
       - match: 'railway:signal:train_protection:main:type'
         cases:
@@ -8927,9 +9090,18 @@ features:
           - { exact: 'right', value: 'fr/signs/TVM_stop_marker_right' }
           - { any: ['bridge', 'overhead'], value: 'fr/signs/TVM_stop_marker_top' }
         default: 'fr/signs/TVM_stop_marker_left'
+      - match: 'railway:signal:traversable:passing_light'
+        cases:
+          - { value: 'fr/signals/passing_light' }
+        position: bottom
       - match: 'railway:signal:train_protection:main:passing_light'
         cases:
           - { value: 'fr/signals/passing_light' }
+        position: bottom
+      - match: 'railway:signal:traversable'
+        cases:
+          - { exact: 'FR:Nf', value: 'fr/plates/ID_Nf' }
+          - { exact: 'FR:F', value: 'fr/plates/ID_F' }
         position: bottom
       - match: 'railway:signal:train_protection:main:type'
         cases:
