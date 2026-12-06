@@ -576,11 +576,18 @@ local route_track = osm2pgsql.define_table({
   name = 'route_track',
   ids = { type = 'relation', id_column = 'osm_id', create_index = 'primary_key' },
   columns = {
-    { column = 'type', sql_type = 'text', not_null = true }, -- TODO proper enum type
+    { column = 'type', sql_type = 'route_track_type', not_null = true },
     { column = 'name', type = 'text' },
     { column = 'ref', type = 'text' },
-    -- TODO include from/to/via?
     { column = 'operator', sql_type = 'text[]' },
+    { column = 'wikidata', type = 'text' },
+    { column = 'wikimedia_commons', type = 'text' },
+    { column = 'wikimedia_commons_file', type = 'text' },
+    { column = 'image', type = 'text' },
+    { column = 'mapillary', type = 'text' },
+    { column = 'wikipedia', type = 'text' },
+    { column = 'note', type = 'text' },
+    { column = 'description', type = 'text' },
   },
   indexes = {},
 })
@@ -1872,11 +1879,17 @@ function osm2pgsql.process_relation(object)
     if has_members then
       route_track:insert({
         type = tags.route,
-        tags = tags,
         name = tags.name,
         ref = tags.ref,
-        -- TODO other railway line fields
         operator = split_semicolon_to_sql_array(tags.operator),
+        wikidata = tags.wikidata,
+        wikimedia_commons = wikimedia_commons,
+        wikimedia_commons_file = wikimedia_commons_file,
+        image = image,
+        mapillary = tags.mapillary,
+        wikipedia = tags.wikipedia,
+        note = tags.note,
+        description = tags.description,
       })
     end
   end
