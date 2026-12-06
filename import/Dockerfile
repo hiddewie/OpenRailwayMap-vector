@@ -81,9 +81,7 @@ RUN mkdir -p /openrailwaymap
 WORKDIR /openrailwaymap
 
 COPY import/sql sql
-COPY import/docker-startup.sh docker-startup.sh
-COPY import/openrailwaymap.lua openrailwaymap.lua
-COPY import/osmium-tags-filter osmium-tags-filter
+COPY import/docker-startup.sh import/osm2pgsql-openrailwaymap.lua import/openrailwaymap.lua import/debug_tools.lua import/osmium-tags-filter ./
 
 RUN echo '\\timing' >> ~/.psqlrc
 
