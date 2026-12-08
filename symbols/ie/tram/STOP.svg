@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg width="14" height="14" version="1.1" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+ <rect x="2.7756e-16" y="-4.0246e-16" width="14" height="14" ry="1" stroke="#363636" stroke-width=".1"/>
+ <circle cx="7.0411" cy="7.0729" r="5" fill-opacity="0" stroke="#252525" stroke-opacity=".88325" stroke-width=".7"/>
+ <g fill="#fff" stroke-width="0">
+  <circle transform="rotate(-90)" cx="-6.9744" cy="10.731" r=".4"/>
+  <circle transform="rotate(-90)" cx="-6.9847" cy="9.6469" r=".4"/>
+  <circle transform="rotate(-90)" cx="-6.9971" cy="8.5637" r=".4"/>
+  <circle transform="rotate(-90)" cx="-7.029" cy="5.378" r=".4"/>
+  <circle transform="rotate(-90)" cx="-7.0414" cy="4.3376" r=".4"/>
+  <circle transform="rotate(-90)" cx="-7.0608" cy="3.3267" r=".4"/>
+ </g>
+</svg>
