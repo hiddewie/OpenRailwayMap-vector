@@ -276,14 +276,9 @@ tags:
   - { tag: 'railway:signal:regime', title: 'Signal regime' }
   - { tag: 'railway:signal:position', title: 'Position', description: 'Position of the signal in the direction facing the signal' }
   - { tag: 'railway:signal:location', title: 'Location' }
-<<<<<<< HEAD
-  - { tag: 'railway:signal:vegetation', title: 'Vegetation board', type: boolean }
-  - { tag: 'railway:signal:vegetation:form', title: 'Vegetation board form' }
-=======
   - { tag: 'railway:signal:caption', title: 'Caption' }
   - { tag: 'railway:signal:vegitation', title: 'Vegitation board', type: boolean }
   - { tag: 'railway:signal:vegitation:form', title: 'Vegitation board form' }
->>>>>>> 9bf8f0d48682491a40463677c934e42a62e5f4a9
   - { tag: 'railway:signal:tunnel', title: 'Tunnel', type: boolean }
   - { tag: 'railway:signal:tunnel:form', title: 'Tunnel form' }
   - { tag: 'railway:signal:tunnel:number', title: 'Tunnel number'}
@@ -5811,11 +5806,8 @@ features:
 
   # --- ES --- #
 
-<<<<<<< HEAD
   ## Señales de 5, 4, 3 y 2 focos (FFxx) ##
-=======
   ## Señales fijas fundamentales de 5, 4, 3 y 2 focos (FFxx) ##
->>>>>>> 9bf8f0d48682491a40463677c934e42a62e5f4a9
 
   - description: Señal tipo Adif de 5 focos
     country: ES
@@ -5885,9 +5877,6 @@ features:
 
   - description: Señal tipo Renfe de 3 focos y luz blanca
     country: ES
-<<<<<<< HEAD
-    icon: [ default: 'es/Renfe-3+1-FF8B' ]
-=======
     icon:
       - default: 'es/Renfe-3+1-FF'
       - match: 'railway:signal:main:states'
@@ -5896,7 +5885,6 @@ features:
           - { any: ['ES-RCF:FF5A', 'ES-RCF:FF6'], value: 'es/Renfe-3+1-FF5A' }
         default: 'es/Renfe-3+1-FF1A'
     exampleIcon: 'es/Renfe-3+1'
->>>>>>> 9bf8f0d48682491a40463677c934e42a62e5f4a9
     tags:
       - { tag: 'railway:signal:main', value: 'ES-RCF:FF' }
       - { tag: 'railway:signal:main:shape', value: 'ES-Renfe:3+1' }
@@ -5912,17 +5900,6 @@ features:
       - { tag: 'railway:signal:shunting:shape', value: 'ES-Adif:2' }
       - { tag: 'railway:signal:shunting:form', value: 'light' }
 
-<<<<<<< HEAD
-  - description: Señal tipo Renfe de 3 focos y luz blanca
-    country: ES
-    icon: [ default: 'es/Renfe-3+1-FF8B' ]
-    tags:
-      - { tag: 'railway:signal:main', value: 'ES-RCF:FF' }
-      - { tag: 'railway:signal:main:shape', value: 'ES-Renfe:3+1' }
-      - { tag: 'railway:signal:main:form', value: 'light' }
-
-  ## Cartelones (FIxx)
-=======
   ## Señales fijas indicadoras (FIxx)
 
   - description: Indicadora de salida
@@ -5932,7 +5909,6 @@ features:
       - { tag: 'railway:signal:main_repeated', value: 'ES-RCF:FI2' }
       - { tag: 'railway:signal:main_repeated:form', value: 'light' }
       - { tag: 'railway:signal:main_repeated:states', value: 'ES-RCF:FI2A;ES-RCF:FI2B' }
->>>>>>> 9bf8f0d48682491a40463677c934e42a62e5f4a9
 
   - description: Silbar
     country: ES
@@ -5964,11 +5940,8 @@ features:
       - { tag: 'railway:signal:main:shape', value: 'ES-RCF:FI15C' }
       - { tag: 'railway:signal:main:form', value: 'sign' }
 
-<<<<<<< HEAD
   - description: flecha ascendente
-=======
   - description: Indicadora de rasante (rampa)
->>>>>>> 9bf8f0d48682491a40463677c934e42a62e5f4a9
     country: ES
     icon: [ default: 'es/FI11A' ]
     tags:
@@ -7463,8 +7436,6 @@ features:
       - { tag: 'railway:signal:shunting', value: 'FR:D' }
       - { tag: 'railway:signal:shunting:form', any: [ 'sign', 'light' ] }
 
-<<<<<<< HEAD
-=======
 
   # --- IE --- #
 
@@ -7972,7 +7943,6 @@ features:
       - { tag: 'railway:signal:main:form', value: 'sign' }
       - { tag: 'railway:signal:main', value: 'IE-IE:limit_of_shunt' }
 
->>>>>>> 9bf8f0d48682491a40463677c934e42a62e5f4a9
   # --- GB --- #
 
   - description: Whistle stencil
