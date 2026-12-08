@@ -10631,7 +10631,7 @@ features:
           - { sequence: [ 'right', 'left' ], value: 'ie/FEATHER-LEFT-RIGHT' }
           - { sequence: [ 'left' ], value: 'ie/FEATHER-LEFT' }
           - { sequence: [ 'right' ], value: 'ie/FEATHER-RIGHT' }
-        default: 'gb/route-feather-unknown'
+        default: 'ie/FEATHER-UNKNOWN'
     tags:
       - { tag: 'railway:signal:route', value: 'IE-IE:junction' }
       - { tag: 'railway:signal:route:form', value: 'light' }
