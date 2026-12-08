@@ -24,7 +24,7 @@ function filter_data() {
       --expressions osmium-tags-filter
   fi
 
-  if [[ ! -f "$OSM2PGSQL_TIMESTAMP_FILE" ]]; then
+  if [[ ! -f "$OSM2PGSQL_TIMESTAMP_FILE" ]] && [[ -f "$OSM2PGSQL_INPUT_FILE" ]]; then
     echo " - Outputting OpenStreetMap data timestamp into $OSM2PGSQL_TIMESTAMP_FILE - "
 
     osmium fileinfo \
@@ -79,7 +79,7 @@ function update_datafile() {
 
 function reduce_data() {
   # Remove platforms which are not near any railway line, and also not part of any railway route
-  $PSQL -c "delete from platforms p where not exists(select * from routes r where r.platform_ref_ids @> Array[p.osm_id]) and not exists(select * from railway_line l where st_dwithin(p.way, l.way, 20));"
+  $PSQL -c "delete from platforms p where not exists(select rp.platform_id from route_platform rp where rp.platform_id = p.id) and not exists(select * from railway_line l where st_dwithin(p.way, l.way, 20));"
 }
 
 function transform_data() {
