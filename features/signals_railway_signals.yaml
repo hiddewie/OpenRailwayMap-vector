@@ -491,6 +491,19 @@ tags:
   - { tag: 'railway:signal:switch:states', title: 'Switch states', type: array }
   - { tag: 'railway:signal:switch:turn_direction', title: 'Switch turn direction' }
   - { tag: 'railway:signal:train_protection', title: 'Train protection' }
+  - { tag: 'railway:signal:vegetation', title: 'Vegetation' }
+  - { tag: 'railway:signal:vegetation:caption', title: 'Vegetation caption' }
+  - { tag: 'railway:signal:vegetation:deactivated', title: 'Vegetation deactivated', type: boolean }
+  - { tag: 'railway:signal:vegetation:form', title: 'Vegetation form' }
+  - { tag: 'railway:signal:tunnel_number', title: 'Tunnel number' }
+  - { tag: 'railway:signal:tunnel_number:caption', title: 'Tunnel number caption' }
+  - { tag: 'railway:signal:tunnel_number:deactivated', title: 'Tunnel number deactivated', type: boolean }
+  - { tag: 'railway:signal:tunnel_number:form', title: 'Tunnel number form' }
+  - { tag: 'railway:signal:tunnel_number:number', title: 'Tunnel number value' }
+  - { tag: 'railway:signal:call_on', title: 'Call on' }
+  - { tag: 'railway:signal:call_on:caption', title: 'Call on caption' }
+  - { tag: 'railway:signal:call_on:deactivated', title: 'Call on deactivated', type: boolean }
+  - { tag: 'railway:signal:call_on:form', title: 'Call on form' }
   - { tag: 'railway:signal:train_protection:block_marker:type', title: 'Type of block marker' }
   - { tag: 'railway:signal:train_protection:caption', title: 'Train protection caption' }
   - { tag: 'railway:signal:train_protection:deactivated', title: 'Train protection deactivated', type: boolean }
@@ -592,7 +605,7 @@ types:
   - { type: preheating, category: other }
   - { type: slope, category: other }
   - { type: vegetation, category: other }
-  - { type: tunnel, category: other }
+  - { type: tunnel_number, category: other }
   - { type: call_on, category: shunting }
   - { type: bimode, category: electricity }
   - { type: facility, category: station }
@@ -6072,7 +6085,6 @@ features:
 
   # --- ES --- #
 
-  ## Señales de 5, 4, 3 y 2 focos (FFxx) ##
   ## Señales fijas fundamentales de 5, 4, 3 y 2 focos (FFxx) ##
 
   - description: Señal tipo Adif de 5 focos
@@ -6221,7 +6233,6 @@ features:
       - { tag: 'railway:signal:main:shape', value: 'ES-RCF:FI15C' }
       - { tag: 'railway:signal:main:form', value: 'sign' }
 
-  - description: flecha ascendente
   - description: Indicadora de rasante (rampa)
     country: ES
     icon: [ default: 'es/FI11A' ]
@@ -10289,49 +10300,14 @@ features:
     icon: [ default: 'ie/WHISTLE-BOARD' ]
     tags:
       - { tag: 'railway:signal:whistle', value: 'IE-IE:whistle' }
+      - { tag: 'railway:signal:whistle:form', value: 'sign' }
 
-  - description: Vegitation sign
+  - description: Vegetation sign
     country: IE
     icon: [ default: 'ie/VEG' ]
     tags:
-      - { tag: 'railway:signal:vegitation', value: 'IE-IE:vegitation' }
-
-  - description: Limited clearance sign
-    country: IE
-    icon: [ default: 'ie/LIMITED CLEARANCE' ]
-    tags:
-      - { tag: 'railway', value: 'IE-IE:limited_clearance' }
-
-  - description: Lineside phone
-    country: IE
-    icon: [ default: 'ie/PHONE' ]
-    tags:
-      - { tag: 'railway', value: 'phone' }
-      - { tag: 'operator', value: 'Irish Rail'}
-
-  - description: Level crossing road barriers
-    country: IE
-    icon: [ default: 'ie/LC-ROAD' ]
-    tags:
-      - { tag: 'crossing:light', value: 'yes'}
-      - { tag: 'railway', value: 'level_crossing'}
-      - { tag: 'country', value: 'IE'}
-
-  - description: Level crossing manual gates
-    country: IE
-    icon: [ default: 'ie/LC-NO-GATE' ]
-    tags:
-      - { tag: 'railway', value: 'level_crossing'}
-      - { tag: 'crossing:barrier', value: 'gate'}
-      - { tag: 'country', value: 'IE'}
-
-  - description: Level crossing pedestrian gates
-    country: IE
-    icon: [ default: 'ie/LC-PD' ]
-    tags:
-      - { tag: 'railway', value: 'level_crossing'}
-      - { tag: 'crossing:barrier', value: 'no'}
-      - { tag: 'country', value: 'IE'}
+      - { tag: 'railway:signal:vegetation', value: 'IE-IE:vegetation' }
+      - { tag: 'railway:signal:vegetation:form', value: 'sign' }
 
   - description: Shunting
     country: IE
@@ -10346,58 +10322,71 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'IE-IE:main' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:states', value: 'red;green' }
+      - { tag: 'railway:signal:main:states', all: [ 'red', 'green' ] }
+      - { tag: 'railway:signal:main:states', length: 2 }
 
   - description: Two aspect repeater
     country: IE
     icon: [ default: 'ie/SIGNAL-2ASPECT-DISTANT' ]
-    all:
+    tags:
       - { tag: 'railway:signal:distant', value: 'IE-IE:distant' }
       - { tag: 'railway:signal:main_repeated', value: 'IE-IE:repeater'}
       - { tag: 'railway:signal:distant:form', value: 'light' }
-      - { tag: 'railway:signal:distant:states', value: 'green;amber' }
-      - { tag: 'railway:signal:distant:states', value: 'green;yellow'}
-      - { tag: 'railway:signal:main_repeated:states', value: 'green;amber' }
-      - { tag: 'railway:signal:main_repeated:states', value: 'green;yellow' }
-      - { tag: 'railway:signal:main:repeated:form', value: 'light' }
+      - { tag: 'railway:signal:distant:states', value: 'green' }
+      - { tag: 'railway:signal:distant:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:distant:states', length: 2 }
+      - { tag: 'railway:signal:main_repeated:states', value: 'green' }
+      - { tag: 'railway:signal:main_repeated:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main_repeated:states', length: 2 }
+      - { tag: 'railway:signal:main_repeated:form', value: 'light' }
       - { tag: 'railway:signal:main', value: 'IE-IE:main' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:states', value: 'green;amber' }
-      - { tag: 'railway:signal:main:states', value: 'green;yellow' }
+      - { tag: 'railway:signal:main:states', value: 'green' }
+      - { tag: 'railway:signal:main:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main:states', length: 2 }
 
   - description: Three aspect repeater
     country: IE
     icon: [ default: 'ie/SIGNAL-3ASPECT-REPEATER' ]
-    all:
+    tags:
       - { tag: 'railway:signal:distant', value: 'IE-IE:distant' }
       - { tag: 'railway:signal:main_repeated', value: 'IE-IE:repeater'}
       - { tag: 'railway:signal:distant:form', value: 'light' }
-      - { tag: 'railway:signal:distant:states', value: 'red;green;amber' }
-      - { tag: 'railway:signal:distant:states', value: 'red;green;yellow'}
-      - { tag: 'railway:signal:main_repeated:states', value: 'red;green;amber' }
-      - { tag: 'railway:signal:main_repeated:states', value: 'red;green;yellow' }
-      - { tag: 'railway:signal:main:repeated:form', value: 'light' }
+      - { tag: 'railway:signal:distant:states', value: 'red' }
+      - { tag: 'railway:signal:distant:states', value: 'green' }
+      - { tag: 'railway:signal:distant:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:distant:states', length: 3 }
+      - { tag: 'railway:signal:main_repeated:states', value: 'red' }
+      - { tag: 'railway:signal:main_repeated:states', value: 'green' }
+      - { tag: 'railway:signal:main_repeated:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main_repeated:states', length: 3 }
+      - { tag: 'railway:signal:main_repeated:form', value: 'light' }
       - { tag: 'railway:signal:main', value: 'IE-IE:main' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:states', value: 'red;green;amber' }
-      - { tag: 'railway:signal:main:states', value: 'red;green;yellow' }
+      - { tag: 'railway:signal:main:states', value: 'red' }
+      - { tag: 'railway:signal:main:states', value: 'green' }
+      - { tag: 'railway:signal:main:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main:states', length: 3 }
 
   - description: Three aspect repeater form 2
     country: IE
     icon: [ default: 'ie/SIGNAL-3ASPECT-REPEATER_2' ]
-    all:
+    tags:
       - { tag: 'railway:signal:distant', value: 'IE-IE:distant' }
       - { tag: 'railway:signal:main_repeated', value: 'IE-IE:repeater'}
       - { tag: 'railway:signal:distant:form', value: 'light' }
-      - { tag: 'railway:signal:distant:states', value: 'amber;green;amber' }
-      - { tag: 'railway:signal:distant:states', value: 'yellow;green;yellow'}
-      - { tag: 'railway:signal:main_repeated:states', value: 'amber;green;amber' }
-      - { tag: 'railway:signal:main_repeated:states', value: 'yellow;green;yellow' }
+      - { tag: 'railway:signal:distant:states', all: [ 'green' ] }
+      - { tag: 'railway:signal:distant:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:distant:states', length: 3 }
+      - { tag: 'railway:signal:main_repeated:states', all: [ 'green' ] }
+      - { tag: 'railway:signal:main_repeated:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main_repeated:states', length: 3 }
       - { tag: 'railway:signal:main_repeated:form', value: 'light' }
       - { tag: 'railway:signal:main', value: 'IE-IE:main' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:states', value: 'amber;green;amber' }
-      - { tag: 'railway:signal:main:states', value: 'yellow;green;yellow' }
+      - { tag: 'railway:signal:main:states', all: [ 'green' ] }
+      - { tag: 'railway:signal:main:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main:states', length: 3 }
 
   - description: Three aspect main
     country: IE
@@ -10405,27 +10394,33 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'IE-IE:main' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-
-    all:
-      - { tag: 'railway:signal:main:states', value: 'red;amber;green' }
-      - { tag: 'railway:signal:main:states', value: 'red;yellow;green' }
+      - { tag: 'railway:signal:main:states', value: 'red' }
+      - { tag: 'railway:signal:main:states', value: 'green' }
+      - { tag: 'railway:signal:main:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main:states', length: 3 }
 
   - description: Two aspect distant
     country: IE
     icon: [ default: 'ie/SIGNAL-4ASPECT-REPEATER' ]
-    all:
+    tags:
       - { tag: 'railway:signal:distant', value: 'IE-IE:distant' }
       - { tag: 'railway:signal:main_repeated', value: 'IE-IE:repeater'}
       - { tag: 'railway:signal:distant:form', value: 'light' }
-      - { tag: 'railway:signal:distant:states', value: 'green;amber;red;amber' }
-      - { tag: 'railway:signal:distant:states', value: 'green;yellow;red;yellow' }
-      - { tag: 'railway:signal:main_repeated:states', value: 'green;amber;red;amber' }
-      - { tag: 'railway:signal:main_repeated:states', value: 'green;yellow;red;yellow' }
-      - { tag: 'railway:signal:main:repeated:form', value: 'light' }
+      - { tag: 'railway:signal:distant:states', value: 'red' }
+      - { tag: 'railway:signal:distant:states', value: 'green' }
+      - { tag: 'railway:signal:distant:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:distant:states', length: 4 }
+      - { tag: 'railway:signal:main_repeated:states', value: 'red' }
+      - { tag: 'railway:signal:main_repeated:states', value: 'green' }
+      - { tag: 'railway:signal:main_repeated:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main_repeated:states', length: 4 }
+      - { tag: 'railway:signal:main_repeated:form', value: 'light' }
       - { tag: 'railway:signal:main', value: 'IE-IE:main' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-      - { tag: 'railway:signal:main:states', value: 'green;amber;red;amber' }
-      - { tag: 'railway:signal:main:states', value: 'green;yellow;red;yellow' }
+      - { tag: 'railway:signal:main:states', value: 'red' }
+      - { tag: 'railway:signal:main:states', value: 'green' }
+      - { tag: 'railway:signal:main:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main:states', length: 4 }
 
   - description: Four aspect main
     country: IE
@@ -10433,9 +10428,10 @@ features:
     tags:
       - { tag: 'railway:signal:main', value: 'IE-IE:main' }
       - { tag: 'railway:signal:main:form', value: 'light' }
-    all:
-      - { tag: 'railway:signal:main:states', value: 'red;amber;green;amber' }
-      - { tag: 'railway:signal:main:states', value: 'red;yellow;green;yellow' }
+      - { tag: 'railway:signal:main:states', value: 'red' }
+      - { tag: 'railway:signal:main:states', value: 'green' }
+      - { tag: 'railway:signal:main:states', any: [ 'amber', 'yellow' ] }
+      - { tag: 'railway:signal:main:states', length: 4 }
 
   - description: Fixed danger
     country: IE
@@ -10452,20 +10448,12 @@ features:
       - { tag: 'railway:signal:main', value: 'IE-IE:single' }
       - { tag: 'railway:signal:main:form', value: 'light' }
 
-  - description: Signal disused
-    country: IE
-    icon: [ default: 'ie/SIGNAL-DISUSED' ]
-    tags:
-      - { tag: 'disused:railway', value: 'signal'}
-
   - description: Banner repeater
     country: IE
     icon: [ default: 'ie/BR' ]
     tags:
       - { tag: 'railway:signal:main_repeated', value: 'IE-IE:banner' }
-    all:
-      - { tag: 'railway:signal:main_repeated:form', value: 'light' }
-      - { tag: 'railway:signal:main_repeated:form', value: 'sign' }
+      - { tag: 'railway:signal:main_repeated:form', any: [ 'light', 'sign' ] }
 
   - description: Speed restriction sign
     country: IE
@@ -10483,7 +10471,7 @@ features:
     icon:
     - match: 'railway:signal:speed_limit_distant:speed'
       cases:
-        - { regex: '^(5|10|15|20|25|30|35|40|45|50|55|60|65|70|75|80|85|90|95|100|105|110|115|)$', value: 'ie/SPEED-LIMIT-WARNING-{}', example: 'ie/SPEED-LIMIT-WARNING-{15}' }
+        - { regex: '^(5|10|15|20|25|30|35|40|45|50|55|60|65|70|75|80|85|90|95|100|105|110|115)$', value: 'ie/SPEED-LIMIT-WARNING-{}', example: 'ie/SPEED-LIMIT-WARNING-{15}' }
       default: 'ie/SPEED-LIMIT-WARNING-UNKNOWN'
     tags:
     - { tag: 'railway:signal:speed_limit_distant', value: 'IE-IE:speed_limit_distant' }
@@ -10582,28 +10570,28 @@ features:
 
   - description: Radio CH61
     country: IE
-    icon: [ default: 'ie/RADIO-CH61' ]
+    icon: [ default: 'ie/RAD-CH61' ]
     tags:
       - { tag: 'railway:signal:radio', value: 'IE-IE:radio_CH61' }
       - { tag: 'railway:signal:radio:form', value: 'sign' }
 
   - description: Radio CH63
     country: IE
-    icon: [ default: 'ie/RADIO-CH63' ]
+    icon: [ default: 'ie/RAD-CH63' ]
     tags:
       - { tag: 'railway:signal:radio', value: 'IE-IE:radio_CH63' }
       - { tag: 'railway:signal:radio:form', value: 'sign' }
 
   - description: Radio CH71
     country: IE
-    icon: [ default: 'ie/RADIO-CH71' ]
+    icon: [ default: 'ie/RAD-CH71' ]
     tags:
       - { tag: 'railway:signal:radio', value: 'IE-IE:radio_CH71' }
       - { tag: 'railway:signal:radio:form', value: 'sign' }
 
   - description: Radio CH75
     country: IE
-    icon: [ default: 'ie/RADIO-CH75' ]
+    icon: [ default: 'ie/RAD-CH75' ]
     tags:
       - { tag: 'railway:signal:radio', value: 'IE-IE:radio_CH75' }
       - { tag: 'railway:signal:radio:form', value: 'sign' }
@@ -10621,7 +10609,7 @@ features:
     tags:
       - { tag: 'railway:signal:speed_limit', value: 'IE-IE:speed_limit' }
       - { tag: 'railway:signal:speed_limit:turn_direction', value: 'left' }
-      - { tag: 'railway:signal:main:form', value: 'light' }
+      - { tag: 'railway:signal:speed_limit:form', value: 'sign' }
 
   - description: Speed right
     country: IE
@@ -10630,73 +10618,24 @@ features:
       - { tag: 'railway:signal:speed_limit', value: 'IE-IE:speed_limit' }
       - { tag: 'railway:signal:speed_limit:turn_direction', value: 'right' }
       - { tag: 'railway:signal:speed_limit:form', value: 'sign' }
-  - description: feather left
+  - description: Junction signals (feather)
     country: IE
-    icon: [ default: 'ie/FEATHER-LEFT' ]
+    icon:
+      - match: 'railway:signal:route:states'
+        cases:
+          - { sequence: [ 'left', 'left', 'left' ], value: 'ie/FEATHER-LEFT-X3' }
+          - { sequence: [ 'right', 'right', 'right' ], value: 'ie/FEATHER-RIGHT-X3' }
+          - { sequence: [ 'left', 'left' ], value: 'ie/FEATHER-LEFT-X2' }
+          - { sequence: [ 'right', 'right' ], value: 'ie/FEATHER-RIGHT-X2' }
+          - { sequence: [ 'left', 'right' ], value: 'ie/FEATHER-LEFT-RIGHT' }
+          - { sequence: [ 'right', 'left' ], value: 'ie/FEATHER-LEFT-RIGHT' }
+          - { sequence: [ 'left' ], value: 'ie/FEATHER-LEFT' }
+          - { sequence: [ 'right' ], value: 'ie/FEATHER-RIGHT' }
+        default: 'gb/route-feather-unknown'
     tags:
-      - { tag: 'railway:signal:route', value: 'junction' }
+      - { tag: 'railway:signal:route', value: 'IE-IE:junction' }
       - { tag: 'railway:signal:route:form', value: 'light' }
-    all:
-      - { tag: 'railway:signal:route:turn_direction', value: 'left' }
-      - { tag: 'railway:signal:route:turn_direction', value: 'off;position_1' }
-
-  - description: feather right
-    country: IE
-    icon: [ default: 'ie/FEATHER-RIGHT' ]
-    tags:
-      - { tag: 'railway:signal:route', value: 'junction' }
-      - { tag: 'railway:signal:route:form', value: 'light' }
-    all:
-      - { tag: 'railway:signal:route:turn_direction', value: 'right' }
-      - { tag: 'railway:signal:route:turn_direction', value: 'off;position_1' }
-
-  - description: feather left2
-    country: IE
-    icon: [ default: 'ie/FEATHER-LEFT-X2' ]
-    tags:
-      - { tag: 'railway:signal:route', value: 'junction' }
-      - { tag: 'railway:signal:route:form', value: 'light' }
-    all:
-      - { tag: 'railway:signal:route:turn_direction', value: 'left,left' }
-      - { tag: 'railway:signal:route:turn_direction', value: 'off;position_2' }
-
-  - description: feather left3
-    country: IE
-    icon: [ default: 'ie/FEATHER-LEFT-X3' ]
-    tags:
-      - { tag: 'railway:signal:route', value: 'junction' }
-      - { tag: 'railway:signal:route:form', value: 'light' }
-    all:
-      - { tag: 'railway:signal:route:turn_direction', value: 'left,left,left' }
-      - { tag: 'railway:signal:route:turn_direction', value: 'off;position_3' }
-
-  - description: feather right2
-    country: IE
-    icon: [ default: 'ie/FEATHER-RIGHT-X2' ]
-    tags:
-      - { tag: 'railway:signal:route', value: 'junction' }
-      - { tag: 'railway:signal:route:form', value: 'light' }
-    all:
-      - { tag: 'railway:signal:route:turn_direction', value: 'right,right' }
-      - { tag: 'railway:signal:route:turn_direction', value: 'off;position_2' }
-
-  - description: feather right3
-    country: IE
-    icon: [ default: 'ie/FEATHER-RIGHT-X3' ]
-    tags:
-      - { tag: 'railway:signal:route', value: 'junction' }
-      - { tag: 'railway:signal:route:form', value: 'light' }
-    all:
-      - { tag: 'railway:signal:route:turn_direction', value: 'right,right,right' }
-      - { tag: 'railway:signal:route:turn_direction', value: 'off;position_3' }
-
-  - description: feather left right
-    country: IE
-    icon: [ default: 'ie/FEATHER-LEFT-RIGHT' ]
-    tags:
-      - { tag: 'railway:signal:route', value: 'junction' }
-      - { tag: 'railway:signal:route:form', value: 'light' }
-      - { tag: 'railway:signal:route:turn_direction', any: [ 'left,right', 'right,left' ] }
+      - { tag: 'railway:signal:route:design', value: 'feather' }
 
   - description: Junction signals (theatre)
     country: IE
@@ -10714,7 +10653,8 @@ features:
     country: IE
     icon: [ default: 'ie/CALL ON' ]
     tags:
-      - { tag: 'railway:signal:function:call_on', value: 'IE-IE:call_on' }
+      - { tag: 'railway:signal:call_on', value: 'IE-IE:call_on' }
+      - { tag: 'railway:signal:call_on:form', value: 'sign' }
 
   - description: semaphore HOME
     country: IE
@@ -10741,45 +10681,33 @@ features:
     country: IE
     icon: [ default: 'ie/TUNNEL NUMBER 1' ]
     tags:
-      - { tag: 'railway:signal:tunnel', value: 'IE-IE:tunnel' }
-      - { tag: 'railway:signal:tunnel:number', value: '1' }
-      - { tag: 'railway:signal:tunnel:form', value: 'sign' }
+      - { tag: 'railway:signal:tunnel_number', value: 'IE-IE:tunnel' }
+      - { tag: 'railway:signal:tunnel_number:number', value: '1' }
+      - { tag: 'railway:signal:tunnel_number:form', value: 'sign' }
 
   - description: Tunnel number 2
     country: IE
     icon: [ default: 'ie/TUNNEL NUMBER 2' ]
     tags:
-      - { tag: 'railway:signal:tunnel', value: 'IE-IE:tunnel' }
-      - { tag: 'railway:signal:tunnel:number', value: '2' }
-      - { tag: 'railway:signal:tunnel:form', value: 'sign' }
+      - { tag: 'railway:signal:tunnel_number', value: 'IE-IE:tunnel' }
+      - { tag: 'railway:signal:tunnel_number:number', value: '2' }
+      - { tag: 'railway:signal:tunnel_number:form', value: 'sign' }
 
   - description: Tunnel number 3
     country: IE
     icon: [ default: 'ie/TUNNEL NUMBER 3' ]
     tags:
-      - { tag: 'railway:signal:tunnel', value: 'IE-IE:tunnel' }
-      - { tag: 'railway:signal:tunnel:number', value: '3' }
-      - { tag: 'railway:signal:tunnel:form', value: 'sign' }
+      - { tag: 'railway:signal:tunnel_number', value: 'IE-IE:tunnel' }
+      - { tag: 'railway:signal:tunnel_number:number', value: '3' }
+      - { tag: 'railway:signal:tunnel_number:form', value: 'sign' }
 
   - description: Tunnel number 4
     country: IE
     icon: [ default: 'ie/TUNNEL NUMBER 4' ]
     tags:
-      - { tag: 'railway:signal:tunnel', value: 'IE-IE:tunnel' }
-      - { tag: 'railway:signal:tunnel:number', value: '4' }
-      - { tag: 'railway:signal:tunnel:form', value: 'sign' }
-
-  - description: info board
-    country: IE
-    icon: [ default: 'ie/INFO-BOARD' ]
-    tags:
-      - { tag: 'railway', value: 'IE-IE:info_board' }
-
-  - description: Mile post
-    country: IE
-    icon: [ default: 'ie/MILE-POST' ]
-    tags:
-      - { tag: 'railway', value: 'milestone' }
+      - { tag: 'railway:signal:tunnel_number', value: 'IE-IE:tunnel' }
+      - { tag: 'railway:signal:tunnel_number:number', value: '4' }
+      - { tag: 'railway:signal:tunnel_number:form', value: 'sign' }
 
   - description: Limit of Shunt
     country: IE
@@ -11319,6 +11247,30 @@ features:
     tags:
       - { tag: 'railway:signal:departure', value: 'IT:PAR' }
       - { tag: 'railway:signal:departure:form', value: 'light' }
+
+  - description: Triangle speed limit
+    country: IT
+    icon:
+      - match: 'railway:signal:speed_limit:speed'
+        cases:
+          - { exact: '30', value: 'it/tri-30', description: '30 km/h' }
+          - { exact: '60', value: 'it/tri-60', description: '60 km/h' }
+        default: 'it/tri-unknown'
+    tags:
+      - { tag: 'railway:signal:speed_limit', value: 'IT:TRI' }
+      - { tag: 'railway:signal:speed_limit:form', value: 'sign' }
+
+  - description: Rappel
+    country: IT
+    icon:
+      - match: 'railway:signal:speed_limit:speed'
+        cases:
+          - { exact: '100', value: 'it/rappel-100', description: '100 km/h' }
+          - { exact: '60', value: 'it/rappel-60', description: '60 km/h' }
+        default: 'it/rappel-30'
+    tags:
+      - { tag: 'railway:signal:speed_limit', value: 'IT:RAP' }
+      - { tag: 'railway:signal:speed_limit:form', value: 'light' }
 
   - description: 1ª categoria (1 light)
     country: IT
