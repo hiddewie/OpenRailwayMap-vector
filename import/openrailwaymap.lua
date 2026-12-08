@@ -1279,32 +1279,34 @@ function osm2pgsql.process_node(object)
 
   if railway_poi_values(tags.railway) or tags['tourism'] == 'museum' then
     local feature, rank, minzoom, type = tag_functions.poi(tags)
-    local center = object:as_point()
+    if feature then
+      local center = object:as_point()
 
-    pois:insert({
-      id = string.format("%s-%d", object.type, object.id),
-      way = center,
-      center = center,
-      feature = feature,
-      rank = rank,
-      minzoom = minzoom,
-      type = type,
-      name = tags.name,
-      ref = tags.ref,
-      operator = tags.operator,
-      position = to_sql_array(map(parse_railway_positions(position, position_exact, line_positions), format_railway_position)),
-      radio = tags['railway:radio'],
-      emergency_phone = tags['emergency:phone'],
-      diameter = tags.diameter,
-      wikidata = tags.wikidata,
-      wikimedia_commons = wikimedia_commons,
-      wikimedia_commons_file = wikimedia_commons_file,
-      image = image,
-      mapillary = tags.mapillary,
-      wikipedia = tags.wikipedia,
-      note = tags.note,
-      description = tags.description,
-    })
+      pois:insert({
+        id = string.format("%s-%d", object.type, object.id),
+        way = center,
+        center = center,
+        feature = feature,
+        rank = rank,
+        minzoom = minzoom,
+        type = type,
+        name = tags.name,
+        ref = tags.ref,
+        operator = tags.operator,
+        position = to_sql_array(map(parse_railway_positions(position, position_exact, line_positions), format_railway_position)),
+        radio = tags['railway:radio'],
+        emergency_phone = tags['emergency:phone'],
+        diameter = tags.diameter,
+        wikidata = tags.wikidata,
+        wikimedia_commons = wikimedia_commons,
+        wikimedia_commons_file = wikimedia_commons_file,
+        image = image,
+        mapillary = tags.mapillary,
+        wikipedia = tags.wikipedia,
+        note = tags.note,
+        description = tags.description,
+      })
+    end
   end
 
   if tags.public_transport == 'stop_position' and tags.name then
@@ -1632,33 +1634,35 @@ function osm2pgsql.process_way(object)
 
   if railway_poi_values(tags.railway) or tags['tourism'] == 'museum' then
     local feature, rank, minzoom, type = tag_functions.poi(tags)
-    local position, position_exact, line_positions = find_position_tags(tags)
+    if feature then
+      local position, position_exact, line_positions = find_position_tags(tags)
 
-    local way = object:as_polygon()
-    pois:insert({
-      id = string.format("%s-%d", object.type, object.id),
-      way = way,
-      center = way:centroid(),
-      feature = feature,
-      rank = rank,
-      minzoom = minzoom,
-      type = type,
-      name = tags.name,
-      ref = tags.ref,
-      operator = tags.operator,
-      position = to_sql_array(map(parse_railway_positions(position, position_exact, line_positions), format_railway_position)),
-      radio = tags['railway:radio'],
-      emergency_phone = tags['emergency:phone'],
-      diameter = tags.diameter,
-      wikidata = tags.wikidata,
-      wikimedia_commons = wikimedia_commons,
-      wikimedia_commons_file = wikimedia_commons_file,
-      image = image,
-      mapillary = tags.mapillary,
-      wikipedia = tags.wikipedia,
-      note = tags.note,
-      description = tags.description,
-    })
+      local way = object:as_polygon()
+      pois:insert({
+        id = string.format("%s-%d", object.type, object.id),
+        way = way,
+        center = way:centroid(),
+        feature = feature,
+        rank = rank,
+        minzoom = minzoom,
+        type = type,
+        name = tags.name,
+        ref = tags.ref,
+        operator = tags.operator,
+        position = to_sql_array(map(parse_railway_positions(position, position_exact, line_positions), format_railway_position)),
+        radio = tags['railway:radio'],
+        emergency_phone = tags['emergency:phone'],
+        diameter = tags.diameter,
+        wikidata = tags.wikidata,
+        wikimedia_commons = wikimedia_commons,
+        wikimedia_commons_file = wikimedia_commons_file,
+        image = image,
+        mapillary = tags.mapillary,
+        wikipedia = tags.wikipedia,
+        note = tags.note,
+        description = tags.description,
+      })
+    end
   end
 
   if tags.power == 'catenary_portal' then
