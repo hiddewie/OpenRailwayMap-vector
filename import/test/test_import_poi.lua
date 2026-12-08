@@ -23,6 +23,16 @@ local as_point_mock = function ()
   return point_way
 end
 
+osm2pgsql.process_way({
+  id = 123,
+  type = 'way',
+  tags = {
+    ['railway'] = 'milestone',
+  },
+  as_polygon = as_polygon_mock,
+})
+assert.eq(osm2pgsql.get_and_clear_imported_data(), {})
+
 -- Points of interest
 
 osm2pgsql.process_node({
@@ -616,7 +626,7 @@ osm2pgsql.process_node({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'node-123', way = point_way, center = point_way, feature = 'general/level-crossing', rank = 46, type = 'level_crossing', minzoom = 15, emergency_phone = '041/785302' },
+    { id = 'node-123', way = point_way, center = point_way, feature = 'general/level-crossing', rank = 49, type = 'level_crossing', minzoom = 15, emergency_phone = '041/785302' },
   },
 })
 
@@ -631,7 +641,7 @@ osm2pgsql.process_node({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'node-123', way = point_way, center = point_way, feature = 'general/level-crossing-light', rank = 45, type = 'level_crossing', minzoom = 15 },
+    { id = 'node-123', way = point_way, center = point_way, feature = 'general/level-crossing-light', rank = 48, type = 'level_crossing', minzoom = 15 },
   },
 })
 
@@ -646,7 +656,7 @@ osm2pgsql.process_node({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'node-123', way = point_way, center = point_way, feature = 'general/level-crossing-barrier', rank = 44, type = 'level_crossing', minzoom = 15 },
+    { id = 'node-123', way = point_way, center = point_way, feature = 'general/level-crossing-barrier', rank = 47, type = 'level_crossing', minzoom = 15 },
   },
 })
 
@@ -676,7 +686,7 @@ osm2pgsql.process_node({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'node-123', way = point_way, center = point_way, feature = 'general/crossing', rank = 47, type = 'level_crossing', minzoom = 15 },
+    { id = 'node-123', way = point_way, center = point_way, feature = 'general/crossing', rank = 50, type = 'level_crossing', minzoom = 15 },
   },
 })
 
@@ -690,7 +700,7 @@ osm2pgsql.process_node({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'node-123', way = point_way, center = point_way, feature = 'general/hirail_access', rank = 48, type = 'facility', minzoom = 16 },
+    { id = 'node-123', way = point_way, center = point_way, feature = 'general/hirail_access', rank = 51, type = 'facility', minzoom = 16 },
   },
 })
 
@@ -704,7 +714,7 @@ osm2pgsql.process_node({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'node-123', way = point_way, center = point_way, feature = 'general/phone', rank = 49, type = 'equipment', minzoom = 16 },
+    { id = 'node-123', way = point_way, center = point_way, feature = 'general/phone', rank = 53, type = 'equipment', minzoom = 16 },
   },
 })
 
@@ -718,7 +728,7 @@ osm2pgsql.process_node({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'node-123', way = point_way, center = point_way, feature = 'general/buffer_stop', rank = 50, type = 'train_protection', minzoom = 16 },
+    { id = 'node-123', way = point_way, center = point_way, feature = 'general/buffer_stop', rank = 58, type = 'train_protection', minzoom = 16 },
   },
   signals = {
     { railway = 'buffer_stop', way = point_way },
@@ -735,7 +745,7 @@ osm2pgsql.process_node({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'node-123', way = point_way, center = point_way, feature = 'general/derail', rank = 51, type = 'train_protection', minzoom = 16 },
+    { id = 'node-123', way = point_way, center = point_way, feature = 'general/derail', rank = 59, type = 'train_protection', minzoom = 16 },
   },
   signals = {
     { railway = 'derail', way = point_way },
@@ -752,7 +762,7 @@ osm2pgsql.process_node({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'node-123', way = point_way, center = point_way, feature = 'general/retarder', rank = 52, type = 'equipment', minzoom = 16 },
+    { id = 'node-123', way = point_way, center = point_way, feature = 'general/retarder', rank = 60, type = 'equipment', minzoom = 16 },
   },
 })
 
@@ -1338,7 +1348,7 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/level-crossing', rank = 46, type = 'level_crossing', minzoom = 15 },
+    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/level-crossing', rank = 49, type = 'level_crossing', minzoom = 15 },
   },
 })
 
@@ -1353,7 +1363,7 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/level-crossing-light', rank = 45, type = 'level_crossing', minzoom = 15 },
+    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/level-crossing-light', rank = 48, type = 'level_crossing', minzoom = 15 },
   },
 })
 
@@ -1368,7 +1378,7 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/level-crossing-barrier', rank = 44, type = 'level_crossing', minzoom = 15 },
+    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/level-crossing-barrier', rank = 47, type = 'level_crossing', minzoom = 15 },
   },
 })
 
@@ -1398,7 +1408,7 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/crossing', rank = 47, type = 'level_crossing', minzoom = 15 },
+    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/crossing', rank = 50, type = 'level_crossing', minzoom = 15 },
   },
 })
 
@@ -1412,7 +1422,7 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/hirail_access', rank = 48, type = 'facility', minzoom = 16 },
+    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/hirail_access', rank = 51, type = 'facility', minzoom = 16 },
   },
 })
 
@@ -1426,7 +1436,7 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/phone', rank = 49, type = 'equipment', minzoom = 16 },
+    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/phone', rank = 53, type = 'equipment', minzoom = 16 },
   },
 })
 
@@ -1440,7 +1450,7 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/buffer_stop', rank = 50, type = 'train_protection', minzoom = 16 },
+    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/buffer_stop', rank = 58, type = 'train_protection', minzoom = 16 },
   },
 })
 
@@ -1454,7 +1464,7 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/derail', rank = 51, type = 'train_protection', minzoom = 16 },
+    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/derail', rank = 59, type = 'train_protection', minzoom = 16 },
   },
 })
 
@@ -1468,6 +1478,6 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   pois = {
-    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/retarder', rank = 52, type = 'equipment', minzoom = 16 },
+    { id = 'way-123', way = polygon_way, center = point_way, feature = 'general/retarder', rank = 60, type = 'equipment', minzoom = 16 },
   },
 })

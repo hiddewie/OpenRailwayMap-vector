@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="94.606529mm"
+   height="160.65097mm"
+   viewBox="0 0 94.606529 160.65097"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="SI_SIGN.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="true"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.08"
+     inkscape:cx="201.85185"
+     inkscape:cy="285.64815"
+     inkscape:window-width="1680"
+     inkscape:window-height="987"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-51.739741,-60.979357)">
+    <path
+       sodipodi:type="star"
+       style="fill:#fffffa;fill-opacity:1;stroke:#000000;stroke-width:4.48481302;stroke-dasharray:none;stroke-opacity:1;stroke-linejoin:miter;stroke-linecap:round;paint-order:stroke markers fill"
+       id="path1"
+       inkscape:flatsided="true"
+       sodipodi:sides="4"
+       sodipodi:cx="62.358009"
+       sodipodi:cy="66.355316"
+       sodipodi:r1="45.576324"
+       sodipodi:r2="32.227329"
+       sodipodi:arg1="1.5532543"
+       sodipodi:arg2="2.3386524"
+       inkscape:rounded="0.03"
+       inkscape:randomized="0"
+       d="m 63.157469,111.92463 c -1.933342,0.0339 -46.334854,-42.836512 -46.368772,-44.769854 -0.03392,-1.933342 42.83651,-46.334854 44.769852,-46.368772 1.933342,-0.03392 46.334851,42.83651 46.368771,44.769852 0.0339,1.933342 -42.836508,46.334854 -44.769851,46.368774 z"
+       transform="matrix(0.98935608,0,0,1.6800216,37.348731,29.826479)" />
+    <rect
+       style="fill:#000000;fill-opacity:1;stroke:#1f1f1f;stroke-width:0;stroke-dasharray:none"
+       id="rect1"
+       width="7.1045523"
+       height="121.51236"
+       x="96.033951"
+       y="96.523918"
+       rx="8.7297843e-17" />
+  </g>
+</svg>

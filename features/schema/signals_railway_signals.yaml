@@ -111,6 +111,12 @@ properties:
                       description: Match against any of the values
                       items:
                         type: string
+                    sequence:
+                      type: array
+                      description: Match against the exact ordered sequence of values
+                      minItems: 1
+                      items:
+                        type: string
                     all:
                       type: array
                       description: Match against all of the values
@@ -156,6 +162,10 @@ properties:
                 description: Match against any of the values
                 items:
                   type: string
+              length:
+                type: integer
+                minimum: 0
+                description: Match against the exact number of values in an array tag
               all:
                 type: array
                 description: Match against all of the values

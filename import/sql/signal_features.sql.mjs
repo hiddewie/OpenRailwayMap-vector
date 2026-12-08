@@ -130,6 +130,23 @@ function matchTagValuesSql(tag, values) {
   }
 }
 
+function matchTagSequenceSql(tag, values) {
+  if (tagTypes[tag] !== 'array') {
+    throw new Error(`Sequence matching can only be used for array tag '${tag}'`)
+  }
+  if (values.length === 0) {
+    throw new Error(`Sequence matching requires at least one value for tag '${tag}'`)
+  }
+  return `ARRAY[${values.map(value => `'${value}'`).join(', ')}] = "${tag}"`
+}
+
+function matchTagArrayLengthSql(tag, length) {
+  if (tagTypes[tag] !== 'array') {
+    throw new Error(`Length matching can only be used for array tag '${tag}'`)
+  }
+  return `cardinality("${tag}") = ${length}`
+}
+
 function matchTagAllValuesSql(tag, values) {
   switch (tagTypes[tag]) {
     case 'array':
@@ -190,14 +207,17 @@ function stringSql(tag, matchCase) {
 function matchFeatureTagsSql(tags) {
   return tags.map(tag =>
     tag.value ? matchTagValueSql(tag.tag, tag.value)
-      : tag.all ? matchTagAllValuesSql(tag.tag, tag.all)
-        : tag.values ? matchTagValuesSql(tag.tag, tag.values)
-          : matchTagAnyValueSql(tag.tag, tag.any)
+      : tag.length !== undefined ? matchTagArrayLengthSql(tag.tag, tag.length)
+        : tag.all ? matchTagAllValuesSql(tag.tag, tag.all)
+          : tag.values ? matchTagValuesSql(tag.tag, tag.values)
+            : matchTagAnyValueSql(tag.tag, tag.any)
   ).join(' AND ')
 }
 
 function matchIconCase(tag, iconCase) {
-  if (iconCase.regex) {
+  if (iconCase.sequence) {
+    return matchTagSequenceSql(tag, iconCase.sequence)
+  } else if (iconCase.regex) {
     return matchTagRegexSql(tag, iconCase.regex)
   } else if (iconCase.all) {
     return matchTagAllValuesSql(tag, iconCase.all)

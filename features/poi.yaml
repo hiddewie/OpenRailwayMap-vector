@@ -304,6 +304,27 @@ features:
           - { tag: 'crossing:light', values: ['yes', 'traffic_signals', 'traffic_lights', 'traffic_signal'] }
           - { tag: 'crossing:barrier', values: ['half', 'full', 'double_half', 'yes', 'gate', 'separate', 'lift_gate', 'gates', 'chain', 'closed'] }
 
+      - description: Irish level crossing with road barriers
+        feature: 'ie/LC-ROAD'
+        tags:
+          - { tag: 'railway', value: 'level_crossing' }
+          - { tag: 'crossing:light', value: 'yes' }
+          - { tag: 'country', value: 'IE' }
+
+      - description: Irish level crossing with manual gates
+        feature: 'ie/LC-NO-GATE'
+        tags:
+          - { tag: 'railway', value: 'level_crossing' }
+          - { tag: 'crossing:barrier', value: 'gate' }
+          - { tag: 'country', value: 'IE' }
+
+      - description: Irish pedestrian level crossing
+        feature: 'ie/LC-PD'
+        tags:
+          - { tag: 'railway', value: 'level_crossing' }
+          - { tag: 'crossing:barrier', value: 'no' }
+          - { tag: 'country', value: 'IE' }
+
       - description: Level crossing with barrier
         feature: 'general/level-crossing-barrier'
         tags:
@@ -334,6 +355,41 @@ features:
     feature: 'general/phone'
     tags:
       - { tag: 'railway', value: 'phone' }
+    variants:
+      - description: Irish Rail
+        feature: 'ie/PHONE'
+        tags:
+          - { tag: 'railway', value: 'phone' }
+          - { tag: 'operator', value: 'Irish Rail' }
+
+  - description: Irish railway clearance sign
+    type: equipment
+    minzoom: 16
+    feature: 'ie/LIMITED CLEARANCE'
+    tags:
+      - { tag: 'railway', value: 'IE-IE:limited_clearance' }
+
+  - description: Irish railway information board
+    type: equipment
+    minzoom: 16
+    feature: 'ie/INFO-BOARD'
+    tags:
+      - { tag: 'railway', value: 'IE-IE:info_board' }
+
+  - description: Irish railway mile post
+    type: equipment
+    minzoom: 16
+    feature: 'ie/MILE-POST'
+    tags:
+      - { tag: 'railway', value: 'milestone' }
+      - { tag: 'country', value: 'IE' }
+
+  - description: Disused railway signal
+    type: train_protection
+    minzoom: 16
+    feature: 'ie/SIGNAL-DISUSED'
+    tags:
+      - { tag: 'disused:railway', value: 'signal' }
 
   - description: Buffer stop
     feature: 'general/buffer_stop'
