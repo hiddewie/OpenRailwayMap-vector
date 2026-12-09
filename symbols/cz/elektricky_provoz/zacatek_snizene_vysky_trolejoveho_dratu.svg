@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18" height="18" viewBox="0 0 18 18">
+<path fill-rule="nonzero" fill="rgb(87.058824%, 63.137255%, 25.098039%)" fill-opacity="1" d="M 0.648438 9 L 9 17.351562 L 17.351562 9 L 9 0.648438 Z M 0.648438 9 "/>
+<path fill-rule="evenodd" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 9 0 L 0 9 L 9 18 L 18 9 Z M 1.300781 9 L 9 16.699219 L 16.699219 9 L 9 1.300781 Z M 1.300781 9 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 8.203125 3.179688 L 10.015625 3.179688 L 8.160156 8.445312 L 11.894531 7.570312 L 9.507812 13.308594 L 10.386719 13.308594 L 8.738281 15.152344 L 8.113281 13.308594 L 8.894531 13.308594 L 10.164062 9.003906 L 6.707031 10.0625 Z M 8.203125 3.179688 "/>
+</svg>

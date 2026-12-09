@@ -100,6 +100,7 @@ tags:
   - { tag: 'railway:signal:electricity:function', title: 'Electricity function' }
   - { tag: 'railway:signal:electricity:installation', title: 'Electricity installation' }
   - { tag: 'railway:signal:electricity:ref', title: 'Electricity signal reference' }
+  - { tag: 'railway:signal:electricity:shortened', title: 'Electricity shortened', type: boolean }
   - { tag: 'railway:signal:electricity:transition', title: 'Electricity transition' }
   - { tag: 'railway:signal:electricity:transition:caption', title: 'Electricity transition caption' }
   - { tag: 'railway:signal:electricity:transition:deactivated', title: 'Electricity transition deactivated', type: boolean }
@@ -4290,6 +4291,186 @@ features:
     tags:
       - { tag: 'railway:signal:slope', value: 'CZ-D1:rovina' }
       - { tag: 'railway:signal:slope:form', value: 'sign' }
+
+  ## TODO: support the turn direction tag
+
+  - description: Připravte se k vypnutí proudu
+    country: CZ
+    icon:
+      - default: 'cz/elektricky_provoz/pripravte_se_k_vypnuti_proudu'
+      - match: 'railway:signal:electricity:shortened'
+        cases:
+          - { value: 'cz/shortened', description: 'shortened' }
+        position: bottom
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:pripravte_se_k_vypnuti_proudu' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Vypněte proud
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/vypnete_proud' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:vypnete_proud' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Vypněte napájení průběžného vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/vypnete_napajeni_prubezneho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:vypnete_napajeni_prubezneho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Vypněte trakční odběr
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/vypnete_trakcni_odber' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:vypnete_trakcni_odber' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Zapněte proud
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zapnete_proud' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zapnete_proud' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Připravte se ke stažení sběrače
+    country: CZ
+    icon:
+      - default: 'cz/elektricky_provoz/pripravte_se_ke_stazeni_sberace'
+      - match: 'railway:signal:electricity:shortened'
+        cases:
+          - { value: 'cz/shortened', description: 'shortened' }
+        position: bottom
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:pripravte_se_ke_stazeni_sberace' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Stáhněte sběrač
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/stahnete_sberac/sign' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:stahnete_sberac' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Stáhněte sběrač (proměnné)
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/stahnete_sberac/light' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:stahnete_sberac' }
+      - { tag: 'railway:signal:electricity:form', value: 'light' }
+
+  - description: Zdvihněte sběrač
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zdvihnete_sberac' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zdvihnete_sberac' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Děličník
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/delicnik' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:delicnik' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Zákaz rekuperace
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zakaz_rekuperace' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zakaz_rekuperace' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Rekuperace povolena
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/rekuperace_povolena' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:rekuperace_povolena' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek stejnosměrné trakční soustavy
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_stejnosmerne_trakcni_soustavy' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_stejnosmerne_trakcni_soustavy' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek jednofázové trakční soustavy
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_jednofazove_trakcni_soustavy' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_jednofazove_trakcni_soustavy' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek jednofázové trakční soustavy 15 kV
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_jednofazove_trakcni_soustavy_15_kv' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_jednofazove_trakcni_soustavy_15_kv' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek nabíjecího úseku
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_nabijeciho_useku' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_nabijeciho_useku' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Konec nabíjecího úseku
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/konec_nabijeciho_useku' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:konec_nabijeciho_useku' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Nabíjecí bod
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/nabijeci_bod' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:nabijeci_bod' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek snížené výšky trolejového drátu
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_snizene_vysky_trolejoveho_dratu' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_snizene_vysky_trolejoveho_dratu' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Konec snížené výšky trolejového drátu
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/konec_snizene_vysky_trolejoveho_dratu' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:konec_snizene_vysky_trolejoveho_dratu' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Všechny koleje bez trakčního vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/vsechny_koleje_bez_trakcniho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:vsechny_koleje_bez_trakcniho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Kolej přímo bez trakčního vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/kolej_primo_bez_trakcniho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:kolej_primo_bez_trakcniho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Kolej doprava bez trakčního vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/kolej_doprava_bez_trakcniho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:kolej_doprava_bez_trakcniho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Kolej doleva bez trakčního vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/kolej_doleva_bez_trakcniho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:kolej_doleva_bez_trakcniho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
 
   # --- DE --- #
 
