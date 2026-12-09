@@ -456,6 +456,7 @@ tags:
   - { tag: 'railway:signal:stop:regional:ref', title: 'Stop regional reference' }
   - { tag: 'railway:signal:stop:regional:reversal', title: 'Stop regional reversal', type: boolean }
   - { tag: 'railway:signal:stop:regional:unit_number', title: 'Stop regional unit number' }
+  - { tag: 'railway:signal:stop:shape', title: 'Stop shape' }
   - { tag: 'railway:signal:stop:states', title: 'Stop states', type: array }
   - { tag: 'railway:signal:stop:suburban', title: 'Stop suburban' }
   - { tag: 'railway:signal:stop:suburban:caption', title: 'Stop suburban caption' }
@@ -3764,7 +3765,11 @@ features:
 
   - description: Hranice obvodu nákladiště nebo vlečky
     country: CZ
-    icon: [ default: 'cz/hranice_obvodu_nakladiste_nebo_vlecky' ]
+    icon:
+      - match: 'railway:signal:shunting:shape'
+        cases:
+          - { exact: 'rectangle_vertical', value: 'cz/hranice_obvodu_nakladiste_nebo_vlecky/rectangle_vertical' }
+        default: 'cz/hranice_obvodu_nakladiste_nebo_vlecky/rectangle_horizontal'
     tags:
       - { tag: 'railway:signal:shunting', value: 'CZ-D1:hranice_obvodu_nakladiste_nebo_vlecky' }
       - { tag: 'railway:signal:shunting:form', value: 'sign' }
@@ -4158,19 +4163,35 @@ features:
 
   - description: Konec nástupiště
     country: CZ
-    icon: [ default: 'cz/konec_nastupiste' ]
+    icon:
+      - match: 'railway:signal:stop:shape'
+        cases:
+          - { exact: 'rectangle_vertical', value: 'cz/konec_nastupiste/rectangle_vertical' }
+        default: 'cz/konec_nastupiste/rectangle_horizontal'
     tags:
       # Default for Cs-D1 stop signals, differentiation possible based on railway:signal:stop:carriages
       - { tag: 'railway:signal:stop', any: [ 'CZ-D1:konec_nastupiste', 'Cs-D1' ] }
       - { tag: 'railway:signal:stop:form', value: 'sign' }
 
+  - description: Místo zastavení Os
+    country: CZ
+    icon:
+      - match: 'railway:signal:stop:shape'
+        cases:
+          - { exact: 'rectangle_vertical', value: 'cz/misto_zastaveni/os/rectangle_vertical' }
+        default: 'cz/misto_zastaveni/os/rectangle_horizontal'
+    tags:
+      - { tag: 'railway:signal:stop', value: 'CZ-D1:misto_zastaveni' }
+      - { tag: 'railway:signal:stop:for', value: 'passenger' }
+      - { tag: 'railway:signal:stop:form', value: 'sign' }
+
   - description: Místo zastavení
     country: CZ
     icon:
-      - match: 'railway:signal:stop:caption'
+      - match: 'railway:signal:stop:shape'
         cases:
-          - { exact: 'Os', value: 'cz/misto_zastaveni/os' }
-        default: 'cz/misto_zastaveni/blank'
+          - { exact: 'rectangle_vertical', value: 'cz/misto_zastaveni/blank/rectangle_vertical' }
+        default: 'cz/misto_zastaveni/blank/rectangle_horizontal'
     tags:
       - { tag: 'railway:signal:stop', value: 'CZ-D1:misto_zastaveni' }
       - { tag: 'railway:signal:stop:form', value: 'sign' }
