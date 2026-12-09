@@ -178,6 +178,7 @@ tags:
   - { tag: 'railway:signal:minor_distant:caption', title: 'Minor distant caption' }
   - { tag: 'railway:signal:minor_distant:deactivated', title: 'Minor distant deactivated', type: boolean }
   - { tag: 'railway:signal:minor_distant:form', title: 'Minor distant form' }
+  - { tag: 'railway:signal:minor_distant:shape', title: 'Minor distant shape' }
   - { tag: 'railway:signal:minor_distant:states', title: 'Minor distant states', type: array }
   - { tag: 'railway:signal:passing', title: 'Passing' }
   - { tag: 'railway:signal:passing:caption', title: 'Passing caption' }
@@ -3931,24 +3932,24 @@ features:
   - description: Návěst stůj
     country: CZ
     icon:
-      - match: 'railway:signal:main:shape'
+      - match: 'railway:signal:minor:shape'
         cases:
           - { exact: 'circle', value: 'cz/stuj/circle' }
         default: 'cz/stuj/rectangle'
     tags:
-      - { tag: 'railway:signal:main', value: 'CZ-D1:stuj' }
-      - { tag: 'railway:signal:main:form', value: 'sign' }
+      - { tag: 'railway:signal:minor', value: 'CZ-D1:stuj' }
+      - { tag: 'railway:signal:minor:form', value: 'sign' }
 
   - description: Návěst výstraha
     country: CZ
     icon:
-      - match: 'railway:signal:distant:shape'
+      - match: 'railway:signal:minor_distant:shape'
         cases:
           - { exact: 'circle', value: 'cz/vystraha/circle' }
         default: 'cz/vystraha/triangle'
     tags:
-      - { tag: 'railway:signal:distant', value: 'CZ-D1:vystraha' }
-      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      - { tag: 'railway:signal:minor_distant', value: 'CZ-D1:vystraha' }
+      - { tag: 'railway:signal:minor_distant:form', value: 'sign' }
 
   # Distant signals
   # TODO semaphore distant signal (orange disk)
