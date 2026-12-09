@@ -190,6 +190,10 @@ tags:
   - { tag: 'railway:signal:preheating:caption', title: 'Preheating caption' }
   - { tag: 'railway:signal:preheating:deactivated', title: 'Preheating deactivated', type: boolean }
   - { tag: 'railway:signal:preheating:form', title: 'Preheating form' }
+  - { tag: 'railway:signal:rack', title: 'Rack' }
+  - { tag: 'railway:signal:rack:caption', title: 'Rack caption' }
+  - { tag: 'railway:signal:rack:deactivated', title: 'Rack deactivated', type: boolean }
+  - { tag: 'railway:signal:rack:form', title: 'Rack form' }
   - { tag: 'railway:signal:radio', title: 'Radio' }
   - { tag: 'railway:signal:radio:caption', title: 'Radio caption' }
   - { tag: 'railway:signal:radio:channel', title: 'Radio channel' }
@@ -605,6 +609,7 @@ types:
   - { type: structure, category: other }
   - { type: clearance, category: other }
   - { type: coupling, category: station }
+  - { type: rack, category: other }
 
 # The features below define a certain signal.
 # For every type of feature, the feature will be determined.
@@ -4472,6 +4477,20 @@ features:
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:kolej_doleva_bez_trakcniho_vedeni' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek ozubnice
+    country: CZ
+    icon: [ default: 'cz/ozubnice/zacatek_ozubnice' ]
+    tags:
+      - { tag: 'railway:signal:rack', value: 'CZ-D1:zacatek_ozubnice' }
+      - { tag: 'railway:signal:rack:form', value: 'sign' }
+
+  - description: Konec ozubnice
+    country: CZ
+    icon: [ default: 'cz/ozubnice/konec_ozubnice' ]
+    tags:
+      - { tag: 'railway:signal:rack', value: 'CZ-D1:konec_ozubnice' }
+      - { tag: 'railway:signal:rack:form', value: 'sign' }
 
   # --- DE --- #
 
