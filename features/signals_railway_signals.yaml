@@ -4270,6 +4270,27 @@ features:
       - { tag: 'railway:signal:train_protection', value: 'CZ-D1:bez_prenosu_kodu_vz' }
       - { tag: 'railway:signal:train_protection:form', value: 'sign' }
 
+  - description: Stoupání tratě
+    country: CZ
+    icon: [ default: 'cz/sklonovnik/stoupani_trate' ]
+    tags:
+      - { tag: 'railway:signal:slope', value: 'CZ-D1:stoupani_trate' }
+      - { tag: 'railway:signal:slope:form', value: 'sign' }
+
+  - description: Klesání tratě
+    country: CZ
+    icon: [ default: 'cz/sklonovnik/klesani_trate' ]
+    tags:
+      - { tag: 'railway:signal:slope', value: 'CZ-D1:klesani_trate' }
+      - { tag: 'railway:signal:slope:form', value: 'sign' }
+
+  - description: Rovina
+    country: CZ
+    icon: [ default: 'cz/sklonovnik/rovina' ]
+    tags:
+      - { tag: 'railway:signal:slope', value: 'CZ-D1:rovina' }
+      - { tag: 'railway:signal:slope:form', value: 'sign' }
+
   # --- DE --- #
 
   - description: shunting stop sign Ra 10
