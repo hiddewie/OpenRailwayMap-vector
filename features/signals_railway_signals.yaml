@@ -4235,6 +4235,41 @@ features:
       - { tag: 'railway:signal:crossing', value: 'CZ-D1:prejezdnik' }
       - { tag: 'railway:signal:crossing:form', value: 'light' }
 
+  - description: Přepněte VZ na kmitočet 50 Hz
+    country: CZ
+    icon: [ default: 'cz/vz/prepnete_vz_na_kmitocet_50_hz' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:prepnete_vz_na_kmitocet_50_hz' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
+  - description: Přepněte VZ na kmitočet 75 Hz
+    country: CZ
+    icon: [ default: 'cz/vz/prepnete_vz_na_kmitocet_75_hz' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:prepnete_vz_na_kmitocet_75_hz' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
+  - description: Začátek úseku s přenosem kódu VZ podle návěsti samostatné předvěsti
+    country: CZ
+    icon: [ default: 'cz/vz/kod_vz_podle_samostatne_predvesti' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:kod_vz_podle_samostatne_predvesti' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
+  - description: Začátek úseku s přenosem kódu VZ podle návěsti hlavního návěstidla
+    country: CZ
+    icon: [ default: 'cz/vz/kod_vz_podle_hlavniho_navestidla' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:kod_vz_podle_hlavniho_navestidla' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
+  - description: Bez přenosu kódu VZ
+    country: CZ
+    icon: [ default: 'cz/vz/bez_prenosu_kodu_vz' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:bez_prenosu_kodu_vz' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
   # --- DE --- #
 
   - description: shunting stop sign Ra 10
