@@ -24,7 +24,7 @@ function filter_data() {
       --expressions osmium-tags-filter
   fi
 
-  if [[ ! -f "$OSM2PGSQL_TIMESTAMP_FILE" ]]; then
+  if [[ ! -f "$OSM2PGSQL_TIMESTAMP_FILE" ]] && [[ -f "$OSM2PGSQL_INPUT_FILE" ]]; then
     echo " - Outputting OpenStreetMap data timestamp into $OSM2PGSQL_TIMESTAMP_FILE - "
 
     osmium fileinfo \
@@ -42,7 +42,7 @@ function import_db() {
     --database gis \
     --drop \
     --output flex \
-    --style openrailwaymap.lua \
+    --style osm2pgsql-openrailwaymap.lua \
     --number-processes "${OSM2PGSQL_NUMPROC:-4}" \
     "$OSM2PGSQL_FILTERED_FILE"
 
@@ -113,7 +113,7 @@ function create_update_functions_views() {
   $PSQL -f sql/update_station_importance.sql
   osm2pgsql-gen \
     --database gis \
-    --style openrailwaymap.lua
+    --style osm2pgsql-openrailwaymap.lua
   echo " - Clustered stations - "
   $PSQL -f sql/stations_clustered.sql
   echo " - Grouped railway lines - "
@@ -138,7 +138,7 @@ function refresh_materialized_views() {
   $PSQL -f sql/update_station_importance.sql
   osm2pgsql-gen \
     --database gis \
-    --style openrailwaymap.lua
+    --style osm2pgsql-openrailwaymap.lua
   echo " - Clustered stations - "
   $PSQL -f sql/update_stations_clustered.sql
   echo " - Grouped railway lines - "
