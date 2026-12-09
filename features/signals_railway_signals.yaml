@@ -4508,6 +4508,27 @@ features:
       - { tag: 'railway:signal:snowplow:type', value: 'down' }
       - { tag: 'railway:signal:snowplow:form', value: 'sign' }
 
+  - description: Začátek práce postrku
+    country: CZ
+    icon: [ default: 'cz/postrk/zacatek_prace_postrku' ]
+    tags:
+      - { tag: 'railway:signal:helper_engine', value: 'CZ-D1:zacatek_prace_postrku' }
+      - { tag: 'railway:signal:helper_engine:form', value: 'sign' }
+
+  - description: Konec práce postrku
+    country: CZ
+    icon: [ default: 'cz/postrk/konec_prace_postrku' ]
+    tags:
+      - { tag: 'railway:signal:helper_engine', value: 'CZ-D1:konec_prace_postrku' }
+      - { tag: 'railway:signal:helper_engine:form', value: 'sign' }
+
+  - description: Hranice pro návrat vozidel ze širé trati
+    country: CZ
+    icon: [ default: 'cz/hranice_pro_navrat_ze_sire_trati' ]
+    tags:
+      - { tag: 'railway:signal:fouling_point', value: 'CZ-D1:hranice_pro_navrat_ze_sire_trati' }
+      - { tag: 'railway:signal:fouling_point:form', value: 'sign' }
+
   # --- DE --- #
 
   - description: shunting stop sign Ra 10
