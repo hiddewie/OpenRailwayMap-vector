@@ -234,6 +234,12 @@ tags:
   - { tag: 'railway:signal:route_distant:ref', title: 'Route distant reference' }
   - { tag: 'railway:signal:route_distant:shape', title: 'Route distant shape' }
   - { tag: 'railway:signal:route_distant:states', title: 'Route distant states', type: array }
+  - { tag: 'railway:signal:route_distant:surface', title: 'Route distant surface' }
+  - { tag: 'railway:signal:route_distant:surface:form', title: 'Route distant surface form' }
+  - { tag: 'railway:signal:route_distant:surface:ref', title: 'Route distant surface reference' }
+  - { tag: 'railway:signal:route_distant:underground', title: 'Route distant underground' }
+  - { tag: 'railway:signal:route_distant:underground:form', title: 'Route distant underground form' }
+  - { tag: 'railway:signal:route_distant:underground:ref', title: 'Route distant underground reference' }
   - { tag: 'railway:signal:route_info', title: 'Route info' }
   - { tag: 'railway:signal:route_info:arrangement', title: 'Route info arrangement' }
   - { tag: 'railway:signal:route_info:caption', title: 'Route info caption' }
@@ -8493,6 +8499,16 @@ features:
       - { tag: 'railway:signal:route', value: 'FR:ID' }
       - { tag: 'railway:signal:route:form', value: 'light' }
 
+  - description: Tableau B
+    country: FR
+    exampleIcon: 'fr/boxes/examples/B'
+    icon:
+      - default: 'fr/boxes/single'
+      - default: 'fr/boxes/single/B'
+    tags:
+      - { tag: 'railway:signal:route', value: 'FR:B' }
+      - { tag: 'railway:signal:route:form', value: 'light' }
+
   - description: Pancarte indiquant la direction de la voie
     country: FR
     icon:
@@ -8510,6 +8526,47 @@ features:
     tags:
       - { tag: 'railway:signal:route_info', value: 'FR:track_name' }
       - { tag: 'railway:signal:route_info:form', value: 'sign' }
+
+  # TIND: one container (route_distant=FR:level_indicator) with a surface and
+  # an underground branch, each in its own box. Only one box is lit at a time:
+  # with both branches, the surface box is drawn lit, above the underground
+  # box drawn off.
+  - description: TIND
+    country: FR
+    exampleIcon: 'fr/boxes/examples/TIND'
+    icon:
+      - default: 'fr/boxes/medium'
+      - default: 'fr/boxes/medium/TIND_up'
+      - default: 'fr/boxes/medium'
+        position: bottom
+    tags:
+      - { tag: 'railway:signal:route_distant', value: 'FR:level_indicator' }
+      - { tag: 'railway:signal:route_distant:surface', value: 'FR:TIND' }
+      - { tag: 'railway:signal:route_distant:surface:form', value: 'light' }
+      - { tag: 'railway:signal:route_distant:underground', value: 'FR:TIND' }
+      - { tag: 'railway:signal:route_distant:underground:form', value: 'light' }
+
+  - description: TIND
+    country: FR
+    exampleIcon: 'fr/boxes/examples/TIND'
+    icon:
+      - default: 'fr/boxes/medium'
+      - default: 'fr/boxes/medium/TIND_up'
+    tags:
+      - { tag: 'railway:signal:route_distant', value: 'FR:level_indicator' }
+      - { tag: 'railway:signal:route_distant:surface', value: 'FR:TIND' }
+      - { tag: 'railway:signal:route_distant:surface:form', value: 'light' }
+
+  - description: TIND
+    country: FR
+    exampleIcon: 'fr/boxes/examples/TIND_down'
+    icon:
+      - default: 'fr/boxes/medium'
+      - default: 'fr/boxes/medium/TIND_down'
+    tags:
+      - { tag: 'railway:signal:route_distant', value: 'FR:level_indicator' }
+      - { tag: 'railway:signal:route_distant:underground', value: 'FR:TIND' }
+      - { tag: 'railway:signal:route_distant:underground:form', value: 'light' }
 
   # FR: double boxes
 
@@ -10159,12 +10216,32 @@ features:
       - { tag: 'railway:signal:minor', value: 'FR:signals_on_right' }
       - { tag: 'railway:signal:minor:form', value: 'sign' }
 
+  - description: Caisson Signaux à Droite
+    country: FR
+    exampleIcon: 'fr/boxes/examples/signals_on_right'
+    icon:
+      - default: 'fr/boxes/medium'
+      - default: 'fr/boxes/medium/signals_on_right'
+    tags:
+      - { tag: 'railway:signal:minor', value: 'FR:signals_on_right' }
+      - { tag: 'railway:signal:minor:form', value: 'light' }
+
   - description: Pancarte Signaux à Gauche
     country: FR
     icon: [ default: 'fr/signs/signals_on_left' ]
     tags:
       - { tag: 'railway:signal:minor', value: 'FR:signals_on_left' }
       - { tag: 'railway:signal:minor:form', value: 'sign' }
+
+  - description: Caisson Signaux à Gauche
+    country: FR
+    exampleIcon: 'fr/boxes/examples/signals_on_left'
+    icon:
+      - default: 'fr/boxes/medium'
+      - default: 'fr/boxes/medium/signals_on_left'
+    tags:
+      - { tag: 'railway:signal:minor', value: 'FR:signals_on_left' }
+      - { tag: 'railway:signal:minor:form', value: 'light' }
 
   - description: Signaux de sortie bilatéraux
     country: FR
