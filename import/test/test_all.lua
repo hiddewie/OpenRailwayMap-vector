@@ -1,4 +1,4 @@
-package.path = package.path .. ";test/?.lua"
+package.path = package.path .. ";./?.lua;test/?.lua"
 
 -- Logic
 require('test_openrailwaymap')
