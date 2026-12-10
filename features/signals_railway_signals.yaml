@@ -123,7 +123,9 @@ tags:
   - { tag: 'railway:signal:fouling_point', title: 'Fouling point' }
   - { tag: 'railway:signal:fouling_point:caption', title: 'Fouling point caption' }
   - { tag: 'railway:signal:fouling_point:deactivated', title: 'Fouling point deactivated', type: boolean }
+  - { tag: 'railway:signal:fouling_point:duration', title: 'Fouling point duration' }
   - { tag: 'railway:signal:fouling_point:form', title: 'Fouling point form' }
+  - { tag: 'railway:signal:fouling_point:shape', title: 'Fouling point shape' }
   - { tag: 'railway:signal:helper_engine', title: 'Helper engine' }
   - { tag: 'railway:signal:helper_engine:caption', title: 'Helper engine caption' }
   - { tag: 'railway:signal:helper_engine:deactivated', title: 'Helper engine deactivated', type: boolean }
@@ -4140,8 +4142,7 @@ features:
   # TODO entry / exit signal markers
   # TODO route signals: green for track, white for direction
 
-  ## CZ signals bellow as per Czech sign signals proposal (except speed signals)
-  ### TODO: support hranice_izolovaneho_useku, cislo_dopravny
+  ## CZ signals bellow as per Czech sign signals proposal (except speed signals and cislo_dopravny)
   ### TODO: support electricity:for=shunting, electricity:turn_direction=*
 
   - description: Návěst stůj
@@ -4562,6 +4563,13 @@ features:
     icon: [ default: 'cz/hranice_pro_navrat_ze_sire_trati' ]
     tags:
       - { tag: 'railway:signal:fouling_point', value: 'CZ-D1:hranice_pro_navrat_ze_sire_trati' }
+      - { tag: 'railway:signal:fouling_point:form', value: 'sign' }
+
+  - description: Hranice izolovaného úseku
+    country: CZ
+    icon: [ default: 'cz/hranice_izolovaneho_useku' ]
+    tags:
+      - { tag: 'railway:signal:fouling_point', value: 'CZ-D1:hranice_izolovaneho_useku' }
       - { tag: 'railway:signal:fouling_point:form', value: 'sign' }
 
   - description: Zapněte čistící zařízení
