@@ -4268,14 +4268,20 @@ features:
 
   - description: Začátek pracovního místa
     country: CZ
-    icon: [ default: 'cz/piskejte/zacatek_pracovniho_mista' ]
+    icon:
+      - default: 'cz/piskejte/piskejte'
+      - default: 'cz/temporary'
+        position: top
     tags:
       - { tag: 'railway:signal:whistle', value: 'CZ-D1:zacatek_pracovniho_mista' }
       - { tag: 'railway:signal:whistle:form', value: 'sign' }
 
   - description: Konec pracovního místa
     country: CZ
-    icon: [ default: 'cz/piskejte/konec_pracovniho_mista' ]
+    icon:
+      - default: 'cz/piskejte/konec'
+      - default: 'cz/temporary'
+        position: top
     tags:
       - { tag: 'railway:signal:whistle', value: 'CZ-D1:konec_pracovniho_mista' }
       - { tag: 'railway:signal:whistle:form', value: 'sign' }
