@@ -4143,7 +4143,7 @@ features:
   # TODO route signals: green for track, white for direction
 
   ## CZ signals bellow as per Czech sign signals proposal (except speed signals and cislo_dopravny)
-  ### TODO: support electricity:for=shunting, electricity:turn_direction=*
+  ### TODO: support electricity:turn_direction=*
 
   - description: Návěst stůj
     country: CZ
@@ -4397,9 +4397,14 @@ features:
 
   - description: Stáhněte sběrač (proměnné)
     country: CZ
-    icon: [ default: 'cz/elektricky_provoz/stahnete_sberac/light' ]
+    icon:
+      - default: 'cz/elektricky_provoz/stahnete_sberac/light'
+      - match: 'railway:signal:electricity:for'
+        cases:
+          - { exact: 'shunting', value: 'cz/elektricky_provoz/stahnete_sberac/for_shunting', description: 'pro posun' }
+        position: right
     tags:
-      - { tag: 'railway:signal:electricity', value: 'CZ-D1:stahnete_sberac' }
+      - { tag: 'railway:signal:electricity', any: [ 'CZ-D1:stahnete_sberac', 'Cs-D1' ] }
       - { tag: 'railway:signal:electricity:form', value: 'light' }
 
   - description: Zdvihněte sběrač
