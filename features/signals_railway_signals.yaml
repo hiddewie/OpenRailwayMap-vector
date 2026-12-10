@@ -4173,7 +4173,7 @@ features:
       - default: 'cz/vlak_se_blizi_k_zastavce'
       - match: 'railway:signal:station_distant:shortened'
         cases:
-          - { value: 'cz/shortened', description: 'shortened' }
+          - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
         position: top
     tags:
       - { tag: 'railway:signal:station_distant', any: [ 'CZ-D1:vlak_se_blizi_k_zastavce', 'Cs-D1' ] }
@@ -4260,7 +4260,7 @@ features:
       - default: 'cz/piskejte/piskejte'
       - match: 'railway:signal:whistle:crossing_position'
         cases:
-          - { regex: '.+', value: 'cz/crossing_position', description: 'crossing position' }
+          - { regex: '.+', value: 'cz/crossing_position', description: 's polohou přejezdu' }
         position: top
     tags:
       - { tag: 'railway:signal:whistle', any: [ 'CZ-D1:piskejte', 'Cs-D1' ] }
@@ -4342,7 +4342,7 @@ features:
       - default: 'cz/elektricky_provoz/pripravte_se_k_vypnuti_proudu'
       - match: 'railway:signal:electricity:shortened'
         cases:
-          - { value: 'cz/shortened', description: 'shortened' }
+          - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
         position: bottom
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:pripravte_se_k_vypnuti_proudu' }
@@ -4382,7 +4382,7 @@ features:
       - default: 'cz/elektricky_provoz/pripravte_se_ke_stazeni_sberace'
       - match: 'railway:signal:electricity:shortened'
         cases:
-          - { value: 'cz/shortened', description: 'shortened' }
+          - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
         position: bottom
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:pripravte_se_ke_stazeni_sberace' }
@@ -4401,7 +4401,7 @@ features:
       - default: 'cz/elektricky_provoz/stahnete_sberac/light'
       - match: 'railway:signal:electricity:for'
         cases:
-          - { exact: 'shunting', value: 'cz/elektricky_provoz/stahnete_sberac/for_shunting', description: 'pro posun' }
+          - { exact: 'shunting', value: 'cz/elektricky_provoz/stahnete_sberac/for_shunting', description: 'pouze pro posun' }
         position: right
     tags:
       - { tag: 'railway:signal:electricity', any: [ 'CZ-D1:stahnete_sberac', 'Cs-D1' ] }
