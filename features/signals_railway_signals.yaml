@@ -4533,7 +4533,6 @@ features:
     icon: [ default: 'cz/pluh/zastavte_praci_pluhu' ]
     tags:
       - { tag: 'railway:signal:snowplow', value: 'CZ-D1:zastavte_praci_pluhu' }
-      - { tag: 'railway:signal:snowplow:type', value: 'up' }
       - { tag: 'railway:signal:snowplow:form', value: 'sign' }
 
   - description: Začněte práci pluhu
@@ -4541,7 +4540,6 @@ features:
     icon: [ default: 'cz/pluh/zacnete_praci_pluhu' ]
     tags:
       - { tag: 'railway:signal:snowplow', value: 'CZ-D1:zacnete_praci_pluhu' }
-      - { tag: 'railway:signal:snowplow:type', value: 'down' }
       - { tag: 'railway:signal:snowplow:form', value: 'sign' }
 
   - description: Začátek práce postrku
