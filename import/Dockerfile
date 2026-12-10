@@ -50,7 +50,7 @@ RUN apt-get update \
 COPY --from=build-lua \
   /build/tags.lua tags.lua
 
-COPY import/openrailwaymap.lua openrailwaymap.lua
+COPY import/openrailwaymap.lua import/osm2pgsql-openrailwaymap.lua import/debug_tools.lua ./
 COPY import/test test
 
 CMD ["lua", "test/test_all.lua"]
@@ -81,9 +81,7 @@ RUN mkdir -p /openrailwaymap
 WORKDIR /openrailwaymap
 
 COPY import/sql sql
-COPY import/docker-startup.sh docker-startup.sh
-COPY import/openrailwaymap.lua openrailwaymap.lua
-COPY import/osmium-tags-filter osmium-tags-filter
+COPY import/docker-startup.sh import/osm2pgsql-openrailwaymap.lua import/openrailwaymap.lua import/debug_tools.lua import/osmium-tags-filter ./
 
 RUN echo '\\timing' >> ~/.psqlrc
 
