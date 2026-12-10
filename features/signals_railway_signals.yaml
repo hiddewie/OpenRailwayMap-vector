@@ -3772,38 +3772,6 @@ features:
   # speed_limit and speed_limit_distant signs
   # TODO handle two speed limits on one sign, speed switch (black || with white dots)
 
-  - description: Předvěstník NS
-    country: CZ
-    icon:
-      - match: 'railway:signal:speed_limit_distant:speed'
-        cases:
-          - { exact: 'none', value: 'cz/predvestnik/NS/end' }
-          - { regex: '^[1-9]0|1[0-6]0$', value: 'cz/predvestnik/NS/{}', example: 'cz/predvestnik/NS/{80}' }
-        default: 'cz/predvestnik/NS/unknown'
-      - match: 'railway:signal:speed_limit_distant:shortened'
-        cases:
-          - { value: 'cz/shortened', description: 'shortened' }
-        position: top
-    tags:
-      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ-D1:predvestnik_ns' ] }
-      - { tag: 'railway:signal:speed_limit_distant:form', value: 'sign' }
-
-  - description: Předvěstník N
-    country: CZ
-    icon:
-      - match: 'railway:signal:speed_limit_distant:speed'
-        cases:
-          - { regex: '^[1-9]0|1[0-6]0$', value: 'cz/predvestnik/N/{}', example: 'cz/predvestnik/N/{80}' }
-        default: 'cz/predvestnik/N/unknown'
-      - match: 'railway:signal:speed_limit_distant:shortened'
-        cases:
-          - { value: 'cz/shortened', description: 'shortened' }
-        position: top
-    tags:
-      # Default for Cs-D1 speed_limit_distant signals, differentiation of types sometimes possible using shape
-      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ', 'CZ-D1:predvestnik', 'CZ-D1:predvestnik_n', 'CZ-D1:horni_predvestnik_n', 'Cs-D1' ] }
-      - { tag: 'railway:signal:speed_limit_distant:form', value: 'sign' }
-
   - description: Rychlostník NS
     country: CZ
     icon:
@@ -3851,6 +3819,38 @@ features:
     tags:
       - { tag: 'railway:signal:speed_limit', any: [ 'CZ-D1:rychlostnik_n_s_pruhy' ] }
       - { tag: 'railway:signal:speed_limit:form', value: 'sign' }
+
+  - description: Předvěstník NS
+    country: CZ
+    icon:
+      - match: 'railway:signal:speed_limit_distant:speed'
+        cases:
+          - { exact: 'none', value: 'cz/predvestnik/NS/end' }
+          - { regex: '^[1-9]0|1[0-6]0$', value: 'cz/predvestnik/NS/{}', example: 'cz/predvestnik/NS/{80}' }
+        default: 'cz/predvestnik/NS/unknown'
+      - match: 'railway:signal:speed_limit_distant:shortened'
+        cases:
+          - { value: 'cz/shortened', description: 'shortened' }
+        position: top
+    tags:
+      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ-D1:predvestnik_ns' ] }
+      - { tag: 'railway:signal:speed_limit_distant:form', value: 'sign' }
+
+  - description: Předvěstník N
+    country: CZ
+    icon:
+      - match: 'railway:signal:speed_limit_distant:speed'
+        cases:
+          - { regex: '^[1-9]0|1[0-6]0$', value: 'cz/predvestnik/N/{}', example: 'cz/predvestnik/N/{80}' }
+        default: 'cz/predvestnik/N/unknown'
+      - match: 'railway:signal:speed_limit_distant:shortened'
+        cases:
+          - { value: 'cz/shortened', description: 'shortened' }
+        position: top
+    tags:
+      # Default for Cs-D1 speed_limit_distant signals, differentiation of types sometimes possible using shape
+      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ', 'CZ-D1:predvestnik', 'CZ-D1:predvestnik_n', 'CZ-D1:horni_predvestnik_n', 'Cs-D1' ] }
+      - { tag: 'railway:signal:speed_limit_distant:form', value: 'sign' }
 
   # Distant signals
   # TODO semaphore distant signal (orange disk)
