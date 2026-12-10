@@ -532,6 +532,7 @@ tags:
   - { tag: 'railway:signal:traversable:type', title: 'Traversable type' }
   - { tag: 'railway:signal:whistle', title: 'Whistle' }
   - { tag: 'railway:signal:whistle:caption', title: 'Whistle caption' }
+  - { tag: 'railway:signal:whistle:crossing_position', title: 'Whistle crossing position' }
   - { tag: 'railway:signal:whistle:deactivated', title: 'Whistle deactivated', type: boolean }
   - { tag: 'railway:signal:whistle:form', title: 'Whistle form' }
   - { tag: 'railway:signal:whistle:only_transit', title: 'Whistle only transit', type: boolean }
@@ -4212,9 +4213,28 @@ features:
 
   - description: Pískejte
     country: CZ
-    icon: [ default: 'cz/piskejte' ]
+    icon:
+      - default: 'cz/piskejte/piskejte'
+      - match: 'railway:signal:whistle:crossing_position'
+        cases:
+          - { regex: '.+', value: 'cz/crossing_position', description: 'crossing position' }
+        position: top
     tags:
       - { tag: 'railway:signal:whistle', any: [ 'CZ-D1:piskejte', 'Cs-D1' ] }
+      - { tag: 'railway:signal:whistle:form', value: 'sign' }
+
+  - description: Začátek pracovního místa
+    country: CZ
+    icon: [ default: 'cz/piskejte/zacatek_pracovniho_mista' ]
+    tags:
+      - { tag: 'railway:signal:whistle', value: 'CZ-D1:zacatek_pracovniho_mista' }
+      - { tag: 'railway:signal:whistle:form', value: 'sign' }
+
+  - description: Konec pracovního místa
+    country: CZ
+    icon: [ default: 'cz/piskejte/konec_pracovniho_mista' ]
+    tags:
+      - { tag: 'railway:signal:whistle', value: 'CZ-D1:konec_pracovniho_mista' }
       - { tag: 'railway:signal:whistle:form', value: 'sign' }
 
   - description: Návěstidlo výhybky se samovratným přestavníkem
