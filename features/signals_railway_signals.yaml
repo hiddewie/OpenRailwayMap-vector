@@ -4360,7 +4360,7 @@ features:
       - match: 'railway:signal:electricity:shortened'
         cases:
           - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
-        position: bottom
+        position: top
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:pripravte_se_k_vypnuti_proudu' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
@@ -4412,7 +4412,7 @@ features:
       - match: 'railway:signal:electricity:shortened'
         cases:
           - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
-        position: bottom
+        position: top
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:pripravte_se_ke_stazeni_sberace' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
