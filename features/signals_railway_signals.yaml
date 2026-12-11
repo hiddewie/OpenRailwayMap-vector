@@ -106,7 +106,7 @@ tags:
   - { tag: 'railway:signal:electricity:transition:deactivated', title: 'Electricity transition deactivated', type: boolean }
   - { tag: 'railway:signal:electricity:transition:form', title: 'Electricity transition form' }
   - { tag: 'railway:signal:electricity:transition:ref', title: 'Electricity transition reference' }
-  - { tag: 'railway:signal:electricity:turn_direction', title: 'Electricity turn direction' }
+  - { tag: 'railway:signal:electricity:turn_direction', title: 'Electricity turn direction', type: array }
   - { tag: 'railway:signal:electricity:type', title: 'Electricity type' }
   - { tag: 'railway:signal:electricity:voltage', title: 'Electricity voltage', format: { template: '%d V' } }
   - { tag: 'railway:signal:facility', title: 'Facility' }
@@ -4142,8 +4142,7 @@ features:
   # TODO entry / exit signal markers
   # TODO route signals: green for track, white for direction
 
-  ## CZ signals bellow as per Czech sign signals proposal (except speed signals and cislo_dopravny)
-  ### TODO: support electricity:turn_direction=*
+  ## --- CZ signals bellow as per Czech sign signals proposal (except speed limit signals and cislo_dopravny) ---
 
   - description: Návěst stůj
     country: CZ
@@ -4346,6 +4345,18 @@ features:
     country: CZ
     icon:
       - default: 'cz/elektricky_provoz/pripravte_se_k_vypnuti_proudu'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
       - match: 'railway:signal:electricity:shortened'
         cases:
           - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
@@ -4386,6 +4397,18 @@ features:
     country: CZ
     icon:
       - default: 'cz/elektricky_provoz/pripravte_se_ke_stazeni_sberace'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
       - match: 'railway:signal:electricity:shortened'
         cases:
           - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
