@@ -1532,7 +1532,7 @@ const features = {
         name: 'Interval',
       },
       opening_hours: {
-        name: 'Opening hours',
+        name: 'Operating hours',
       },
       related_routes: {
         name: 'Related routes',
