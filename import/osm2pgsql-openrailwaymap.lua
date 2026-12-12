@@ -418,6 +418,7 @@ local route_platform = osm2pgsql.define_table({
     { column = 'platform_id', method = 'btree' },
   },
 })
+
 local route_master = osm2pgsql.define_table({
   name = 'route_master',
   ids = { type = 'relation', id_column = 'osm_id', create_index = 'primary_key' },
