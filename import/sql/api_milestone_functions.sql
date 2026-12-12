@@ -124,7 +124,7 @@ CREATE OR REPLACE FUNCTION query_milestones(
                 ON t.way && m.way
                    AND ST_Intersects(t.way, m.way)
                    AND t.ref = input_ref
-                   AND feature in ('rail', 'narrow_gauge', 'subway', 'light_rail', 'tram')
+                   AND feature in ('rail', 'subway', 'light_rail', 'tram')
                    AND (service IS NULL OR usage IN ('industrial', 'military', 'test'))
               WHERE position_numeric IS NOT NULL
                 AND position_numeric BETWEEN (input_pos - 10.0)::FLOAT AND (input_pos + 10.0)::FLOAT

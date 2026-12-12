@@ -542,24 +542,15 @@ const sourceLayers = {
           legend: 'Narrow',
           type: 'line',
           properties: {
-            feature: 'narrow_gauge',
+            feature: 'rail',
             state: 'present',
             usage: 'main',
             service: null,
             bridge: false,
             tunnel: false,
-            gauge0: 'standard',
+            gauge0: 'narrow',
             gaugeint0: null,
           },
-          variants: [
-            {
-              type: 'line',
-              properties: {
-                feature: 'rail',
-                gauge0: 'narrow',
-              },
-            },
-          ],
         },
         {
           legend: 'Broad',
@@ -930,24 +921,6 @@ const sourceLayers = {
             tunnel: false,
             bridge: false,
             ref: 'I1',
-            name: 'Name',
-            track_ref: null,
-            way_length: 1.0,
-          },
-        },
-        {
-          legend: 'Narrow gauge line',
-          type: 'line',
-          minzoom: 10,
-          properties: {
-            highspeed: false,
-            feature: 'narrow_gauge',
-            state: 'present',
-            usage: null,
-            service: null,
-            tunnel: false,
-            bridge: false,
-            ref: 'N1',
             name: 'Name',
             track_ref: null,
             way_length: 1.0,
@@ -1710,24 +1683,15 @@ const sourceLayers = {
           legend: 'Narrow',
           type: 'line',
           properties: {
-            feature: 'narrow_gauge',
+            feature: 'rail',
             state: 'present',
             usage: 'main',
             service: null,
             bridge: false,
             tunnel: false,
-            gauge0: 'standard',
+            gauge0: 'narrow',
             gaugeint0: null,
           },
-          variants: [
-            {
-              type: 'line',
-              properties: {
-                feature: 'rail',
-                gauge0: 'narrow',
-              },
-            },
-          ],
         },
         {
           legend: 'Broad',
