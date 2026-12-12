@@ -126,6 +126,6 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   railway_line = {
-    { id = '123-0', tunnel = false, bridge = false, highspeed = false, preserved = true, rank = 40, way_length = 1, way = way, feature = 'narrow_gauge', state = 'present' },
+    { id = '123-0', tunnel = false, bridge = false, highspeed = false, preserved = true, rank = 40, way_length = 1, way = way, feature = 'rail', state = 'present', gauge = 'narrow' },
   },
 })
