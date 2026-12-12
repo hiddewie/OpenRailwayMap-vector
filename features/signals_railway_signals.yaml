@@ -100,12 +100,13 @@ tags:
   - { tag: 'railway:signal:electricity:function', title: 'Electricity function' }
   - { tag: 'railway:signal:electricity:installation', title: 'Electricity installation' }
   - { tag: 'railway:signal:electricity:ref', title: 'Electricity signal reference' }
+  - { tag: 'railway:signal:electricity:shortened', title: 'Electricity shortened', type: boolean }
   - { tag: 'railway:signal:electricity:transition', title: 'Electricity transition' }
   - { tag: 'railway:signal:electricity:transition:caption', title: 'Electricity transition caption' }
   - { tag: 'railway:signal:electricity:transition:deactivated', title: 'Electricity transition deactivated', type: boolean }
   - { tag: 'railway:signal:electricity:transition:form', title: 'Electricity transition form' }
   - { tag: 'railway:signal:electricity:transition:ref', title: 'Electricity transition reference' }
-  - { tag: 'railway:signal:electricity:turn_direction', title: 'Electricity turn direction' }
+  - { tag: 'railway:signal:electricity:turn_direction', title: 'Electricity turn direction', type: array }
   - { tag: 'railway:signal:electricity:type', title: 'Electricity type' }
   - { tag: 'railway:signal:electricity:voltage', title: 'Electricity voltage', format: { template: '%d V' } }
   - { tag: 'railway:signal:facility', title: 'Facility' }
@@ -122,7 +123,9 @@ tags:
   - { tag: 'railway:signal:fouling_point', title: 'Fouling point' }
   - { tag: 'railway:signal:fouling_point:caption', title: 'Fouling point caption' }
   - { tag: 'railway:signal:fouling_point:deactivated', title: 'Fouling point deactivated', type: boolean }
+  - { tag: 'railway:signal:fouling_point:duration', title: 'Fouling point duration' }
   - { tag: 'railway:signal:fouling_point:form', title: 'Fouling point form' }
+  - { tag: 'railway:signal:fouling_point:shape', title: 'Fouling point shape' }
   - { tag: 'railway:signal:helper_engine', title: 'Helper engine' }
   - { tag: 'railway:signal:helper_engine:caption', title: 'Helper engine caption' }
   - { tag: 'railway:signal:helper_engine:deactivated', title: 'Helper engine deactivated', type: boolean }
@@ -177,6 +180,7 @@ tags:
   - { tag: 'railway:signal:minor_distant:caption', title: 'Minor distant caption' }
   - { tag: 'railway:signal:minor_distant:deactivated', title: 'Minor distant deactivated', type: boolean }
   - { tag: 'railway:signal:minor_distant:form', title: 'Minor distant form' }
+  - { tag: 'railway:signal:minor_distant:shape', title: 'Minor distant shape' }
   - { tag: 'railway:signal:minor_distant:states', title: 'Minor distant states', type: array }
   - { tag: 'railway:signal:passing', title: 'Passing' }
   - { tag: 'railway:signal:passing:caption', title: 'Passing caption' }
@@ -188,6 +192,10 @@ tags:
   - { tag: 'railway:signal:preheating:caption', title: 'Preheating caption' }
   - { tag: 'railway:signal:preheating:deactivated', title: 'Preheating deactivated', type: boolean }
   - { tag: 'railway:signal:preheating:form', title: 'Preheating form' }
+  - { tag: 'railway:signal:rack', title: 'Rack' }
+  - { tag: 'railway:signal:rack:caption', title: 'Rack caption' }
+  - { tag: 'railway:signal:rack:deactivated', title: 'Rack deactivated', type: boolean }
+  - { tag: 'railway:signal:rack:form', title: 'Rack form' }
   - { tag: 'railway:signal:radio', title: 'Radio' }
   - { tag: 'railway:signal:radio:caption', title: 'Radio caption' }
   - { tag: 'railway:signal:radio:channel', title: 'Radio channel' }
@@ -463,6 +471,7 @@ tags:
   - { tag: 'railway:signal:stop:regional:ref', title: 'Stop regional reference' }
   - { tag: 'railway:signal:stop:regional:reversal', title: 'Stop regional reversal', type: boolean }
   - { tag: 'railway:signal:stop:regional:unit_number', title: 'Stop regional unit number' }
+  - { tag: 'railway:signal:stop:shape', title: 'Stop shape' }
   - { tag: 'railway:signal:stop:states', title: 'Stop states', type: array }
   - { tag: 'railway:signal:stop:suburban', title: 'Stop suburban' }
   - { tag: 'railway:signal:stop:suburban:caption', title: 'Stop suburban caption' }
@@ -530,8 +539,14 @@ tags:
   - { tag: 'railway:signal:traversable:form', title: 'Traversable form' }
   - { tag: 'railway:signal:traversable:passing_light', title: 'Traversable passing light', type: boolean }
   - { tag: 'railway:signal:traversable:type', title: 'Traversable type' }
+  - { tag: 'railway:signal:wheel_scrubber', title: 'Wheel scrubber' }
+  - { tag: 'railway:signal:wheel_scrubber:caption', title: 'Wheel scrubber caption' }
+  - { tag: 'railway:signal:wheel_scrubber:deactivated', title: 'Wheel scrubber deactivated', type: boolean }
+  - { tag: 'railway:signal:wheel_scrubber:form', title: 'Wheel scrubber form' }
+  - { tag: 'railway:signal:wheel_scrubber:shape', title: 'Wheel scrubber shape' }
   - { tag: 'railway:signal:whistle', title: 'Whistle' }
   - { tag: 'railway:signal:whistle:caption', title: 'Whistle caption' }
+  - { tag: 'railway:signal:whistle:crossing_position', title: 'Whistle crossing position' }
   - { tag: 'railway:signal:whistle:deactivated', title: 'Whistle deactivated', type: boolean }
   - { tag: 'railway:signal:whistle:form', title: 'Whistle form' }
   - { tag: 'railway:signal:whistle:only_transit', title: 'Whistle only transit', type: boolean }
@@ -609,6 +624,8 @@ types:
   - { type: structure, category: other }
   - { type: clearance, category: other }
   - { type: coupling, category: station }
+  - { type: rack, category: other }
+  - { type: wheel_scrubber, category: other }
 
 # The features below define a certain signal.
 # For every type of feature, the feature will be determined.
@@ -3686,18 +3703,6 @@ features:
 
   # --- CZ --- #
 
-  - description: Vlak se blíží k zastávce
-    country: CZ
-    icon:
-      - default: 'cz/vlak_se_blizi_k_zastavce'
-      - match: 'railway:signal:station_distant:shortened'
-        cases:
-          - { value: 'cz/shortened', description: 'shortened' }
-        position: top
-    tags:
-      - { tag: 'railway:signal:station_distant', any: [ 'CZ-D1:vlak_se_blizi_k_zastavce', 'Cs-D1' ] }
-      - { tag: 'railway:signal:station_distant:form', value: 'sign' }
-
   - description: Hlavní návěstidlo sloučeno s předvěstí
     country: CZ
     icon: [ default: 'cz/hlavni_navestidlo_slouceno_s_predvesti' ]
@@ -3724,21 +3729,6 @@ features:
     tags:
       - { tag: 'railway:signal:station_distant', value: 'CZ-D1:stanoviste_samostatne_predvesti' }
       - { tag: 'railway:signal:station_distant:form', value: 'sign' }
-
-  - description: Označník
-    country: CZ
-    icon: [ default: 'cz/oznacnik' ]
-    tags:
-      - { tag: 'railway:signal:shunting', value: 'CZ-D1:oznacnik' }
-      - { tag: 'railway:signal:shunting:form', value: 'sign' }
-
-  - description: Posun zakázán
-    country: CZ
-    icon: [ default: 'cz/posun_zakazan' ]
-    tags:
-      # Cs-D1 sign shunting signals fallback (no way to differentiate them from Označník)
-      - { tag: 'railway:signal:shunting', any: [ 'CZ', 'CZ-D1:posun_zakazan', 'Cs-D1' ] }
-      - { tag: 'railway:signal:shunting:form', value: 'sign' }
 
   - description: Vyčkávací návěstidlo (neproměnné)
     country: CZ
@@ -3769,13 +3759,6 @@ features:
       - { tag: 'railway:signal:shunting', any: [ 'CZ', 'CZ-D1:seradovaci_navestidlo', 'Cs-D1', 'Cs-D1:', 'Cs-D1:_', 'Cs-D1:Se', 'Cs-D1:Se_', 'Cs-D1:Se _' ] }
       - { tag: 'railway:signal:shunting:form', value: 'light' }
 
-  - description: Hranice obvodu nákladiště nebo vlečky
-    country: CZ
-    icon: [ default: 'cz/hranice_obvodu_nakladiste_nebo_vlecky' ]
-    tags:
-      - { tag: 'railway:signal:shunting', value: 'CZ-D1:hranice_obvodu_nakladiste_nebo_vlecky' }
-      - { tag: 'railway:signal:shunting:form', value: 'sign' }
-
   - description: Návěstidlo výkolejky
     country: CZ
     icon: [ default: 'cz/navestidlo_vykolejky' ]
@@ -3783,50 +3766,11 @@ features:
       - { tag: 'railway:signal:shunting', value: 'CZ-D1:navestidlo_vykolejky' }
       - { tag: 'railway:signal:shunting:form', value: 'semaphore' }
 
-  - description: Tabulka s křížem
-    country: CZ
-    icon: [ default: 'cz/tabulka_s_krizem' ]
-    tags:
-      - { tag: 'railway:signal:distant', value: 'CZ-D1:tabulka_s_krizem' }
-      - { tag: 'railway:signal:distant:form', value: 'sign' }
-
   # TODO route signal for departure (green number) below main/combined signal
   # TODO route signal (white letter) below main/combined signal
 
   # speed_limit and speed_limit_distant signs
   # TODO handle two speed limits on one sign, speed switch (black || with white dots)
-
-  - description: Předvěstník NS
-    country: CZ
-    icon:
-      - match: 'railway:signal:speed_limit_distant:speed'
-        cases:
-          - { exact: 'none', value: 'cz/predvestnik/NS/end' }
-          - { regex: '^[1-9]0|1[0-6]0$', value: 'cz/predvestnik/NS/{}', example: 'cz/predvestnik/NS/{80}' }
-        default: 'cz/predvestnik/NS/unknown'
-      - match: 'railway:signal:speed_limit_distant:shortened'
-        cases:
-          - { value: 'cz/shortened', description: 'shortened' }
-        position: top
-    tags:
-      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ-D1:predvestnik_ns' ] }
-      - { tag: 'railway:signal:speed_limit_distant:form', value: 'sign' }
-
-  - description: Předvěstník N
-    country: CZ
-    icon:
-      - match: 'railway:signal:speed_limit_distant:speed'
-        cases:
-          - { regex: '^[1-9]0|1[0-6]0$', value: 'cz/predvestnik/N/{}', example: 'cz/predvestnik/N/{80}' }
-        default: 'cz/predvestnik/N/unknown'
-      - match: 'railway:signal:speed_limit_distant:shortened'
-        cases:
-          - { value: 'cz/shortened', description: 'shortened' }
-        position: top
-    tags:
-      # Default for Cs-D1 speed_limit_distant signals, differentiation of types sometimes possible using shape
-      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ', 'CZ-D1:predvestnik_n', 'CZ-D1:horni_predvestnik_n', 'Cs-D1' ] }
-      - { tag: 'railway:signal:speed_limit_distant:form', value: 'sign' }
 
   - description: Rychlostník NS
     country: CZ
@@ -3858,7 +3802,7 @@ features:
     tags:
       # Default for Cs-D1 speed_limit signals, differentiation of types sometimes possible using shape
       # Note that in some older (at least per recent usage) Cs-D1 tagging, this might mistakenly include the 5 sign on main signals
-      - { tag: 'railway:signal:speed_limit', any: [ 'CZ', 'CZ-D1:rychlostnik_n', 'CZ-D1:horni_rychlostnik_n', 'Cs-D1' ] }
+      - { tag: 'railway:signal:speed_limit', any: [ 'CZ', 'CZ-D1:rychlostnik', 'CZ-D1:rychlostnik_n', 'CZ-D1:horni_rychlostnik_n', 'Cs-D1' ] }
       - { tag: 'railway:signal:speed_limit:form', value: 'sign' }
 
   - description: Rychlostník N s pruhy
@@ -3876,80 +3820,37 @@ features:
       - { tag: 'railway:signal:speed_limit', any: [ 'CZ-D1:rychlostnik_n_s_pruhy' ] }
       - { tag: 'railway:signal:speed_limit:form', value: 'sign' }
 
-  # TODO: Future overhaul of tagging
-
-  #  - description: Speed limit main/combined (sign)
-  #    country: CZ
-  #    exampleIcon: 'cz/hlavni_navestidlo-speeds/rychlost_30-sign'
-  #    icon:
-  #      - match: 'railway:signal:speed_limit:states'
-  #        cases:
-  #          - { exact: 'CZ-D1:rychlost_30', value: 'cz/hlavni_navestidlo-speeds/rychlost_30-sign' }
-  #          - { exact: 'CZ-D1:rychlost_50', value: 'cz/hlavni_navestidlo-speeds/rychlost_50-sign' }
-  #    tags:
-  #      - { tag: 'railway:signal:speed_limit', value: 'CZ-D1:hlavni_navestidlo' }
-  #      - { tag: 'railway:signal:speed_limit:form', value: 'sign' }
-  #      - { tag: 'railway:signal:speed_limit:states', any: ['CZ-D1:rychlost_30', 'CZ-D1:rychlost_50'] }
-
-  #  - description: Speed limit main/combined (light)
-  #    country: CZ
-  #    exampleIcon: 'CZ-D1:rychlost_60'
-  #    icon:
-  #      - match: 'railway:signal:speed_limit:states'
-  #        cases:
-  #          - { exact: 'CZ-D1:rychlost_30', value: 'cz/hlavni_navestidlo-speeds/rychlost_30' }
-  #          - { exact: 'CZ-D1:rychlost_50', value: 'cz/hlavni_navestidlo-speeds/rychlost_50' }
-  #          - { exact: 'CZ-D1:rychlost_60', value: 'cz/hlavni_navestidlo-speeds/rychlost_60' }
-  #          - { exact: 'CZ-D1:rychlost_80', value: 'cz/hlavni_navestidlo-speeds/rychlost_80' }
-  #          - { exact: 'CZ-D1:rychlost_100', value: 'cz/hlavni_navestidlo-speeds/rychlost_100' }
-  #    tags:
-  #      - { tag: 'railway:signal:speed_limit', value: 'CZ-D1:hlavni_navestidlo' }
-  #      - { tag: 'railway:signal:speed_limit:form', value: 'light' }
-  #      - { tag: 'railway:signal:speed_limit:states', any: ['CZ-D1:rychlost_30', 'CZ-D1:rychlost_50', 'CZ-D1:rychlost_60', 'CZ-D1:rychlost_80', 'CZ-D1:rychlost_100'] }
-
-  - description: Speed limit (light)
-    country: CZ
-    icon:
-      - match: 'railway:signal:speed_limit:speed'
-        cases:
-          - { regex: '^(1[0-6]|[1-9]|20)0$', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{}', example: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{60}' }
-        default: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-unknown'
-    tags:
-      - { tag: 'railway:signal:speed_limit', any: [ 'CZ', 'CZ-D1:hlavni_navestidlo', 'Cs-D1' ] }
-      - { tag: 'railway:signal:speed_limit:form', value: 'light' }
-
-  - description: Distant speed limit (light)
+  - description: Předvěstník NS
     country: CZ
     icon:
       - match: 'railway:signal:speed_limit_distant:speed'
         cases:
-          - { regex: '^(1[0-6]|[1-9]|20)0$', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-distant-light-{}', example: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-distant-light-{60}' }
-        default: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-distant-light-unknown'
+          - { exact: 'none', value: 'cz/predvestnik/NS/end' }
+          - { regex: '^[1-9]0|1[0-6]0$', value: 'cz/predvestnik/NS/{}', example: 'cz/predvestnik/NS/{80}' }
+        default: 'cz/predvestnik/NS/unknown'
+      - match: 'railway:signal:speed_limit_distant:shortened'
+        cases:
+          - { value: 'cz/shortened', description: 'shortened' }
+        position: top
     tags:
-      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ', 'CZ-D1:hlavni_navestidlo', 'CZ-D1:samostatna_predvest', 'Cs-D1' ] }
-      - { tag: 'railway:signal:speed_limit_distant:form', value: 'light' }
+      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ-D1:predvestnik_ns' ] }
+      - { tag: 'railway:signal:speed_limit_distant:form', value: 'sign' }
 
-  - description: Návěst stůj
+  - description: Předvěstník N
     country: CZ
     icon:
-      - match: 'railway:signal:main:shape'
+      - match: 'railway:signal:speed_limit_distant:speed'
         cases:
-          - { exact: 'circle', value: 'cz/stuj/circle' }
-        default: 'cz/stuj/rectangle'
-    tags:
-      - { tag: 'railway:signal:main', value: 'CZ-D1:stuj' }
-      - { tag: 'railway:signal:main:form', value: 'sign' }
-
-  - description: Návěst výstraha
-    country: CZ
-    icon:
-      - match: 'railway:signal:distant:shape'
+          - { regex: '^[1-9]0|1[0-6]0$', value: 'cz/predvestnik/N/{}', example: 'cz/predvestnik/N/{80}' }
+        default: 'cz/predvestnik/N/unknown'
+      - match: 'railway:signal:speed_limit_distant:shortened'
         cases:
-          - { exact: 'circle', value: 'cz/vystraha/circle' }
-        default: 'cz/vystraha/triangle'
+          - { value: 'cz/shortened', description: 'shortened' }
+        position: top
     tags:
-      - { tag: 'railway:signal:distant', value: 'CZ-D1:vystraha' }
-      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      # Default for Cs-D1 speed_limit_distant signals, differentiation of types sometimes possible using shape
+      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ', 'CZ-D1:predvestnik', 'CZ-D1:predvestnik_n', 'CZ-D1:horni_predvestnik_n', 'Cs-D1' ] }
+      - { tag: 'railway:signal:speed_limit_distant:form', value: 'sign' }
 
   # Distant signals
   # TODO semaphore distant signal (orange disk)
@@ -4004,8 +3905,12 @@ features:
           - { exact: 'CZ-D1:rychlost_30', value: 'cz/hlavni_navestidlo-speeds/rychlost_30-sign' }
           - { exact: 'CZ-D1:rychlost_50', value: 'cz/hlavni_navestidlo-speeds/rychlost_50-sign' }
           - { exact: 'CZ-D1:rychlost_60', value: 'cz/hlavni_navestidlo-speeds/rychlost_60' }
+          - { exact: 'CZ-D1:rychlost_70', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{70}' }
           - { exact: 'CZ-D1:rychlost_80', value: 'cz/hlavni_navestidlo-speeds/rychlost_80' }
+          - { exact: 'CZ-D1:rychlost_90', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{90}' }
           - { exact: 'CZ-D1:rychlost_100', value: 'cz/hlavni_navestidlo-speeds/rychlost_100' }
+          - { exact: 'CZ-D1:rychlost_110', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{110}' }
+          - { exact: 'CZ-D1:rychlost_120', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{120}' }
         position: bottom
     tags:
       - { tag: 'railway:signal:main', any: [ 'CZ', 'CZ-D1:hlavni_navestidlo' ] }
@@ -4094,8 +3999,12 @@ features:
           - { exact: 'CZ-D1:rychlost_30', value: 'cz/hlavni_navestidlo-speeds/rychlost_30-sign' }
           - { exact: 'CZ-D1:rychlost_50', value: 'cz/hlavni_navestidlo-speeds/rychlost_50-sign' }
           - { exact: 'CZ-D1:rychlost_60', value: 'cz/hlavni_navestidlo-speeds/rychlost_60' }
+          - { exact: 'CZ-D1:rychlost_70', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{70}' }
           - { exact: 'CZ-D1:rychlost_80', value: 'cz/hlavni_navestidlo-speeds/rychlost_80' }
+          - { exact: 'CZ-D1:rychlost_90', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{90}' }
           - { exact: 'CZ-D1:rychlost_100', value: 'cz/hlavni_navestidlo-speeds/rychlost_100' }
+          - { exact: 'CZ-D1:rychlost_110', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{110}' }
+          - { exact: 'CZ-D1:rychlost_120', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{120}' }
         position: bottom
     tags:
       - { tag: 'railway:signal:combined', any: [ 'CZ', 'CZ-D1:hlavni_navestidlo' ] }
@@ -4158,43 +4067,59 @@ features:
       - { tag: 'railway:signal:combined', any: [ 'CZ', 'CZ-D1:hlavni_navestidlo', 'Cs-D1', 'Cs-D1:', 'Cs-D1:_' ] }
       - { tag: 'railway:signal:combined:form', value: 'light' }
 
-  # TODO: Skupinové návěstidlo -- Group signal
-  # TODO entry / exit signal markers
-  # TODO electricity signals, blue and orange
-  # TODO route signals: green for track, white for direction
 
-  - description: Konec nástupiště
-    country: CZ
-    icon: [ default: 'cz/konec_nastupiste' ]
-    tags:
-      # Default for Cs-D1 stop signals, differentiation possible based on railway:signal:stop:carriages
-      - { tag: 'railway:signal:stop', any: [ 'CZ-D1:konec_nastupiste', 'Cs-D1' ] }
-      - { tag: 'railway:signal:stop:form', value: 'sign' }
+  # TODO: Future overhaul of tagging
 
-  - description: Místo zastavení
+  #  - description: Speed limit main/combined (sign)
+  #    country: CZ
+  #    exampleIcon: 'cz/hlavni_navestidlo-speeds/rychlost_30-sign'
+  #    icon:
+  #      - match: 'railway:signal:speed_limit:states'
+  #        cases:
+  #          - { exact: 'CZ-D1:rychlost_30', value: 'cz/hlavni_navestidlo-speeds/rychlost_30-sign' }
+  #          - { exact: 'CZ-D1:rychlost_50', value: 'cz/hlavni_navestidlo-speeds/rychlost_50-sign' }
+  #    tags:
+  #      - { tag: 'railway:signal:speed_limit', value: 'CZ-D1:hlavni_navestidlo' }
+  #      - { tag: 'railway:signal:speed_limit:form', value: 'sign' }
+  #      - { tag: 'railway:signal:speed_limit:states', any: ['CZ-D1:rychlost_30', 'CZ-D1:rychlost_50'] }
+
+  #  - description: Speed limit main/combined (light)
+  #    country: CZ
+  #    exampleIcon: 'CZ-D1:rychlost_60'
+  #    icon:
+  #      - match: 'railway:signal:speed_limit:states'
+  #        cases:
+  #          - { exact: 'CZ-D1:rychlost_30', value: 'cz/hlavni_navestidlo-speeds/rychlost_30' }
+  #          - { exact: 'CZ-D1:rychlost_50', value: 'cz/hlavni_navestidlo-speeds/rychlost_50' }
+  #          - { exact: 'CZ-D1:rychlost_60', value: 'cz/hlavni_navestidlo-speeds/rychlost_60' }
+  #          - { exact: 'CZ-D1:rychlost_80', value: 'cz/hlavni_navestidlo-speeds/rychlost_80' }
+  #          - { exact: 'CZ-D1:rychlost_100', value: 'cz/hlavni_navestidlo-speeds/rychlost_100' }
+  #    tags:
+  #      - { tag: 'railway:signal:speed_limit', value: 'CZ-D1:hlavni_navestidlo' }
+  #      - { tag: 'railway:signal:speed_limit:form', value: 'light' }
+  #      - { tag: 'railway:signal:speed_limit:states', any: ['CZ-D1:rychlost_30', 'CZ-D1:rychlost_50', 'CZ-D1:rychlost_60', 'CZ-D1:rychlost_80', 'CZ-D1:rychlost_100'] }
+
+#  - description: Speed limit (light)
+#    country: CZ
+#    icon:
+#      - match: 'railway:signal:speed_limit:speed'
+#        cases:
+#          - { regex: '^(1[0-6]|[1-9]|20)0$', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{}', example: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{60}' }
+#        default: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-unknown'
+#    tags:
+#      - { tag: 'railway:signal:speed_limit', any: [ 'CZ', 'CZ-D1:hlavni_navestidlo', 'Cs-D1' ] }
+#      - { tag: 'railway:signal:speed_limit:form', value: 'light' }
+
+  - description: Distant speed limit (indicated by distant signal light)
     country: CZ
     icon:
-      - match: 'railway:signal:stop:caption'
+      - match: 'railway:signal:speed_limit_distant:speed'
         cases:
-          - { exact: 'Os', value: 'cz/misto_zastaveni/os' }
-        default: 'cz/misto_zastaveni/blank'
+          - { regex: '^(1[0-6]|[1-9]|20)0$', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-distant-light-{}', example: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-distant-light-{60}' }
+        default: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-distant-light-unknown'
     tags:
-      - { tag: 'railway:signal:stop', value: 'CZ-D1:misto_zastaveni' }
-      - { tag: 'railway:signal:stop:form', value: 'sign' }
-
-  - description: Lichoběžníková tabulka
-    country: CZ
-    icon: [ default: 'cz/lichobeznikova_tabulka' ]
-    tags:
-      - { tag: 'railway:signal:stop', value: 'CZ-D1:lichobeznikova_tabulka' }
-      - { tag: 'railway:signal:stop:form', value: 'sign' }
-
-  - description: Pískejte
-    country: CZ
-    icon: [ default: 'cz/piskejte' ]
-    tags:
-      - { tag: 'railway:signal:whistle', any: [ 'CZ-D1:piskejte', 'Cs-D1' ] }
-      - { tag: 'railway:signal:whistle:form', value: 'sign' }
+      - { tag: 'railway:signal:speed_limit_distant', any: [ 'CZ', 'CZ-D1:hlavni_navestidlo', 'CZ-D1:samostatna_predvest', 'Cs-D1' ] }
+      - { tag: 'railway:signal:speed_limit_distant:form', value: 'light' }
 
   - description: Návěstidlo výhybky se samovratným přestavníkem
     country: CZ
@@ -4220,6 +4145,486 @@ features:
     tags:
       - { tag: 'railway:signal:crossing', value: 'CZ-D1:prejezdnik' }
       - { tag: 'railway:signal:crossing:form', value: 'light' }
+
+  # TODO: Skupinové návěstidlo -- Group signal
+  # TODO entry / exit signal markers
+  # TODO route signals: green for track, white for direction
+
+  ## --- CZ signals bellow as per Czech sign signals proposal (except speed limit signals and cislo_dopravny) ---
+
+  - description: Návěst stůj
+    country: CZ
+    icon:
+      - match: 'railway:signal:minor:shape'
+        cases:
+          - { exact: 'circle', value: 'cz/stuj/circle' }
+        default: 'cz/stuj/rectangle'
+    tags:
+      - { tag: 'railway:signal:minor', value: 'CZ-D1:stuj' }
+      - { tag: 'railway:signal:minor:form', value: 'sign' }
+
+  - description: Návěst výstraha
+    country: CZ
+    icon:
+      - match: 'railway:signal:minor_distant:shape'
+        cases:
+          - { exact: 'circle', value: 'cz/vystraha/circle' }
+        default: 'cz/vystraha/triangle'
+    tags:
+      - { tag: 'railway:signal:minor_distant', value: 'CZ-D1:vystraha' }
+      - { tag: 'railway:signal:minor_distant:form', value: 'sign' }
+
+  - description: Vlak se blíží k zastávce
+    country: CZ
+    icon:
+      - default: 'cz/vlak_se_blizi_k_zastavce'
+      - match: 'railway:signal:station_distant:shortened'
+        cases:
+          - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
+        position: top
+    tags:
+      - { tag: 'railway:signal:station_distant', any: [ 'CZ-D1:vlak_se_blizi_k_zastavce', 'Cs-D1' ] }
+      - { tag: 'railway:signal:station_distant:form', value: 'sign' }
+
+  - description: Označník
+    country: CZ
+    icon: [ default: 'cz/oznacnik' ]
+    tags:
+      - { tag: 'railway:signal:shunting', value: 'CZ-D1:oznacnik' }
+      - { tag: 'railway:signal:shunting:form', value: 'sign' }
+
+  - description: Posun zakázán
+    country: CZ
+    icon: [ default: 'cz/posun_zakazan' ]
+    tags:
+      # Cs-D1 sign shunting signals fallback (no way to differentiate them from Označník)
+      - { tag: 'railway:signal:shunting', any: [ 'CZ', 'CZ-D1:posun_zakazan', 'Cs-D1' ] }
+      - { tag: 'railway:signal:shunting:form', value: 'sign' }
+
+  - description: Hranice obvodu nákladiště nebo vlečky
+    country: CZ
+    icon:
+      - match: 'railway:signal:shunting:shape'
+        cases:
+          - { exact: 'rectangle_vertical', value: 'cz/hranice_obvodu_nakladiste_nebo_vlecky/rectangle_vertical' }
+        default: 'cz/hranice_obvodu_nakladiste_nebo_vlecky/rectangle_horizontal'
+    tags:
+      - { tag: 'railway:signal:shunting', value: 'CZ-D1:hranice_obvodu_nakladiste_nebo_vlecky' }
+      - { tag: 'railway:signal:shunting:form', value: 'sign' }
+
+  - description: Tabulka s křížem
+    country: CZ
+    icon: [ default: 'cz/tabulka_s_krizem' ]
+    tags:
+      - { tag: 'railway:signal:distant', value: 'CZ-D1:tabulka_s_krizem' }
+      - { tag: 'railway:signal:distant:form', value: 'sign' }
+
+  - description: Konec nástupiště
+    country: CZ
+    icon:
+      - match: 'railway:signal:stop:shape'
+        cases:
+          - { exact: 'rectangle_vertical', value: 'cz/konec_nastupiste/rectangle_vertical' }
+        default: 'cz/konec_nastupiste/rectangle_horizontal'
+    tags:
+      # Default for Cs-D1 stop signals, differentiation possible based on railway:signal:stop:carriages
+      - { tag: 'railway:signal:stop', any: [ 'CZ-D1:konec_nastupiste', 'Cs-D1' ] }
+      - { tag: 'railway:signal:stop:form', value: 'sign' }
+
+  - description: Místo zastavení Os
+    country: CZ
+    icon:
+      - match: 'railway:signal:stop:shape'
+        cases:
+          - { exact: 'rectangle_vertical', value: 'cz/misto_zastaveni/os/rectangle_vertical' }
+        default: 'cz/misto_zastaveni/os/rectangle_horizontal'
+    tags:
+      - { tag: 'railway:signal:stop', value: 'CZ-D1:misto_zastaveni' }
+      - { tag: 'railway:signal:stop:for', value: 'passenger' }
+      - { tag: 'railway:signal:stop:form', value: 'sign' }
+
+  - description: Místo zastavení
+    country: CZ
+    icon:
+      - match: 'railway:signal:stop:shape'
+        cases:
+          - { exact: 'rectangle_vertical', value: 'cz/misto_zastaveni/blank/rectangle_vertical' }
+        default: 'cz/misto_zastaveni/blank/rectangle_horizontal'
+    tags:
+      - { tag: 'railway:signal:stop', value: 'CZ-D1:misto_zastaveni' }
+      - { tag: 'railway:signal:stop:form', value: 'sign' }
+
+  - description: Lichoběžníková tabulka
+    country: CZ
+    icon: [ default: 'cz/lichobeznikova_tabulka' ]
+    tags:
+      - { tag: 'railway:signal:stop', value: 'CZ-D1:lichobeznikova_tabulka' }
+      - { tag: 'railway:signal:stop:form', value: 'sign' }
+
+  - description: Pískejte
+    country: CZ
+    icon:
+      - default: 'cz/piskejte/piskejte'
+      - match: 'railway:signal:whistle:crossing_position'
+        cases:
+          - { regex: '.+', value: 'cz/crossing_position', description: 's polohou přejezdu' }
+        position: top
+    tags:
+      - { tag: 'railway:signal:whistle', any: [ 'CZ-D1:piskejte', 'Cs-D1' ] }
+      - { tag: 'railway:signal:whistle:form', value: 'sign' }
+
+  - description: Začátek pracovního místa
+    country: CZ
+    icon:
+      - default: 'cz/piskejte/piskejte'
+      - default: 'cz/temporary'
+        position: top
+    tags:
+      - { tag: 'railway:signal:whistle', value: 'CZ-D1:zacatek_pracovniho_mista' }
+      - { tag: 'railway:signal:whistle:form', value: 'sign' }
+
+  - description: Konec pracovního místa
+    country: CZ
+    icon:
+      - default: 'cz/piskejte/konec'
+      - default: 'cz/temporary'
+        position: top
+    tags:
+      - { tag: 'railway:signal:whistle', value: 'CZ-D1:konec_pracovniho_mista' }
+      - { tag: 'railway:signal:whistle:form', value: 'sign' }
+
+  - description: Přepněte VZ na kmitočet 50 Hz
+    country: CZ
+    icon: [ default: 'cz/vz/prepnete_vz_na_kmitocet_50_hz' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:prepnete_vz_na_kmitocet_50_hz' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
+  - description: Přepněte VZ na kmitočet 75 Hz
+    country: CZ
+    icon: [ default: 'cz/vz/prepnete_vz_na_kmitocet_75_hz' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:prepnete_vz_na_kmitocet_75_hz' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
+  - description: Začátek úseku s přenosem kódu VZ podle návěsti samostatné předvěsti
+    country: CZ
+    icon: [ default: 'cz/vz/kod_vz_podle_samostatne_predvesti' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:kod_vz_podle_samostatne_predvesti' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
+  - description: Začátek úseku s přenosem kódu VZ podle návěsti hlavního návěstidla
+    country: CZ
+    icon: [ default: 'cz/vz/kod_vz_podle_hlavniho_navestidla' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:kod_vz_podle_hlavniho_navestidla' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
+  - description: Bez přenosu kódu VZ
+    country: CZ
+    icon: [ default: 'cz/vz/bez_prenosu_kodu_vz' ]
+    tags:
+      - { tag: 'railway:signal:train_protection', value: 'CZ-D1:bez_prenosu_kodu_vz' }
+      - { tag: 'railway:signal:train_protection:form', value: 'sign' }
+
+  - description: Stoupání tratě
+    country: CZ
+    icon: [ default: 'cz/sklonovnik/stoupani_trate' ]
+    tags:
+      - { tag: 'railway:signal:slope', value: 'CZ-D1:stoupani_trate' }
+      - { tag: 'railway:signal:slope:form', value: 'sign' }
+
+  - description: Klesání tratě
+    country: CZ
+    icon: [ default: 'cz/sklonovnik/klesani_trate' ]
+    tags:
+      - { tag: 'railway:signal:slope', value: 'CZ-D1:klesani_trate' }
+      - { tag: 'railway:signal:slope:form', value: 'sign' }
+
+  - description: Rovina
+    country: CZ
+    icon: [ default: 'cz/sklonovnik/rovina' ]
+    tags:
+      - { tag: 'railway:signal:slope', value: 'CZ-D1:rovina' }
+      - { tag: 'railway:signal:slope:form', value: 'sign' }
+
+  - description: Připravte se k vypnutí proudu
+    country: CZ
+    icon:
+      - default: 'cz/elektricky_provoz/pripravte_se_k_vypnuti_proudu'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
+      - match: 'railway:signal:electricity:shortened'
+        cases:
+          - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
+        position: top
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:pripravte_se_k_vypnuti_proudu' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Vypněte proud
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/vypnete_proud' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:vypnete_proud' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Vypněte napájení průběžného vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/vypnete_napajeni_prubezneho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:vypnete_napajeni_prubezneho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Vypněte trakční odběr
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/vypnete_trakcni_odber' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:vypnete_trakcni_odber' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Zapněte proud
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zapnete_proud' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zapnete_proud' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Připravte se ke stažení sběrače
+    country: CZ
+    icon:
+      - default: 'cz/elektricky_provoz/pripravte_se_ke_stazeni_sberace'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
+      - match: 'railway:signal:electricity:shortened'
+        cases:
+          - { value: 'cz/shortened', description: 'zkrácená vzdálenost' }
+        position: top
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:pripravte_se_ke_stazeni_sberace' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Stáhněte sběrač
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/stahnete_sberac/sign' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:stahnete_sberac' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Stáhněte sběrač (proměnné)
+    country: CZ
+    icon:
+      - default: 'cz/elektricky_provoz/stahnete_sberac/light'
+      - match: 'railway:signal:electricity:for'
+        cases:
+          - { exact: 'shunting', value: 'cz/elektricky_provoz/stahnete_sberac/for_shunting', description: 'pouze pro posun' }
+        position: right
+    tags:
+      - { tag: 'railway:signal:electricity', any: [ 'CZ-D1:stahnete_sberac', 'Cs-D1' ] }
+      - { tag: 'railway:signal:electricity:form', value: 'light' }
+
+  - description: Zdvihněte sběrač
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zdvihnete_sberac' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zdvihnete_sberac' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Děličník
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/delicnik' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:delicnik' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Zákaz rekuperace
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zakaz_rekuperace' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zakaz_rekuperace' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Rekuperace povolena
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/rekuperace_povolena' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:rekuperace_povolena' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek stejnosměrné trakční soustavy
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_stejnosmerne_trakcni_soustavy' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_stejnosmerne_trakcni_soustavy' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek jednofázové trakční soustavy
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_jednofazove_trakcni_soustavy' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_jednofazove_trakcni_soustavy' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek jednofázové trakční soustavy 15 kV
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_jednofazove_trakcni_soustavy_15_kv' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_jednofazove_trakcni_soustavy_15_kv' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek nabíjecího úseku
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_nabijeciho_useku' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_nabijeciho_useku' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Konec nabíjecího úseku
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/konec_nabijeciho_useku' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:konec_nabijeciho_useku' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Nabíjecí bod
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/nabijeci_bod' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:nabijeci_bod' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek snížené výšky trolejového drátu
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/zacatek_snizene_vysky_trolejoveho_dratu' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:zacatek_snizene_vysky_trolejoveho_dratu' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Konec snížené výšky trolejového drátu
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/konec_snizene_vysky_trolejoveho_dratu' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:konec_snizene_vysky_trolejoveho_dratu' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Všechny koleje bez trakčního vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/vsechny_koleje_bez_trakcniho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:vsechny_koleje_bez_trakcniho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Kolej přímo bez trakčního vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/kolej_primo_bez_trakcniho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:kolej_primo_bez_trakcniho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Kolej doprava bez trakčního vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/kolej_doprava_bez_trakcniho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:kolej_doprava_bez_trakcniho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Kolej doleva bez trakčního vedení
+    country: CZ
+    icon: [ default: 'cz/elektricky_provoz/kolej_doleva_bez_trakcniho_vedeni' ]
+    tags:
+      - { tag: 'railway:signal:electricity', value: 'CZ-D1:kolej_doleva_bez_trakcniho_vedeni' }
+      - { tag: 'railway:signal:electricity:form', value: 'sign' }
+
+  - description: Začátek ozubnice
+    country: CZ
+    icon: [ default: 'cz/ozubnice/zacatek_ozubnice' ]
+    tags:
+      - { tag: 'railway:signal:rack', value: 'CZ-D1:zacatek_ozubnice' }
+      - { tag: 'railway:signal:rack:form', value: 'sign' }
+
+  - description: Konec ozubnice
+    country: CZ
+    icon: [ default: 'cz/ozubnice/konec_ozubnice' ]
+    tags:
+      - { tag: 'railway:signal:rack', value: 'CZ-D1:konec_ozubnice' }
+      - { tag: 'railway:signal:rack:form', value: 'sign' }
+
+  - description: Zastavte práci pluhu
+    country: CZ
+    icon: [ default: 'cz/pluh/zastavte_praci_pluhu' ]
+    tags:
+      - { tag: 'railway:signal:snowplow', value: 'CZ-D1:zastavte_praci_pluhu' }
+      - { tag: 'railway:signal:snowplow:form', value: 'sign' }
+
+  - description: Začněte práci pluhu
+    country: CZ
+    icon: [ default: 'cz/pluh/zacnete_praci_pluhu' ]
+    tags:
+      - { tag: 'railway:signal:snowplow', value: 'CZ-D1:zacnete_praci_pluhu' }
+      - { tag: 'railway:signal:snowplow:form', value: 'sign' }
+
+  - description: Začátek práce postrku
+    country: CZ
+    icon: [ default: 'cz/postrk/zacatek_prace_postrku' ]
+    tags:
+      - { tag: 'railway:signal:helper_engine', value: 'CZ-D1:zacatek_prace_postrku' }
+      - { tag: 'railway:signal:helper_engine:form', value: 'sign' }
+
+  - description: Konec práce postrku
+    country: CZ
+    icon: [ default: 'cz/postrk/konec_prace_postrku' ]
+    tags:
+      - { tag: 'railway:signal:helper_engine', value: 'CZ-D1:konec_prace_postrku' }
+      - { tag: 'railway:signal:helper_engine:form', value: 'sign' }
+
+  - description: Hranice pro návrat vozidel ze širé trati
+    country: CZ
+    icon: [ default: 'cz/hranice_pro_navrat_ze_sire_trati' ]
+    tags:
+      - { tag: 'railway:signal:fouling_point', value: 'CZ-D1:hranice_pro_navrat_ze_sire_trati' }
+      - { tag: 'railway:signal:fouling_point:form', value: 'sign' }
+
+  - description: Hranice izolovaného úseku
+    country: CZ
+    icon: [ default: 'cz/hranice_izolovaneho_useku' ]
+    tags:
+      - { tag: 'railway:signal:fouling_point', value: 'CZ-D1:hranice_izolovaneho_useku' }
+      - { tag: 'railway:signal:fouling_point:form', value: 'sign' }
+
+  - description: Zapněte čistící zařízení
+    country: CZ
+    icon: [ default: 'cz/drhlik/zapnete_cistici_zarizeni' ]
+    tags:
+      - { tag: 'railway:signal:wheel_scrubber', value: 'CZ-D1:zapnete_cistici_zarizeni' }
+      - { tag: 'railway:signal:wheel_scrubber:form', value: 'sign' }
+
+  - description: Vypněte čistící zařízení
+    country: CZ
+    icon: [ default: 'cz/drhlik/vypnete_cistici_zarizeni' ]
+    tags:
+      - { tag: 'railway:signal:wheel_scrubber', value: 'CZ-D1:vypnete_cistici_zarizeni' }
+      - { tag: 'railway:signal:wheel_scrubber:form', value: 'sign' }
 
   # --- DE --- #
 

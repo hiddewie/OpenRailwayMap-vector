@@ -748,7 +748,8 @@ jsonpath "$.properties['railway:signal:position']" == "right"
 jsonpath "$.properties['railway:signal:electricity']" == "DE-ESO:el6"
 jsonpath "$.properties['railway:signal:electricity:type']" == "end_of_catenary"
 jsonpath "$.properties['railway:signal:electricity:form']" == "sign"
-jsonpath "$.properties['railway:signal:electricity:turn_direction']" == "left"
+jsonpath "$.properties['railway:signal:electricity:turn_direction']" count == 1
+jsonpath "$.properties['railway:signal:electricity:turn_direction'][0]" == "left"
 
 # Distant signal
 GET {{base_url}}/feature/openrailwaymap_signals/railway_signals/9351388537

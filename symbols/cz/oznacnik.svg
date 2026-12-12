@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2.378505" height="28" viewBox="0 0 2.378505 28">
-<path fill-rule="nonzero" fill="#ffffff" fill-opacity="1" d="M 0 0 L 2.378906 0 L 2.378906 28 L 0 28 Z M 0 0 "/>
-<path fill-rule="nonzero" fill="#0044aa" fill-opacity="1" d="M 0 0 L 2.378906 0 L 2.378906 4.113281 L 0 4.113281 Z M 0 0 "/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4.09" height="20.743097" viewBox="0 0 4.09 20.743097">
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" d="M 0 0 L 4.089844 0 L 4.089844 20.742188 L 0 20.742188 Z M 0 0 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" d="M 0.378906 0.378906 L 3.710938 0.378906 L 3.710938 20.363281 L 0.378906 20.363281 Z M 0.378906 0.378906 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 26.666667%, 66.666667%)" fill-opacity="1" d="M 0.378906 0.378906 L 3.710938 0.378906 L 3.710938 5.371094 L 0.378906 5.371094 Z M 0.378906 0.378906 "/>
 </svg>
