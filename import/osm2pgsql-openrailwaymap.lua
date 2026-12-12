@@ -1275,8 +1275,6 @@ function osm2pgsql.process_relation(object)
       end
     end
 
-    -- TODO process nodes with site role
-
     if has_members then
       route_track:insert({
         type = tags.route,
