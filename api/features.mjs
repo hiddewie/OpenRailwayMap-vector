@@ -1476,6 +1476,7 @@ const features = {
     labelProperties: ['name'],
     featureProperty: 'type',
     featureLinks: featureLinks.openstreetmap,
+    colorProperty: 'color',
     features: {
       train: {
         name: 'Train route',
