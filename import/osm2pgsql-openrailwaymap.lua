@@ -1170,21 +1170,21 @@ function osm2pgsql.process_way(object)
   end
 end
 
-local route_values = osm2pgsql.make_check_values_func(vehicles)
+local route_values = osm2pgsql.make_check_values_func(openrailwaymap.vehicles)
 local route_track_values = osm2pgsql.make_check_values_func({'railway', 'tracks'})
 local route_stop_relation_roles = osm2pgsql.make_check_values_func({'stop', 'station', 'stop_exit_only', 'stop_entry_only', 'forward_stop', 'backward_stop', 'forward:stop', 'backward:stop', 'stop_position', 'halt'})
 local route_stop_values = osm2pgsql.make_check_values_func({'stop_exit_only', 'stop_entry_only'}) -- Values from route_stop_relation_roles indicating special stop positions
 local route_platform_relation_roles = osm2pgsql.make_check_values_func({'platform', 'platform_exit_only', 'platform_entry_only', 'forward:platform', 'backward:platform'})
 function osm2pgsql.process_relation(object)
   local tags = object.tags
-  local wikimedia_commons, wikimedia_commons_file, image = wikimedia_commons_or_image(tags.wikimedia_commons, tags.image)
+  local wikimedia_commons, wikimedia_commons_file, image = openrailwaymap.wikimedia_commons_or_image(tags.wikimedia_commons, tags.image)
 
-  if is_railway_platform(tags) then
+  if openrailwaymap.is_railway_platform(tags) then
     platforms:insert({
       id = string.format("%s-%d", object.type, object.id),
       way = object:as_multipolygon(),
       name = tags.name,
-      ref = split_semicolon_to_sql_array(tags.ref),
+      ref = openrailwaymap.split_semicolon_to_sql_array(tags.ref),
       height = tags.height,
       surface = tags.surface,
       elevator = tags.elevator == 'yes' or nil,
@@ -1209,7 +1209,7 @@ function osm2pgsql.process_relation(object)
         has_members = true
       elseif route_platform_relation_roles(member.role) then
         route_platform:insert({
-          platform_id = string.format("%s-%d", object_types_by_member_type[member.type], member.ref),
+          platform_id = string.format("%s-%d", openrailwaymap.object_types_by_member_type[member.type], member.ref),
           role = member.role,
         })
         has_members = true
@@ -1310,7 +1310,7 @@ function osm2pgsql.process_relation(object)
         has_members = true
       elseif member.role == 'platform' then
         stop_area_platforms:insert({
-          platform_id = string.format("%s-%d", object_types_by_member_type[member.type], member.ref),
+          platform_id = string.format("%s-%d", openrailwaymap.object_types_by_member_type[member.type], member.ref),
         })
         has_members = true
       elseif member.type == 'n' then
@@ -1330,7 +1330,7 @@ function osm2pgsql.process_relation(object)
       stop_areas:insert({
         node_ref_ids = has_node_members and ('{' .. table.concat(node_members, ',') .. '}') or nil,
         way_ref_ids = has_way_members and ('{' .. table.concat(way_members, ',') .. '}') or nil,
-        references = station_references(tags),
+        references = openrailwaymap.station_references(tags),
       })
     end
   end
@@ -1359,11 +1359,11 @@ function osm2pgsql.process_relation(object)
     })
   end
 
-  local station_feature, station_state, name = railway_feature_and_state(tags, railway_station_values)
+  local station_feature, station_state, name = openrailwaymap.railway_feature_and_state(tags, railway_station_values)
   if station_feature and tags.type == 'multipolygon' then
-    local position, position_exact, line_positions = find_position_tags(tags)
+    local position, position_exact, line_positions = openrailwaymap.find_position_tags(tags)
 
-    for station, _ in pairs(station_type(tags)) do
+    for station, _ in pairs(openrailwaymap.station_type(tags)) do
       stations:insert({
         id = string.format("%s-%d-%s", object.type, object.id, station),
         way = object:as_multipolygon(),
@@ -1371,14 +1371,14 @@ function osm2pgsql.process_relation(object)
         state = station_state,
         name = name,
         station = station,
-        name_tags = name_tags(tags),
+        name_tags = openrailwaymap.name_tags(tags),
         map_reference = tag_functions.map_station_reference(tags),
-        references = station_references(tags),
-        operator = split_semicolon_to_sql_array(tags.operator),
+        references = openrailwaymap.station_references(tags),
+        operator = openrailwaymap.split_semicolon_to_sql_array(tags.operator),
         owner = tags.owner,
-        network = split_semicolon_to_sql_array(tags.network),
-        position = to_sql_array(map(parse_railway_positions(position, position_exact, line_positions), format_railway_position)),
-        yard_purpose = split_semicolon_to_sql_array(tags['railway:yard:purpose']),
+        network = openrailwaymap.split_semicolon_to_sql_array(tags.network),
+        position = openrailwaymap.to_sql_array(openrailwaymap.map(openrailwaymap.parse_railway_positions(position, position_exact, line_positions), format_railway_position)),
+        yard_purpose = openrailwaymap.split_semicolon_to_sql_array(tags['railway:yard:purpose']),
         yard_hump = tags['railway:yard:hump'] == 'yes' or nil,
         wikidata = tags.wikidata,
         wikimedia_commons = wikimedia_commons,
@@ -1446,11 +1446,11 @@ function osm2pgsql.process_relation(object)
         feature = 'interlocking',
         has_facility = has_facility,
         name = tags.name,
-        name_tags = name_tags(tags),
-        references = station_references(tags),
-        operator = split_semicolon_to_sql_array(tags.operator),
+        name_tags = openrailwaymap.name_tags(tags),
+        references = openrailwaymap.station_references(tags),
+        operator = openrailwaymap.split_semicolon_to_sql_array(tags.operator),
         owner = tags.owner,
-        network = split_semicolon_to_sql_array(tags.network),
+        network = openrailwaymap.split_semicolon_to_sql_array(tags.network),
         wikidata = tags.wikidata,
         wikimedia_commons = wikimedia_commons,
         wikimedia_commons_file = wikimedia_commons_file,
