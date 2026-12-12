@@ -103,8 +103,8 @@ body {
 
 .maplibregl-popup-content .color-marker {
   display: inline-block;
-  width: .6rem;
-  height: .6rem;
+  width: .75em;
+  height: .75em;
   border-radius: .6rem;
   vertical-align: baseline;
   margin-right: 0.4rem;
