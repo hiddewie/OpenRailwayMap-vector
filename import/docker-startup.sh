@@ -16,6 +16,11 @@ function filter_data() {
   if [[ ! -f "$OSM2PGSQL_FILTERED_FILE" ]]; then
     echo " == Filtering data from $OSM2PGSQL_INPUT_FILE to $OSM2PGSQL_FILTERED_FILE == "
 
+    if [[ ! -f "$OSM2PGSQL_INPUT_FILE" ]]; then
+      echo "Input file $OSM2PGSQL_INPUT_FILE does not exist, aborting."
+      exit 1
+    fi
+
     mkdir -p "$(dirname "$OSM2PGSQL_FILTERED_FILE")"
 
     osmium tags-filter \
