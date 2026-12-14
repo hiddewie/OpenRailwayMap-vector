@@ -4375,28 +4375,80 @@ features:
 
   - description: Vypněte proud
     country: CZ
-    icon: [ default: 'cz/elektricky_provoz/vypnete_proud' ]
+    icon:
+      - default: 'cz/elektricky_provoz/vypnete_proud'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:vypnete_proud' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
 
   - description: Vypněte napájení průběžného vedení
     country: CZ
-    icon: [ default: 'cz/elektricky_provoz/vypnete_napajeni_prubezneho_vedeni' ]
+    icon:
+      - default: 'cz/elektricky_provoz/vypnete_napajeni_prubezneho_vedeni'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:vypnete_napajeni_prubezneho_vedeni' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
 
   - description: Vypněte trakční odběr
     country: CZ
-    icon: [ default: 'cz/elektricky_provoz/vypnete_trakcni_odber' ]
+    icon:
+      - default: 'cz/elektricky_provoz/vypnete_trakcni_odber'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:vypnete_trakcni_odber' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
 
   - description: Zapněte proud
     country: CZ
-    icon: [ default: 'cz/elektricky_provoz/zapnete_proud' ]
+    icon:
+      - default: 'cz/elektricky_provoz/zapnete_proud'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:zapnete_proud' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
@@ -4427,7 +4479,20 @@ features:
 
   - description: Stáhněte sběrač
     country: CZ
-    icon: [ default: 'cz/elektricky_provoz/stahnete_sberac/sign' ]
+    icon:
+      - default: 'cz/elektricky_provoz/stahnete_sberac/sign'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:stahnete_sberac' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
@@ -4436,6 +4501,18 @@ features:
     country: CZ
     icon:
       - default: 'cz/elektricky_provoz/stahnete_sberac/light'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
       - match: 'railway:signal:electricity:for'
         cases:
           - { exact: 'shunting', value: 'cz/elektricky_provoz/stahnete_sberac/for_shunting', description: 'pouze pro posun' }
@@ -4446,7 +4523,20 @@ features:
 
   - description: Zdvihněte sběrač
     country: CZ
-    icon: [ default: 'cz/elektricky_provoz/zdvihnete_sberac' ]
+    icon:
+      - default: 'cz/elektricky_provoz/zdvihnete_sberac'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:zdvihnete_sberac' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
@@ -4530,7 +4620,20 @@ features:
 
   - description: Všechny koleje bez trakčního vedení
     country: CZ
-    icon: [ default: 'cz/elektricky_provoz/vsechny_koleje_bez_trakcniho_vedeni' ]
+    icon:
+      - default: 'cz/elektricky_provoz/vsechny_koleje_bez_trakcniho_vedeni'
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "left", value: 'cz/turn_direction/left' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "right", value: 'cz/turn_direction/right' }
+        position: bottom
+      - match: 'railway:signal:electricity:turn_direction'
+        cases:
+          - { exact: "through", value: 'cz/turn_direction/through' }
+        position: bottom
     tags:
       - { tag: 'railway:signal:electricity', value: 'CZ-D1:vsechny_koleje_bez_trakcniho_vedeni' }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
