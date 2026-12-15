@@ -16,6 +16,11 @@ function filter_data() {
   if [[ ! -f "$OSM2PGSQL_FILTERED_FILE" ]]; then
     echo " == Filtering data from $OSM2PGSQL_INPUT_FILE to $OSM2PGSQL_FILTERED_FILE == "
 
+    if [[ ! -f "$OSM2PGSQL_INPUT_FILE" ]]; then
+      echo "Input file $OSM2PGSQL_INPUT_FILE does not exist, aborting."
+      exit 1
+    fi
+
     mkdir -p "$(dirname "$OSM2PGSQL_FILTERED_FILE")"
 
     osmium tags-filter \
@@ -24,7 +29,7 @@ function filter_data() {
       --expressions osmium-tags-filter
   fi
 
-  if [[ ! -f "$OSM2PGSQL_TIMESTAMP_FILE" ]]; then
+  if [[ ! -f "$OSM2PGSQL_TIMESTAMP_FILE" ]] && [[ -f "$OSM2PGSQL_INPUT_FILE" ]]; then
     echo " - Outputting OpenStreetMap data timestamp into $OSM2PGSQL_TIMESTAMP_FILE - "
 
     osmium fileinfo \
@@ -42,7 +47,7 @@ function import_db() {
     --database gis \
     --drop \
     --output flex \
-    --style openrailwaymap.lua \
+    --style osm2pgsql-openrailwaymap.lua \
     --number-processes "${OSM2PGSQL_NUMPROC:-4}" \
     "$OSM2PGSQL_FILTERED_FILE"
 
@@ -113,11 +118,13 @@ function create_update_functions_views() {
   $PSQL -f sql/update_station_importance.sql
   osm2pgsql-gen \
     --database gis \
-    --style openrailwaymap.lua
+    --style osm2pgsql-openrailwaymap.lua
   echo " - Clustered stations - "
   $PSQL -f sql/stations_clustered.sql
   echo " - Grouped railway lines - "
   $PSQL -f sql/railway_line.sql
+  echo " - Routes - "
+  $PSQL -f sql/routes.sql
 
   # Tile and API views on processed data
   echo " - Tile views - "
@@ -138,7 +145,7 @@ function refresh_materialized_views() {
   $PSQL -f sql/update_station_importance.sql
   osm2pgsql-gen \
     --database gis \
-    --style openrailwaymap.lua
+    --style osm2pgsql-openrailwaymap.lua
   echo " - Clustered stations - "
   $PSQL -f sql/update_stations_clustered.sql
   echo " - Grouped railway lines - "

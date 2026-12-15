@@ -8784,6 +8784,16 @@ features:
       - { tag: 'railway:signal:route', value: 'FR:B' }
       - { tag: 'railway:signal:route:form', value: 'light' }
 
+  - description: Tableau B
+    country: FR
+    exampleIcon: 'fr/boxes/examples/B'
+    icon:
+      - default: 'fr/boxes/single'
+      - default: 'fr/boxes/single/B'
+    tags:
+      - { tag: 'railway:signal:route', value: 'FR:B' }
+      - { tag: 'railway:signal:route:form', value: 'light' }
+
   - description: Pancarte indiquant la direction de la voie
     country: FR
     icon:

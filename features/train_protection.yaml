@@ -7,7 +7,10 @@ train_protections:
   - { train_protection: 'ctcs', legend: '列车运行监控记录 (LKJ)', color: 'hsl(10, 100%, 50%)' }
   - { train_protection: 'ctcs_2', legend: 'Chinese Train Control System (CTCS) level 2', color: 'hsl(190, 100%, 40%)' }
   - { train_protection: 'ctcs_3', legend: 'Chinese Train Control System (CTCS) level 3', color: 'hsl(190, 100%, 30%)' }
-  - { train_protection: 'ktcs', legend: '한국형 열차제어시스템 (KTCS)', color: '#654321' }
+  - { train_protection: 'ktcs', legend: '한국형 열차제어시스템 (KTCS)', color: 'hsl(30, 50%, 50%)' }
+  - { train_protection: 'ktcs_1', legend: '한국형 열차제어시스템 (KTCS) level 1', color: 'hsl(30, 50%, 30%)' }
+  - { train_protection: 'ktcs_2', legend: '한국형 열차제어시스템 (KTCS) level 2', color: 'hsl(30, 50%, 20%)' }
+  - { train_protection: 'ktcs_m', legend: '한국형 열차제어시스템 (KTCS) for Metro', color: 'hsl(30, 50%, 10%)' }
   - { train_protection: 'ptc', legend: 'Positive train control (PTC)', color: '#cc0033' }
   - { train_protection: 'tvm', legend: 'Transmission Voie-Machine (TVM)', color: '#009966' }
   - { train_protection: 'kvb', legend: 'Contrôle de Vitesse par Balises (KVB)', color: '#66cc33' }
@@ -63,11 +66,25 @@ features:
 
   - train_protection: ktcs
     tags:
-      - { tag: 'railway:ktcs', values: ['yes', '1', '2', 'M'] }
+      - { tag: 'railway:ktcs', value: 'yes' }
     exclude:
       - etcs
+
+  - train_protection: ktcs_1
+    tags:
+      - { tag: 'railway:ktcs', value: '1' }
+    exclude:
       - etcs_1
+
+  - train_protection: ktcs_2
+    tags:
+      - { tag: 'railway:ktcs', values: ['2', '1;2'] }
+    exclude:
       - etcs_2
+
+  - train_protection: ktcs_m
+    tags:
+      - { tag: 'railway:ktcs', value: 'M' }
 
   - train_protection: etcs
     tags:
@@ -79,15 +96,7 @@ features:
 
   - train_protection: etcs_2
     tags:
-      - { tag: 'railway:etcs', value: '2' }
-
-  - train_protection: etcs_2
-    tags:
-      - { tag: 'railway:etcs', value: '1;2' }
-
-  - train_protection: etcs_2
-    tags:
-      - { tag: 'railway:etcs', value: '3' }
+      - { tag: 'railway:etcs', values: ['2', '1;2', '3'] }
 
   - train_protection: acses
     tags:
@@ -263,11 +272,11 @@ features:
 
   - train_protection: ctcs_2
     tags:
-      - { tag: 'railway:ctcs', values: ['2'] }
+      - { tag: 'railway:ctcs', values: ['2', '3D'] }
 
   - train_protection: ctcs_3
     tags:
-      - { tag: 'railway:ctcs', values: ['3', '3D', '4'] }
+      - { tag: 'railway:ctcs', values: ['3', '4'] }
 
   - train_protection: ebicab
     tags:

@@ -93,13 +93,13 @@ RETURN (
           state IN ('present', 'construction', 'proposed')
             AND service IS NULL
             AND (
-              feature IN ('rail', 'ferry', 'narrow_gauge', 'light_rail', 'monorail', 'subway', 'tram')
+              feature IN ('rail', 'ferry', 'light_rail', 'monorail', 'subway', 'tram')
             )
         WHEN z < 12 THEN
           state IN ('present', 'construction', 'proposed', 'disused')
             AND (service IS NULL OR service IN ('spur', 'yard'))
             AND (
-              feature IN ('rail', 'ferry', 'narrow_gauge', 'light_rail')
+              feature IN ('rail', 'ferry', 'light_rail')
                 OR (feature IN ('monorail', 'subway', 'tram') AND service IS NULL)
             )
         ELSE
@@ -1845,3 +1845,23 @@ DO $do$ BEGIN
   }
   $$::json || '$tj$';
 END $do$;
+
+CREATE OR REPLACE VIEW route_view AS
+  SELECT
+    osm_id as id,
+    osm_id,
+    'R' as osm_type,
+    type,
+    name,
+    ref,
+    "from",
+    "to",
+    via,
+    "operator",
+    network,
+    brand,
+    color,
+    interval,
+    opening_hours,
+    (select array_agg(hstore(ARRAY[ARRAY['route_id', r2.osm_id::text], ARRAY['color', coalesce(r2.color, '')], ARRAY['label', coalesce(r2.name, '')]]) order by r2.osm_id) from route_master_route rmr join route_master rm on rmr.route_master_id = rm.osm_id join route_master_route rmr2 on rmr2.route_master_id = rm.osm_id join routes r2 on rmr2.route_id = r2.osm_id and r2.osm_id != r.osm_id where rmr.route_id = r.osm_id) as related_routes
+  FROM routes r;
