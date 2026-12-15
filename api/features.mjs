@@ -1449,7 +1449,7 @@ const features = {
       },
     },
   },
-  'openrailwaymap_diagnostics-railway_diagnostics': {
+  'openrailwaymap_diagnostics-diagnostics_signals': {
     view: {
       name: 'diagnostics_view',
       id_type: 'numeric',

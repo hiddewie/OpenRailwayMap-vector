@@ -712,7 +712,7 @@ const sources = {
   },
   openrailwaymap_diagnostics: {
     type: 'vector',
-    url: '/railway_diagnostics',
+    url: '/diagnostics_signals',
     promoteId: 'id',
   },
   openhistoricalmap: {
@@ -3766,11 +3766,11 @@ const layers = [
   // Diagnostics
 
   {
-    id: 'diagnostics',
+    id: 'diagnostics_signals',
     type: 'circle',
     minzoom: 13,
     source: 'openrailwaymap_diagnostics',
-    'source-layer': 'railway_diagnostics',
+    'source-layer': 'diagnostics_signals',
     paint: {
       'circle-radius': 16,
       'circle-color': 'transparent',
@@ -3780,6 +3780,7 @@ const layers = [
       'circle-blur': 0.25,
     },
     layout: {
+      // TODO show only when signals are enabled
       // 'visibility': ['case',
       //   ['<', ['global-state', 'date'], defaultDate], 'none',
       //   ['in', ['global-state', 'stations'], ['literal', ['station', 'operator', 'owner']]], 'visible',

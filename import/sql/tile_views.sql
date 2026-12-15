@@ -1878,7 +1878,7 @@ CREATE OR REPLACE VIEW diagnostics_view AS
     parameters
   FROM diagnostics_collected d;
 
-CREATE OR REPLACE FUNCTION railway_diagnostics(z integer, x integer, y integer)
+CREATE OR REPLACE FUNCTION diagnostics_signals(z integer, x integer, y integer)
   RETURNS bytea
   LANGUAGE SQL
   IMMUTABLE
@@ -1886,7 +1886,7 @@ CREATE OR REPLACE FUNCTION railway_diagnostics(z integer, x integer, y integer)
   PARALLEL SAFE
 RETURN (
   SELECT
-    ST_AsMVT(tile, 'railway_diagnostics', 4096, 'way')
+    ST_AsMVT(tile, 'diagnostics_signals', 4096, 'way')
   FROM (
     SELECT
       id,
@@ -1899,11 +1899,11 @@ RETURN (
 );
 
 DO $do$ BEGIN
-  EXECUTE 'COMMENT ON FUNCTION railway_diagnostics IS $tj$' || $$
+  EXECUTE 'COMMENT ON FUNCTION diagnostics_signals IS $tj$' || $$
   {
     "vector_layers": [
       {
-        "id": "railway_diagnostics",
+        "id": "diagnostics_signals",
         "fields": {
           "id": "number",
           "diagnostic": "string"

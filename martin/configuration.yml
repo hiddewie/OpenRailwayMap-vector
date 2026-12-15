@@ -158,6 +158,11 @@ postgres:
       function: railway_signals
       minzoom: 13
 
+    diagnostics_signals:
+      schema: public
+      function: diagnostics_signals
+      minzoom: 13
+
     # --- Electrification --- #
 
     electrification_railway_line_low:
@@ -195,10 +200,3 @@ postgres:
       schema: public
       function: route_railway_line_low
       maxzoom: 7
-
-    # --- Route --- #
-
-    railway_diagnostics:
-      schema: public
-      function: railway_diagnostics
-      minzoom: 13
