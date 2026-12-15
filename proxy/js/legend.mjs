@@ -110,10 +110,10 @@ const electrificationLegends = {
     { legend: '< 750 V =', voltage: 749, frequency: 0 },
   ],
   maximumCurrent: [
-    { maximumCurrent: 500 },
+    { maximumCurrent: 240 },
+    { maximumCurrent: 320 },
     { maximumCurrent: 600 },
     { maximumCurrent: 1500 },
-    { maximumCurrent: 1600 },
     { maximumCurrent: 1800 },
     { maximumCurrent: 2000 },
     { maximumCurrent: 2400 },
@@ -542,24 +542,15 @@ const sourceLayers = {
           legend: 'Narrow',
           type: 'line',
           properties: {
-            feature: 'narrow_gauge',
+            feature: 'rail',
             state: 'present',
             usage: 'main',
             service: null,
             bridge: false,
             tunnel: false,
-            gauge0: 'standard',
+            gauge0: 'narrow',
             gaugeint0: null,
           },
-          variants: [
-            {
-              type: 'line',
-              properties: {
-                feature: 'rail',
-                gauge0: 'narrow',
-              },
-            },
-          ],
         },
         {
           legend: 'Broad',
@@ -930,24 +921,6 @@ const sourceLayers = {
             tunnel: false,
             bridge: false,
             ref: 'I1',
-            name: 'Name',
-            track_ref: null,
-            way_length: 1.0,
-          },
-        },
-        {
-          legend: 'Narrow gauge line',
-          type: 'line',
-          minzoom: 10,
-          properties: {
-            highspeed: false,
-            feature: 'narrow_gauge',
-            state: 'present',
-            usage: null,
-            service: null,
-            tunnel: false,
-            bridge: false,
-            ref: 'N1',
             name: 'Name',
             track_ref: null,
             way_length: 1.0,
@@ -1710,24 +1683,15 @@ const sourceLayers = {
           legend: 'Narrow',
           type: 'line',
           properties: {
-            feature: 'narrow_gauge',
+            feature: 'rail',
             state: 'present',
             usage: 'main',
             service: null,
             bridge: false,
             tunnel: false,
-            gauge0: 'standard',
+            gauge0: 'narrow',
             gaugeint0: null,
           },
-          variants: [
-            {
-              type: 'line',
-              properties: {
-                feature: 'rail',
-                gauge0: 'narrow',
-              },
-            },
-          ],
         },
         {
           legend: 'Broad',
@@ -2153,7 +2117,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'yes',
+            highspeed: 1,
             usage: 'main',
             service: null,
             tunnel: 0,
@@ -2169,7 +2133,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: 'main',
             service: null,
             tunnel: 0,
@@ -2203,7 +2167,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: 'branch',
             service: null,
             tunnel: 0,
@@ -2219,7 +2183,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: 'industrial',
             service: null,
             tunnel: 0,
@@ -2235,7 +2199,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'narrow_gauge',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2251,7 +2215,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'subway',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2267,7 +2231,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'light_rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2283,7 +2247,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'tram',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2299,7 +2263,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'monorail',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2315,7 +2279,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'miniature',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2331,7 +2295,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: 'yard',
             tunnel: 0,
@@ -2347,7 +2311,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: 'spur',
             tunnel: 0,
@@ -2363,7 +2327,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: 'siding',
             tunnel: 0,
@@ -2379,7 +2343,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: 'crossover',
             tunnel: 0,
@@ -2395,7 +2359,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'preserved',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2411,7 +2375,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: 'test',
             service: null,
             tunnel: 0,
@@ -2427,7 +2391,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'rail',
-            highspeed: 'no',
+            highspeed: null,
             usage: 'military',
             service: null,
             tunnel: 0,
@@ -2443,7 +2407,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'construction',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2459,7 +2423,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'proposed',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2475,7 +2439,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'disused',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,
@@ -2491,7 +2455,7 @@ const sourceLayers = {
           properties: {
             class: 'railway',
             type: 'abandoned',
-            highspeed: 'no',
+            highspeed: null,
             usage: null,
             service: null,
             tunnel: 0,

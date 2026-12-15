@@ -16,9 +16,6 @@ features:
   - type: monorail
     description: Monorail
 
-  - type: narrow_gauge
-    description: Narrow gauge railway
-
   - type: miniature
     description: Miniature railway
 

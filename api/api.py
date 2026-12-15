@@ -125,10 +125,11 @@ async def route_stops(
 
 
 @app.get("/api/feature/{source}/{layer}/{id}")
+@app.get("/api/feature/{source}/{id}")
 async def feature_source_layer(
         source: str,
-        layer: str,
         id: str,
+        layer: str | None = None,
         lang: Annotated[str | None, Query()] = None,
 ):
     api = FeatureAPI(app.state.database, WikidataAPI(app.state.http_client))
