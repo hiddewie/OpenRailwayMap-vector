@@ -69,7 +69,7 @@ features:
       - { tag: 'railway:ktcs', value: 'yes' }
     exclude:
       - etcs
-    
+
   - train_protection: ktcs_1
     tags:
       - { tag: 'railway:ktcs', value: '1' }
@@ -78,13 +78,7 @@ features:
 
   - train_protection: ktcs_2
     tags:
-      - { tag: 'railway:ktcs', value: '1;2' }
-    exclude:
-      - etcs_2
-
-  - train_protection: ktcs_2
-    tags:
-      - { tag: 'railway:ktcs', value: '2' }
+      - { tag: 'railway:ktcs', values: ['2', '1;2'] }
     exclude:
       - etcs_2
 
@@ -102,15 +96,7 @@ features:
 
   - train_protection: etcs_2
     tags:
-      - { tag: 'railway:etcs', value: '2' }
-
-  - train_protection: etcs_2
-    tags:
-      - { tag: 'railway:etcs', value: '1;2' }
-
-  - train_protection: etcs_2
-    tags:
-      - { tag: 'railway:etcs', value: '3' }
+      - { tag: 'railway:etcs', values: ['2', '1;2', '3'] }
 
   - train_protection: acses
     tags:
