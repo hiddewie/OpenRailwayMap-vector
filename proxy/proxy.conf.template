@@ -18,8 +18,8 @@ server {
   listen 443 ssl;
   listen [::]:443 ipv6only=on ssl;
 
-  # Block all requests without a referrer
-  valid_referers server_names ;
+  # See https://nginx.org/en/docs/http/ngx_http_referer_module.html
+  valid_referers $VALID_REFERERS;
 
   server_name localhost;
 
@@ -171,6 +171,8 @@ server {
       return 403;
     }
 
+    error_page 403 /error/invalid_referer.txt;
+
     add_header X-Cache-Status $upstream_cache_status;
     add_header Cache-Control "public, max-age=${CLIENT_CACHE_TTL_TILES_FRESH}, stale-if-error=${CLIENT_CACHE_TTL_TILES_STALE}";
   }
@@ -179,5 +181,10 @@ server {
     return 404;
 
     add_header Cache-Control "public, max-age=${CLIENT_CACHE_TTL_NOT_FOUND}" always;
+  }
+
+  location /error/ {
+    internal;
+    root /etc/nginx/internal;
   }
 }
