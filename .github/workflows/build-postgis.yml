@@ -33,7 +33,7 @@ jobs:
           ref: 9b81657fbf9520d696de2d4305e7781b6fc7ec2b
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Prepare directories
         env:
