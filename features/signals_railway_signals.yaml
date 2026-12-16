@@ -3263,6 +3263,54 @@ features:
       - { tag: 'railway:signal:train_protection:form', value: 'sign' }
       - { tag: 'railway:signal:train_protection:type', value: 'end' }
 
+  - description: Approach marker 5-SAI
+    country: BE
+    icon:
+     - match: 'railway:signal:regime'
+       cases:
+         - { exact: 'opposite', value: 'be/BAT-5-SAI-opposite' }
+       default: 'be/BAT-5-SAI'
+    tags:
+      - { tag: 'railway:signal:distant', value: 'BE:BAT' }
+      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      - { tag: 'railway:signal:distant:type', value: '5-SAI' }
+
+  - description: Approach marker 2-SAI
+    country: BE
+    icon:
+     - match: 'railway:signal:regime'
+       cases:
+         - { exact: 'opposite', value: 'be/BAT-2-SAI-opposite' }
+       default: 'be/BAT-2-SAI'
+    tags:
+      - { tag: 'railway:signal:distant', value: 'BE:BAT' }
+      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      - { tag: 'railway:signal:distant:type', value: '2-SAI' }
+
+  - description: Approach marker 5-GSA
+    country: BE
+    icon:
+     - match: 'railway:signal:regime'
+       cases:
+         - { exact: 'opposite', value: 'be/BAT-5-GSA-opposite' }
+       default: 'be/BAT-5-GSA'
+    tags:
+      - { tag: 'railway:signal:distant', value: 'BE:BAT' }
+      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      - { tag: 'railway:signal:distant:type', value: '5-GSA' }
+
+  - description: Approach marker 2-GSA
+    country: BE
+    icon:
+     - match: 'railway:signal:regime'
+       cases:
+         - { exact: 'opposite', value: 'be/BAT-2-GSA-opposite' }
+       default: 'be/BAT-2-GSA'
+    tags:
+      - { tag: 'railway:signal:distant', value: 'BE:BAT' }
+      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      - { tag: 'railway:signal:distant:type', value: '2-GSA' }
+
   # --- CA --- #
 
   - description: Main signal
