@@ -18,6 +18,9 @@ server {
   listen 443 ssl;
   listen [::]:443 ipv6only=on ssl;
 
+  # Block all requests without a referrer
+  valid_referers server_names ;
+
   server_name localhost;
 
   ssl_certificate /etc/nginx/ssl/certificate.pem;
@@ -164,7 +167,7 @@ server {
     proxy_read_timeout 600;
     proxy_redirect off;
 
-    if ($block_referrer) {
+    if ($invalid_referer) {
       return 403;
     }
 
