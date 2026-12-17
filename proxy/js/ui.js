@@ -302,7 +302,7 @@ function showConfiguration(tab) {
   backgroundUrlControl.value = configuration.backgroundUrl ?? defaultConfiguration.backgroundUrl;
   overlayJsonControl.value = '';
   overlayJsonControl.setCustomValidity('');
-  overlay.load(overlayParameter?.base64).then(data => { overlayJsonControl.value = data ? JSON.stringify(data) : ''; });
+  overlay.load(overlayParameter).then(data => { overlayJsonControl.value = data ? JSON.stringify(data) : ''; });
 
   if (configuration.backgroundHillShade ?? defaultConfiguration.backgroundHillShade) {
     backgroundHillShadeEnabledControl.checked = true
@@ -1017,16 +1017,19 @@ function updateStyleParameter(hashObject) {
 }
 
 /**
- * The overlay patching the map: `{base64}` for `overlay-base64=<base64>` (URL encoded; see
- * overlay.load), or null. Carrying the GeoJSON itself in the link means nothing needs to
- * be hosted for it to be shared.
+ * The overlay patching the map: `{base64}` for `overlay-base64=<base64>`, or `{url}` for
+ * `overlay-url=<url>`, both URL encoded (see overlay.load), or null. Carrying the GeoJSON itself
+ * in the link means nothing needs to be hosted for it to be shared; a URL keeps the link short.
  */
 function determineOverlayParameter(hashObject) {
-  if (!hashObject['overlay-base64']) {
-    return null;
-  }
   // a link cut short can end in a broken escape
   try {
+    if (hashObject['overlay-url']) {
+      return {url: decodeURIComponent(hashObject['overlay-url'])};
+    }
+    if (!hashObject['overlay-base64']) {
+      return null;
+    }
     return {base64: decodeURIComponent(hashObject['overlay-base64'])};
   } catch (error) {
     console.error('Error during loading of overlay from the URL', error);
@@ -1073,6 +1076,7 @@ function putParametersInHash(hash, style, date) {
   })
   hashObject.date = dateControl.isActive() ? date : undefined;
   hashObject['overlay-base64'] = overlayParameter?.base64 ? encodeURIComponent(overlayParameter.base64) : undefined;
+  hashObject['overlay-url'] = overlayParameter?.url ? encodeURIComponent(overlayParameter.url) : undefined;
 
   const hashContent = Object.entries(hashObject)
     .filter(([_, value]) => value)
@@ -1624,7 +1628,7 @@ function loadMapStyle(overlayData, diff = true) {
   });
 }
 if (overlayParameter) {
-  overlay.load(overlayParameter.base64).then(data => loadMapStyle(data));
+  overlay.load(overlayParameter).then(data => loadMapStyle(data));
 } else {
   loadMapStyle(null);
 }

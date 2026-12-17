@@ -39,7 +39,7 @@ The API documentation can be found at https://openrailwaymap.app/api.html. You c
 
 ## Overlays
 
-An overlay patches the map's data, for example with a proposal for new infrastructure. Paste it into the overlay field of the configuration, or put it in the page URL as `#overlay-base64=<base64>` (URL-encoded base64 of the overlay's JSON text, or of its gzip, which keeps the link short; the field does that). The overlay is part of the page URL, so links to it can be shared, and nothing needs to be hosted.
+An overlay patches the map's data, for example with a proposal for new infrastructure. Paste it into the overlay field of the configuration, or put it in the page URL as `#overlay-base64=<base64>` (URL-encoded base64 of the overlay's JSON text, or of its gzip, which keeps the link short; the field does that). The overlay is then part of the page URL, so links to it can be shared, and nothing needs to be hosted. A large overlay can instead be hosted, and linked to as `#overlay-url=<url>` (URL-encoded), its JSON text or its gzip; the server must allow the map's origin to fetch it (CORS), unless it is the map's own.
 
 An overlay is an object keyed by tile layer, each value the patch to that layer: `added`, a GeoJSON FeatureCollection of new features, and `removed`, one of the existing features the overlay replaces. The map applies the patch to its vector tiles as they load, with the `union` and `difference` source types of the MapLibre GL JS it is built with. Added features carry the properties that tile layer's features have, so they are drawn by the map's own style as tiled data, including in the popup shown when one is clicked. For example a proposed track replacing an existing one, a station and a platform:
 

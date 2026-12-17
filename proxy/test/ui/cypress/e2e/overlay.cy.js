@@ -208,6 +208,15 @@ describe('overlay on the map', () => {
     })
   })
 
+  it('an overlay linked to by URL is drawn', () => {
+    const url = 'https://example.com/overlay.geojson'
+    cy.intercept('GET', url, {body: data, headers: {'Access-Control-Allow-Origin': '*'}})
+    cy.visit(`/#view=${view}&overlay-url=${encodeURIComponent(url)}`)
+    cy.reload()
+    loadedMap(overlayDrawn).then(expectOverlayIn)
+    cy.url().should('include', 'overlay-url=')
+  })
+
   it('a patched source follows the language setting', () => {
     // the station labels are the tiles that are localized
     const localized = {...data, standard_railway_text_stations: {removed: collection([removal('node-1')])}}

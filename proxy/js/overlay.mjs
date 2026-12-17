@@ -68,7 +68,25 @@ export async function encodeBase64(data) {
  * The validated overlay in base64 of its JSON text or of its gzip
  */
 async function decodeBase64(base64) {
-  const bytes = Uint8Array.from(atob(base64), character => character.charCodeAt(0));
+  return decodeBytes(Uint8Array.from(atob(base64), character => character.charCodeAt(0)));
+}
+
+/**
+ * The validated overlay fetched from a URL, as its JSON text or its gzip. The server must allow
+ * the map's origin to fetch it (CORS), unless it is the map's own.
+ */
+async function fetchUrl(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Fetching ${url} failed: ${response.status} ${response.statusText}`);
+  }
+  return decodeBytes(new Uint8Array(await response.arrayBuffer()));
+}
+
+/**
+ * The validated overlay in its JSON text or its gzip
+ */
+async function decodeBytes(bytes) {
   const gzipped = bytes.length > 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
   const text = gzipped
     ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
@@ -77,14 +95,15 @@ async function decodeBase64(base64) {
 }
 
 /**
- * decodeBase64, but null without an overlay or when it cannot be decoded (which is logged)
+ * The overlay of a page parameter, `{base64}` (see decodeBase64) or `{url}` (see fetchUrl), but
+ * null without one or when it cannot be loaded (which is logged)
  */
-export async function load(base64) {
-  if (!base64) {
+export async function load(parameter) {
+  if (!parameter?.base64 && !parameter?.url) {
     return null;
   }
   try {
-    const data = await decodeBase64(base64);
+    const data = parameter.url ? await fetchUrl(parameter.url) : await decodeBase64(parameter.base64);
     console.info('Loaded overlay');
     return data;
   } catch (error) {
