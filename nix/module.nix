@@ -87,12 +87,20 @@ in
     };
 
     publicProtocol = mkOption {
-      type = types.enum [
-        "http"
-        "https"
-      ];
-      default = "http";
-      description = "Protocol the site is reached with. Terminate TLS in front of nginx and set https here.";
+      type = types.nullOr (
+        types.enum [
+          "http"
+          "https"
+        ]
+      );
+      default = null;
+      example = "https";
+      description = ''
+        Protocol the site is reached with, sent to Martin and the API as X-Forwarded-Proto so
+        that tile URLs use it. By default the X-Forwarded-Proto of a TLS-terminating proxy in
+        front is forwarded, else the request's own, which works however the server is
+        reached; set it when what is in front does not send X-Forwarded-Proto.
+      '';
     };
 
     martinPort = mkOption {
