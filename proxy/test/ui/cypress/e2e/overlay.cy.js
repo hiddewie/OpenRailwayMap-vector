@@ -202,7 +202,7 @@ describe('overlay on the map', () => {
     cy.visit(`/#view=${view}`)
     loadedMap()
     overlayModule().then(overlay => overlay.encodeBase64(data)).then(base64 => {
-      cy.visit(`/#view=${view}&overlay-base64=${encodeURIComponent(base64)}`)
+      cy.visit(`/?overlay-base64=${encodeURIComponent(base64)}#view=${view}`)
       cy.reload()
       loadedMap(overlayDrawn).then(expectOverlayIn)
     })
@@ -211,7 +211,7 @@ describe('overlay on the map', () => {
   it('an overlay linked to by URL is drawn', () => {
     const url = 'https://example.com/overlay.geojson'
     cy.intercept('GET', url, {body: data, headers: {'Access-Control-Allow-Origin': '*'}})
-    cy.visit(`/#view=${view}&overlay-url=${encodeURIComponent(url)}`)
+    cy.visit(`/?overlay-url=${encodeURIComponent(url)}#view=${view}`)
     cy.reload()
     loadedMap(overlayDrawn).then(expectOverlayIn)
     cy.url().should('include', 'overlay-url=')
@@ -225,7 +225,7 @@ describe('overlay on the map', () => {
     cy.visit(`/#view=${view}`)
     loadedMap()
     overlayModule().then(overlay => overlay.encodeBase64(localized)).then(base64 => {
-      cy.visit(`/#view=${view}&overlay-base64=${encodeURIComponent(base64)}`)
+      cy.visit(`/?overlay-base64=${encodeURIComponent(base64)}#view=${view}`)
       cy.reload()
       loadedMap(overlayDrawn)
       cy.window().then(win => win.eval("customLocalization('fr')"))

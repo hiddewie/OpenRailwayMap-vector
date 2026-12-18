@@ -123,7 +123,7 @@
             <label for="overlayJson" class="form-label">Overlay</label>
             <textarea class="form-control font-monospace" id="overlayJson" rows="4" spellcheck="false" placeholder='{"railway_line_high": {"added": {"type": "FeatureCollection", "features": [...]}}}' onchange="setOverlayJson(this.value)"></textarea>
             <small class="form-text text-muted">
-              GeoJSON patching the map's tile layers, for example a proposal. It is compressed into the page URL (<code>#overlay-base64=</code>), so the link can be shared. A hosted overlay can be linked to with <code>#overlay-url=</code> instead. See <a href="https://github.com/hiddewie/OpenRailwayMap-vector#overlays" target="_blank">the documentation</a> for the format.
+              GeoJSON patching the map's tile layers, for example a proposal. It is compressed into the page URL (<code>?overlay-base64=</code>), so the link can be shared. A hosted overlay can be linked to with <code>?overlay-url=</code> instead. See <a href="https://github.com/hiddewie/OpenRailwayMap-vector#overlays" target="_blank">the documentation</a> for the format.
             </small>
           </div>
           <div class="mb-4">

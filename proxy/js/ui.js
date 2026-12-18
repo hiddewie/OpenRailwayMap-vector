@@ -918,7 +918,6 @@ function determineParametersFromHash(hash) {
   return {
     style: updateStyleParameter(hashObject),
     date: determineDateParameter(hashObject.date),
-    overlay: determineOverlayParameter(hashObject),
   }
 }
 
@@ -1017,24 +1016,21 @@ function updateStyleParameter(hashObject) {
 }
 
 /**
- * The overlay patching the map: `{base64}` for `overlay-base64=<base64>`, or `{url}` for
- * `overlay-url=<url>`, both URL encoded (see overlay.load), or null. Carrying the GeoJSON itself
- * in the link means nothing needs to be hosted for it to be shared; a URL keeps the link short.
+ * The overlay patching the map, from the page's query: `{base64}` for `?overlay-base64=<base64>`,
+ * or `{url}` for `?overlay-url=<url>`, both URL encoded (see overlay.load), or null. Carrying the
+ * GeoJSON itself in the link means nothing needs to be hosted for it to be shared; a URL keeps the
+ * link short. The overlay is what the link is of, so it is in the query, and the view, style and
+ * date, which change as the map is used, are in the fragment.
  */
-function determineOverlayParameter(hashObject) {
-  // a link cut short can end in a broken escape
-  try {
-    if (hashObject['overlay-url']) {
-      return {url: decodeURIComponent(hashObject['overlay-url'])};
-    }
-    if (!hashObject['overlay-base64']) {
-      return null;
-    }
-    return {base64: decodeURIComponent(hashObject['overlay-base64'])};
-  } catch (error) {
-    console.error('Error during loading of overlay from the URL', error);
-    return null;
+function determineOverlayParameter(search) {
+  const query = new URLSearchParams(search);
+  const url = query.get('overlay-url');
+  if (url) {
+    return {url};
   }
+  // a `+` of base64 not escaped in the query is read as a space
+  const base64 = query.get('overlay-base64')?.replaceAll(' ', '+');
+  return base64 ? {base64} : null;
 }
 
 function determineDateParameter(hashDate) {
@@ -1075,8 +1071,6 @@ function putParametersInHash(hash, style, date) {
     }
   })
   hashObject.date = dateControl.isActive() ? date : undefined;
-  hashObject['overlay-base64'] = overlayParameter?.base64 ? encodeURIComponent(overlayParameter.base64) : undefined;
-  hashObject['overlay-url'] = overlayParameter?.url ? encodeURIComponent(overlayParameter.url) : undefined;
 
   const hashContent = Object.entries(hashObject)
     .filter(([_, value]) => value)
@@ -1559,7 +1553,8 @@ configuration = migrateConfiguration(localStorage, configuration);
 
 let selectedTheme = resolveTheme(configuration.theme ?? defaultConfiguration.theme);
 
-let {style: selectedStyle, date: selectedDate, overlay: overlayParameter} = determineParametersFromHash(window.location.hash)
+let {style: selectedStyle, date: selectedDate} = determineParametersFromHash(window.location.hash)
+let overlayParameter = determineOverlayParameter(window.location.search)
 
 const backgroundMap = new maplibregl.Map({
   container: 'background-map',
@@ -1652,11 +1647,18 @@ function selectDate(date) {
 }
 
 function onPageParametersChange() {
-  // Update URL
-  const updatedHash = putParametersInHash(window.location.hash, styleControl.getCurrentStyle(), selectedDate);
-  if (window.location.hash !== updatedHash) {
-    const location = window.location.href.replace(/(#.+)?$/, updatedHash);
-    window.history.replaceState(window.history.state, null, location);
+  // Update URL: the overlay in the query, the rest in the fragment
+  const url = new URL(window.location.href);
+  url.searchParams.delete('overlay-base64');
+  url.searchParams.delete('overlay-url');
+  if (overlayParameter?.url) {
+    url.searchParams.set('overlay-url', overlayParameter.url);
+  } else if (overlayParameter?.base64) {
+    url.searchParams.set('overlay-base64', overlayParameter.base64);
+  }
+  url.hash = putParametersInHash(window.location.hash, styleControl.getCurrentStyle(), selectedDate);
+  if (window.location.href !== url.href) {
+    window.history.replaceState(window.history.state, null, url.href);
   }
 }
 
