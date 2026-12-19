@@ -95,8 +95,9 @@ function transform_data() {
 
   echo " - Station usage - "
   # Define the usage of a station as the usage of the most important railway line
-  $PSQL -c "update stations s set usage = 'main' where s.usage is null and exists(select * from railway_line rl where ST_DWithin(s.way, rl.way, 100) and rl.usage = 'main') and s.feature = 'station' and s.station = 'train' and s.state = 'present'"
-  $PSQL -c "update stations s set usage = 'branch' where s.usage is null and exists(select * from railway_line rl where ST_DWithin(s.way, rl.way, 100) and rl.usage = 'branch') and s.feature = 'station' and s.station = 'train' and s.state = 'present'"
+  $PSQL -c "update stations s set usage = 'main' where s.usage is null and exists(select * from railway_line rl where ST_DWithin(s.way, rl.way, 100) and rl.usage = 'main') and s.feature IN ('station', 'halt') and s.station = 'train' and s.state = 'present'"
+  $PSQL -c "update stations s set usage = 'branch' where s.usage is null and exists(select * from railway_line rl where ST_DWithin(s.way, rl.way, 100) and rl.usage = 'branch') and s.feature IN ('station', 'halt') and s.station = 'train' and s.state = 'present'"
+  $PSQL -c "update stations s set usage = 'tourism' where s.usage is null and exists(select * from railway_line rl where ST_DWithin(s.way, rl.way, 100) and rl.usage = 'tourism') and s.feature IN ('station', 'halt') and s.station = 'train' and s.state = 'present'"
 }
 
 function create_update_functions_views() {
