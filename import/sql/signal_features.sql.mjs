@@ -262,7 +262,7 @@ CREATE OR REPLACE VIEW signal_direction_view AS
   LEFT JOIN LATERAL (
     SELECT line.way as way
     FROM railway_line line
-    WHERE st_dwithin(s.way, line.way, 10) AND line.feature IN ('rail', 'tram', 'light_rail', 'subway', 'narrow_gauge', 'monorail', 'miniature', 'funicular')
+    WHERE st_dwithin(s.way, line.way, 10) AND line.feature IN ('rail', 'tram', 'light_rail', 'subway', 'monorail', 'miniature', 'funicular')
     ORDER BY s.way <-> line.way
     LIMIT 1
   ) as sl ON true

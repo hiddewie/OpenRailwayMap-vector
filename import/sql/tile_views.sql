@@ -93,13 +93,13 @@ RETURN (
           state IN ('present', 'construction', 'proposed')
             AND service IS NULL
             AND (
-              feature IN ('rail', 'ferry', 'narrow_gauge', 'light_rail', 'monorail', 'subway', 'tram')
+              feature IN ('rail', 'ferry', 'light_rail', 'monorail', 'subway', 'tram')
             )
         WHEN z < 12 THEN
           state IN ('present', 'construction', 'proposed', 'disused')
             AND (service IS NULL OR service IN ('spur', 'yard'))
             AND (
-              feature IN ('rail', 'ferry', 'narrow_gauge', 'light_rail')
+              feature IN ('rail', 'ferry', 'light_rail')
                 OR (feature IN ('monorail', 'subway', 'tram') AND service IS NULL)
             )
         ELSE
