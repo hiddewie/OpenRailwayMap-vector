@@ -549,15 +549,23 @@ RETURN (
         -- Zooms < 8 are handled in the low and medium zoom tiles
         WHEN z < 9 THEN
           state = 'present'
-            AND feature IN ('station', 'yard')
+            AND (
+              (feature = 'station' AND usage IN ('main', 'branch'))
+                OR feature = 'yard'
+            )
             AND NOT (station IN ('light_rail', 'subway', 'monorail', 'funicular', 'miniature'))
         WHEN z < 10 THEN
           state = 'present'
+            AND (
+              (feature IN ('station', 'halt') AND usage IN ('main', 'branch'))
+                OR feature = 'yard'
+            )
             AND feature IN ('station', 'yard', 'halt')
             AND NOT (station IN ('light_rail', 'tram', 'subway', 'monorail', 'funicular', 'miniature'))
         WHEN z < 11 THEN
           state NOT IN ('disused', 'abandoned', 'razed')
             AND NOT (station IN ('tram', 'funicular', 'miniature'))
+            AND (usage IS NULL OR usage NOT IN ('tourism'))
         WHEN z < 12 THEN
           state NOT IN ('abandoned', 'razed')
             AND NOT (station IN ('funicular', 'miniature'))
