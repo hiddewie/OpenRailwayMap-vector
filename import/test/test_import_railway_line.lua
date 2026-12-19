@@ -80,7 +80,7 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   railway_line = {
-    { id = '123-0', tunnel = false, bridge = false, highspeed = false, preserved = false, rank = 40, way_length = 1, way = way, feature = 'rail', state = 'present', train_protection = '{"ktcs"}', train_protection_rank = 77 },
+    { id = '123-0', tunnel = false, bridge = false, highspeed = false, preserved = false, rank = 40, way_length = 1, way = way, feature = 'rail', state = 'present', train_protection = '{"ktcs_2"}', train_protection_rank = 76 },
   },
 })
 
@@ -126,6 +126,6 @@ osm2pgsql.process_way({
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   railway_line = {
-    { id = '123-0', tunnel = false, bridge = false, highspeed = false, preserved = true, rank = 40, way_length = 1, way = way, feature = 'narrow_gauge', state = 'present' },
+    { id = '123-0', tunnel = false, bridge = false, highspeed = false, preserved = true, rank = 40, way_length = 1, way = way, feature = 'rail', state = 'present', gauges = '{"narrow"}' },
   },
 })
