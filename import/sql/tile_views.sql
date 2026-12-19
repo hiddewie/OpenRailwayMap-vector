@@ -425,6 +425,7 @@ RETURN (
     WHERE buffered && ST_TileEnvelope(z, x, y)
       AND feature = 'station'
       AND state = 'present'
+      AND usage IN ('main', 'branch')
       AND (station IS NULL OR station NOT IN ('light_rail', 'monorail', 'subway'))
       AND discr_iso > 213000 * exp(-0.33 * z) - 18000
       AND station_size IN ('large', 'normal')
