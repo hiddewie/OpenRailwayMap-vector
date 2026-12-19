@@ -1511,6 +1511,9 @@ const features = {
       ref: {
         name: 'Reference',
       },
+      highspeed: {
+        name: 'High speed',
+      },
       from: {
         name: 'From',
       },

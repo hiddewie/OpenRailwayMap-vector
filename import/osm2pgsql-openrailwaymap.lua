@@ -381,6 +381,7 @@ local routes = osm2pgsql.define_table({
     { column = 'color', type = 'text' },
     { column = 'interval', type = 'text' },
     { column = 'opening_hours', type = 'text' },
+    { column = 'highspeed', type = 'boolean' },
   },
   indexes = {},
 })
@@ -1239,6 +1240,7 @@ function osm2pgsql.process_relation(object)
         color = tags.colour,
         interval = tags.interval,
         opening_hours = tags.opening_hours,
+        highspeed = tags.highspeed == 'yes' or nil,
       })
     end
   end
