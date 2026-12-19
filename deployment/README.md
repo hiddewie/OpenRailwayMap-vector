@@ -162,6 +162,8 @@ services:
 
   martin:
     image: ghcr.io/hiddewie/openrailwaymap-martin:latest
+    environment:
+      POSTGRES_RELOAD_INTERVAL: 0s
 
   api:
     image: ghcr.io/hiddewie/openrailwaymap-api:latest
@@ -172,6 +174,10 @@ services:
       args:
         PUBLIC_PROTOCOL: https
         PUBLIC_HOST: openrailwaymap.app
+    ulimits:
+      nofile:
+        soft: 98304
+        hard: 98304
     environment:
       PUBLIC_PROTOCOL: https
       PUBLIC_HOST: openrailwaymap.app
@@ -183,6 +189,7 @@ services:
       CLIENT_CACHE_TTL_TILES_FRESH: 8182
       CLIENT_CACHE_TTL_TILES_STALE: 604800
       CLIENT_CACHE_TTL_NOT_FOUND: 600
+      VALID_REFERERS: 'server_names openrailwaymap.app' # Add other valid referers
     volumes:
       - '/etc/nginx/ssl/certificate.pem:/etc/nginx/ssl/certificate.pem'
       - '/etc/nginx/ssl/key.pem:/etc/nginx/ssl/key.pem'
