@@ -278,6 +278,7 @@ CREATE OR REPLACE VIEW railway_text_stations AS
     feature,
     state,
     station,
+    usage,
     -- Importance determines the station size.
     -- For stations, it is made up of the number of routes.
     -- For yards, it is made up of the (scaled) rail length.
@@ -366,6 +367,7 @@ RETURN (
     WHERE buffered && ST_TileEnvelope(z, x, y)
       AND feature = 'station'
       AND state = 'present'
+      AND usage = 'main'
       AND (station IS NULL OR station NOT IN ('light_rail', 'monorail', 'subway'))
       AND discr_iso > 213000 * exp(-0.33 * z) - 18000
       AND station_size IN ('large', 'normal')
@@ -423,6 +425,7 @@ RETURN (
     WHERE buffered && ST_TileEnvelope(z, x, y)
       AND feature = 'station'
       AND state = 'present'
+      AND usage IN ('main', 'branch')
       AND (station IS NULL OR station NOT IN ('light_rail', 'monorail', 'subway'))
       AND discr_iso > 213000 * exp(-0.33 * z) - 18000
       AND station_size IN ('large', 'normal')

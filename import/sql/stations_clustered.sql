@@ -8,6 +8,15 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS stations_clustered AS
     uic_ref,
     feature,
     state,
+    CASE
+      WHEN bool_or(usage = 'main') then 'main'
+      WHEN bool_or(usage = 'branch') then 'branch'
+      WHEN bool_or(usage = 'industrial') then 'industrial'
+      WHEN bool_or(usage = 'military') then 'military'
+      WHEN bool_or(usage = 'tourism') then 'tourism'
+      WHEN bool_or(usage = 'miniature') then 'miniature'
+      WHEN bool_or(usage = 'test') then 'test'
+    END as usage,
     array_agg(facilities.id) as station_ids,
     CASE feature
       WHEN 'yard' THEN ST_PointOnSurface(ST_RemoveRepeatedPoints(ST_Collect(way)))
@@ -27,6 +36,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS stations_clustered AS
         st_collect(any_value(s.way), st_collect(distinct q.way)) as way,
         name,
         station,
+        usage,
         map_reference,
         s."references"->'uic' as uic_ref,
         feature,
@@ -58,7 +68,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS stations_clustered AS
         join platforms pl
           on pl.id = sap.platform_id
       ) q on q.stop_area_id = sa.osm_id
-      group by name, station, map_reference, uic_ref, feature, state, id
+      group by name, station, usage, map_reference, uic_ref, feature, state, id
     ) stations_with_entrances
   ) AS facilities
   GROUP BY cluster_id, name, station, map_reference, uic_ref, feature, state;
@@ -103,6 +113,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS grouped_stations_with_importance AS
     any_value(clustered.buffered) as buffered,
     any_value(clustered.name) as name,
     any_value(clustered.station) as station,
+    any_value(clustered.usage) as usage,
     any_value(clustered.map_reference) as map_reference,
     any_value(clustered.uic_ref) as uic_ref,
     any_value(clustered.feature) as feature,
@@ -112,7 +123,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS grouped_stations_with_importance AS
     SELECT
       id,
       UNNEST(sc.station_ids) as station_id,
-      name, station, map_reference, uic_ref, feature, state, station_ids, center, buffered, count
+      name, station, usage, map_reference, uic_ref, feature, state, station_ids, center, buffered, count
     FROM stations_clustered sc
   ) clustered
   JOIN stations s
