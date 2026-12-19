@@ -502,6 +502,7 @@ local function is_railway_platform(tags)
           or tags.trolleybus == 'yes'
           or tags.share_taxi == 'yes'
           or tags.ferry == 'yes'
+          or tags.highway == 'platform'
         )
       )
     )
