@@ -14,20 +14,22 @@
   <script type="importmap">
     {
       "imports": {
-        "maplibre-gl": "./js/maplibre-gl-6.18.0/maplibre-gl.mjs",
-        "./dist/maplibre-gl-shared.mjs": "./js/maplibre-gl-6.18.0/maplibre-gl-shared.mjs",
-        "./dist/maplibre-gl-worker.mjs": "./js/maplibre-gl-6.18.0/maplibre-gl-worker.mjs"
+        "maplibre-gl": "./js/maplibre-gl-6.18.0-source-combinators/maplibre-gl.mjs",
+        "./dist/maplibre-gl-shared.mjs": "./js/maplibre-gl-6.18.0-source-combinators/maplibre-gl-shared.mjs",
+        "./dist/maplibre-gl-worker.mjs": "./js/maplibre-gl-6.18.0-source-combinators/maplibre-gl-worker.mjs"
       }
     }
   </script>
 
   <link rel="stylesheet" href="css/bootstrap-5.3.3/bootstrap.min.css">
-  <link rel="stylesheet" href="css/maplibre-gl-6.18.0/maplibre-gl.css">
+  <link rel="stylesheet" href="css/maplibre-gl-6.18.0-source-combinators/maplibre-gl.css">
   <link rel="stylesheet" href="css/ui.css">
 
   <script type="module">
-    import * as maplibregl from './js/maplibre-gl-6.18.0/maplibre-gl.mjs';
+    import * as maplibregl from './js/maplibre-gl-6.18.0-source-combinators/maplibre-gl.mjs';
+    import * as overlay from './js/overlay.mjs';
     window.maplibregl = maplibregl;
+    window.overlay = overlay;
   </script>
   <script src="js/ui.js" defer></script>
 
@@ -117,6 +119,13 @@
       </div>
       <div class="modal-body" id="configure-general-body">
         <form>
+          <div class="mb-4">
+            <label for="overlayJson" class="form-label">Overlay</label>
+            <textarea class="form-control font-monospace" id="overlayJson" rows="4" spellcheck="false" placeholder='{"railway_line_high": {"added": {"type": "FeatureCollection", "features": [...]}}}' onchange="setOverlayJson(this.value)"></textarea>
+            <small class="form-text text-muted">
+              GeoJSON patching the map's tile layers, for example a proposal. It is compressed into the page URL (<code>?overlay-base64=</code>), so the link can be shared. A hosted overlay can be linked to with <code>?overlay-url=</code> instead. See <a href="https://github.com/hiddewie/OpenRailwayMap-vector#overlays" target="_blank">the documentation</a> for the format.
+            </small>
+          </div>
           <div class="mb-4">
             <label for="backgroundSaturation" class="form-label">Background map saturation</label>
             <input type="range" min="0.0" max="1.0" step="0.05" class="form-range" id="backgroundSaturation" onchange="updateConfiguration('backgroundSaturation', parseFloat(this.value)); updateBackgroundMapContainer();">
