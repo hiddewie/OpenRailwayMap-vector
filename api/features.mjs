@@ -1449,6 +1449,21 @@ const features = {
       },
     },
   },
+  'openrailwaymap_diagnostics-diagnostics_signals': {
+    view: {
+      name: 'diagnostics_view',
+      id_type: 'numeric',
+    },
+    featureProperty: 'diagnostic', // TODO
+    featureLinks: featureLinks.openstreetmap,
+    // labelProperties: [], // TODO
+    features: {
+      unknown_signal: {
+        name: 'Unknown signal',
+      },
+    },
+    properties: {},
+  },
 
   // Search results
 

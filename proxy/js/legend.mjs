@@ -3597,6 +3597,21 @@ const sourceLayers = {
       ],
     },
   },
+
+  // Diagnostics
+
+  "openrailwaymap_diagnostics-diagnostics_signals": {
+    diagnostic: {
+      key: [],
+      features: ['error'].map(severity => ({
+        legend: `Diagnostic (${severity})`,
+        type: 'point',
+        properties: {
+          severity,
+        },
+      })),
+    },
+  },
 }
 
 // Generate legend keys

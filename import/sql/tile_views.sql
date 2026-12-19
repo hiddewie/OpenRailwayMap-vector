@@ -1865,3 +1865,51 @@ CREATE OR REPLACE VIEW route_view AS
     opening_hours,
     (select array_agg(hstore(ARRAY[ARRAY['route_id', r2.osm_id::text], ARRAY['color', coalesce(r2.color, '')], ARRAY['label', coalesce(r2.name, '')]]) order by r2.osm_id) from route_master_route rmr join route_master rm on rmr.route_master_id = rm.osm_id join route_master_route rmr2 on rmr2.route_master_id = rm.osm_id join routes r2 on rmr2.route_id = r2.osm_id and r2.osm_id != r.osm_id where rmr.route_id = r.osm_id) as related_routes
   FROM routes r;
+
+--- Diagnostics ---
+
+CREATE OR REPLACE VIEW diagnostics_view AS
+  SELECT
+    id,
+    way,
+    signal_id as osm_id,
+    'N' as osm_type,
+    diagnostic,
+    parameters
+  FROM diagnostics_collected d;
+
+CREATE OR REPLACE FUNCTION diagnostics_signals(z integer, x integer, y integer)
+  RETURNS bytea
+  LANGUAGE SQL
+  IMMUTABLE
+  STRICT
+  PARALLEL SAFE
+RETURN (
+  SELECT
+    ST_AsMVT(tile, 'diagnostics_signals', 4096, 'way')
+  FROM (
+    SELECT
+      id,
+      ST_AsMVTGeom(way, ST_TileEnvelope(z, x, y), 4096, 64, true) as way,
+      diagnostic
+    FROM diagnostics_view
+    WHERE way && ST_TileEnvelope(z, x, y)
+  ) as tile
+  WHERE way IS NOT NULL
+);
+
+DO $do$ BEGIN
+  EXECUTE 'COMMENT ON FUNCTION diagnostics_signals IS $tj$' || $$
+  {
+    "vector_layers": [
+      {
+        "id": "diagnostics_signals",
+        "fields": {
+          "id": "number",
+          "diagnostic": "string"
+        }
+      }
+    ]
+  }
+  $$::json || '$tj$';
+END $do$;
