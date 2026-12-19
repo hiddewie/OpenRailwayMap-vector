@@ -1565,8 +1565,6 @@ const map = new maplibregl.Map({
     date: selectedDate === 'all' ? defaultDate : selectedDate,
     allDates: selectedDate === 'all',
     theme: selectedTheme,
-    bearing: (configuration.view || defaultConfiguration.view)?.bearing ?? 0,
-    pitched: pitchedView((configuration.view || defaultConfiguration.view)?.pitch ?? 0),
     stationLowZoomLabel: configuration.stationLowZoomLabel ?? defaultConfiguration.stationLowZoomLabel,
     openHistoricalMap: (configuration.historicalInfrastructure ?? defaultConfiguration.historicalInfrastructure) === 'openhistoricalmap',
     showAbandonedInfrastructure: (configuration.historicalInfrastructure ?? defaultConfiguration.historicalInfrastructure) === 'openstreetmap',
@@ -2417,12 +2415,7 @@ class LegendControl {
       return;
     }
 
-    // Do not include bearing and pitch in legend map state
-    const mapGlobalState = {
-      ...this.map.getGlobalState(),
-      bearing: 0.0,
-      pitched: false,
-    };
+    const mapGlobalState = this.map.getGlobalState();
 
     const legendConfiguration = configuration.legendConfiguration ?? defaultConfiguration.legendConfiguration;
     const legendCountry = legendConfiguration === 'country' ? configuration.legendCountry ?? defaultConfiguration.legendCountry : null;
