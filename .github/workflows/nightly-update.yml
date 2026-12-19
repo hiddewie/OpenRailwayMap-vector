@@ -38,7 +38,7 @@ jobs:
           docker compose rm data
 
       - name: Build containers
-        uses: docker/bake-action@v6
+        uses: docker/bake-action@v7
         with:
           load: true
           targets: db,import
@@ -100,7 +100,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build containers
-        uses: docker/bake-action@v6
+        uses: docker/bake-action@v7
         with:
           push: true
           targets: martin
@@ -133,7 +133,7 @@ jobs:
           echo "date=$(/bin/date -u "+1.%Y%m%d-%Y-%m-%d")" >> $GITHUB_OUTPUT
 
       - name: Build containers
-        uses: docker/bake-action@v6
+        uses: docker/bake-action@v7
         with:
           push: true
           targets: proxy
@@ -161,7 +161,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build containers
-        uses: docker/bake-action@v6
+        uses: docker/bake-action@v7
         with:
           push: true
           targets: api

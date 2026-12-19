@@ -48,7 +48,7 @@ jobs:
           cp import/test/data/berlin.osm.pbf* data/filtered/
 
       - name: Build containers
-        uses: docker/bake-action@v6
+        uses: docker/bake-action@v7
         with:
           load: true
           targets: db,import,import-test,api,martin,proxy
