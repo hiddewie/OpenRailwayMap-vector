@@ -83,13 +83,20 @@ function update_datafile() {
 }
 
 function reduce_data() {
+  echo " - Platform removal - "
   # Remove platforms which are not near any railway line, and also not part of any railway route
   $PSQL -c "delete from platforms p where not exists(select rp.platform_id from route_platform rp where rp.platform_id = p.id) and not exists(select * from railway_line l where st_dwithin(p.way, l.way, 20));"
 }
 
 function transform_data() {
+  echo " - Yard landuse - "
   # Yard nodes which are contained in a landuse=railway area, assume the landuse area as yard geometry.
   $PSQL -c "update stations s set way = l.way from landuse l where ST_Within(s.way, l.way) and feature = 'yard' and GeometryType(s.way) = 'POINT' and s.osm_type = 'N';"
+
+  echo " - Station usage - "
+  # Define the usage of a station as the usage of the most important railway line
+  $PSQL -c "update stations s set usage = 'main' from railway_line rl where s.usage is null and exists(select * from railway_line rl where ST_DWithin(s.way, rl.way, 100) and rl.usage = 'main') and s.feature = 'station' and s.station = 'train' and s.state = 'present'"
+  $PSQL -c "update stations s set usage = 'branch' from railway_line rl where s.usage is null and exists(select * from railway_line rl where ST_DWithin(s.way, rl.way, 100) and rl.usage = 'branch') and s.feature = 'station' and s.station = 'train' and s.state = 'present'"
 }
 
 function create_update_functions_views() {
