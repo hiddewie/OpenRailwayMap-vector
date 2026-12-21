@@ -14,7 +14,6 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS stations_clustered AS
       WHEN bool_or(usage = 'industrial') then 'industrial'
       WHEN bool_or(usage = 'military') then 'military'
       WHEN bool_or(usage = 'tourism') then 'tourism'
-      WHEN bool_or(usage = 'miniature') then 'miniature'
       WHEN bool_or(usage = 'test') then 'test'
     END as usage,
     array_agg(facilities.id) as station_ids,
