@@ -54,6 +54,7 @@ local railway_line = osm2pgsql.define_table({
     { column = 'traffic_mode', type = 'text' },
     { column = 'radio', type = 'text' },
     { column = 'rubber_tires', type = 'boolean' },
+    { column = 'monorail', type = 'text' },
     { column = 'workrules', sql_type = 'text[]' },
     { column = 'passenger_lines', type = 'integer' },
     { column = 'rack', type = 'text' },
@@ -912,6 +913,7 @@ local max_segment_length = 10000
 local railway_values = osm2pgsql.make_check_values_func({ 'rail', 'tram', 'light_rail', 'subway', 'narrow_gauge',
   'disused', 'abandoned', 'razed', 'construction', 'proposed', 'preserved', 'monorail', 'miniature', 'funicular', 'ferry' })
 local electrification_values = osm2pgsql.make_check_values_func({'contact_line', 'yes', 'rail', 'ground-level_power_supply', '4th_rail', 'contact_line;rail', 'rail;contact_line'})
+local monorail_values = osm2pgsql.make_check_values_func({'hanging', 'girder', 'rubber_tyres', 'maglev'})
 function osm2pgsql.process_way(object)
   local tags = object.tags
   local wikimedia_commons, wikimedia_commons_file, image = openrailwaymap.wikimedia_commons_or_image(tags.wikimedia_commons, tags.image)
@@ -984,6 +986,7 @@ function osm2pgsql.process_way(object)
         traffic_mode = tags['railway:traffic_mode'],
         radio = tags['railway:radio'],
         rubber_tires = tags.rubber_tires and tags.rubber_tires ~= 'no' or nil,
+        monorail = tags.railway == 'monorail' and monorail_values(tags.monorail) or nil,
         workrules = openrailwaymap.split_semicolon_to_sql_array(tags['workrules']),
         passenger_lines = tags['passenger_lines'],
         rack = tags['rack'] ~= 'no' and tags['rack'] or nil,

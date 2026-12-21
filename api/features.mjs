@@ -135,11 +135,17 @@ const railwayLineFeatures = {
     rubber_tires: {
       name: 'Rubber-tyred',
     },
+    monorail: {
+      name: 'Monorail',
+      format: {
+        lookup: 'monorail',
+      },
+    },
     rack: {
       name: 'Rack',
       format: {
         lookup: 'rack',
-      }
+      },
     },
     workrules: {
       name: 'Workrules',
@@ -692,6 +698,12 @@ const features = {
       },
       rubber_tires: {
         name: 'Rubber-tyred',
+      },
+      monorail: {
+        name: 'Monorail',
+        format: {
+          lookup: 'monorail',
+        },
       },
       workrules: {
         name: 'Workrules',
@@ -1658,7 +1670,24 @@ const features = {
         name: 'Von Roll',
       },
     }
-  }
+  },
+
+  monorail: {
+    features: {
+      hanging: {
+        name: 'Hanging',
+      },
+      girder: {
+        name: 'Girder',
+      },
+      rubber_tyres: {
+        name: 'Rubber tyres',
+      },
+      maglev: {
+        name: 'Maglev',
+      },
+    }
+  },
 };
 
 if (import.meta.url.endsWith(process.argv[1])) {
