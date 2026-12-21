@@ -101,11 +101,11 @@ end
 
 local function railway_line_state(tags)
   local preserved = tags['railway:preserved'] == 'yes' or tags['railway'] == 'preserved'
-  local railway = tags['railway'] == 'preserved' and 'rail' or tags['railway']
+  local railway = tags['railway'] == 'preserved' and 'rail' or (tags['railway'] == 'narrow_gauge' and 'rail' or tags['railway'])
   local usage = tags['usage']
   local service = tags['service']
   local name = tags['name']
-  local gauge = tags['gauge']
+  local gauge = tags['gauge'] or (tags['railway'] == 'narrow_gauge' and 'narrow' or nil)
   local highspeed = tags['highspeed'] == 'yes'
 
   -- map known railway state values to their state values
@@ -502,6 +502,7 @@ local function is_railway_platform(tags)
           or tags.trolleybus == 'yes'
           or tags.share_taxi == 'yes'
           or tags.ferry == 'yes'
+          or tags.highway == 'platform'
         )
       )
     )

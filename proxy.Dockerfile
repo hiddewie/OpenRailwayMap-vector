@@ -52,6 +52,7 @@ FROM nginx:1-alpine@sha256:0563c36f94a6d3ec3584161b77859f740f7e20b4853f52c796a86
 
 COPY proxy/script/with-news-hash.sh /with-news-hash.sh
 COPY proxy/proxy.conf.template /etc/nginx/templates/proxy.conf.template
+COPY proxy/error /etc/nginx/internal/error
 COPY proxy/manifest.json /etc/nginx/public/manifest.json
 COPY proxy/index.html /etc/nginx/public/index.html
 COPY proxy/news.html /etc/nginx/public/news.html

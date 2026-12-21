@@ -16,6 +16,11 @@ function filter_data() {
   if [[ ! -f "$OSM2PGSQL_FILTERED_FILE" ]]; then
     echo " == Filtering data from $OSM2PGSQL_INPUT_FILE to $OSM2PGSQL_FILTERED_FILE == "
 
+    if [[ ! -f "$OSM2PGSQL_INPUT_FILE" ]]; then
+      echo "Input file $OSM2PGSQL_INPUT_FILE does not exist, aborting."
+      exit 1
+    fi
+
     mkdir -p "$(dirname "$OSM2PGSQL_FILTERED_FILE")"
 
     osmium tags-filter \
@@ -118,6 +123,8 @@ function create_update_functions_views() {
   $PSQL -f sql/stations_clustered.sql
   echo " - Grouped railway lines - "
   $PSQL -f sql/railway_line.sql
+  echo " - Routes - "
+  $PSQL -f sql/routes.sql
 
   # Tile and API views on processed data
   echo " - Tile views - "

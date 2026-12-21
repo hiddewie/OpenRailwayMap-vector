@@ -74,8 +74,9 @@ GET {{base_url}}/railway_signals/18/140807/85974
 Referer: http://localhost:8000
 HTTP 204
 
-# Proxy without referrer is blocked
+# Proxy with invalid referrer is blocked
 GET {{base_url}}/railway_line_high,railway_text_km
+Referer: https://somethingelse.com
 HTTP 403
 
 # Proxy to API, cannot proxy

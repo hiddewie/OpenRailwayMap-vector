@@ -3280,6 +3280,54 @@ features:
       - { tag: 'railway:signal:train_protection:form', value: 'sign' }
       - { tag: 'railway:signal:train_protection:type', value: 'end' }
 
+  - description: Approach marker 5-SAI
+    country: BE
+    icon:
+     - match: 'railway:signal:regime'
+       cases:
+         - { exact: 'opposite', value: 'be/BAT-5-SAI-opposite' }
+       default: 'be/BAT-5-SAI'
+    tags:
+      - { tag: 'railway:signal:distant', value: 'BE:BAT' }
+      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      - { tag: 'railway:signal:distant:type', value: '5-SAI' }
+
+  - description: Approach marker 2-SAI
+    country: BE
+    icon:
+     - match: 'railway:signal:regime'
+       cases:
+         - { exact: 'opposite', value: 'be/BAT-2-SAI-opposite' }
+       default: 'be/BAT-2-SAI'
+    tags:
+      - { tag: 'railway:signal:distant', value: 'BE:BAT' }
+      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      - { tag: 'railway:signal:distant:type', value: '2-SAI' }
+
+  - description: Approach marker 5-GSA
+    country: BE
+    icon:
+     - match: 'railway:signal:regime'
+       cases:
+         - { exact: 'opposite', value: 'be/BAT-5-GSA-opposite' }
+       default: 'be/BAT-5-GSA'
+    tags:
+      - { tag: 'railway:signal:distant', value: 'BE:BAT' }
+      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      - { tag: 'railway:signal:distant:type', value: '5-GSA' }
+
+  - description: Approach marker 2-GSA
+    country: BE
+    icon:
+     - match: 'railway:signal:regime'
+       cases:
+         - { exact: 'opposite', value: 'be/BAT-2-GSA-opposite' }
+       default: 'be/BAT-2-GSA'
+    tags:
+      - { tag: 'railway:signal:distant', value: 'BE:BAT' }
+      - { tag: 'railway:signal:distant:form', value: 'sign' }
+      - { tag: 'railway:signal:distant:type', value: '2-GSA' }
+
   # --- CA --- #
 
   - description: Main signal
@@ -7671,7 +7719,8 @@ features:
     exampleIcon: 'fr/signals/examples/F-deactivated'
     icon:
       - default: 'fr/signals/F'
-      - default: 'fr/signals/aspects/F-cache'
+      - default: 'fr/signals/aspects/F-M_cache'
+      - default: 'fr/signals/aspects/F-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -7695,16 +7744,26 @@ features:
     exampleIcon: 'fr/signals/examples/F-C'
     icon:
       - default: 'fr/signals/F'
-      - default: 'fr/signals/aspects/F-cache'
+      - default: 'fr/signals/aspects/F-M_cache'
       - match: 'railway:signal:main:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/aspects/F-cache' }
+          - { exact: 'off', value: 'fr/signals/aspects/F-M_cache' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-R-A' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-S' }
         default: 'fr/signals/aspects/F-C'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
+      - match: 'railway:signal:main:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/F-O' }
+          - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-O_lit' }
+        default: 'fr/signals/aspects/F-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -7727,7 +7786,8 @@ features:
     exampleIcon: 'fr/signals/examples/H-deactivated'
     icon:
       - default: 'fr/signals/H'
-      - default: 'fr/signals/aspects/H-cache'
+      - default: 'fr/signals/aspects/H-M_cache'
+      - default: 'fr/signals/aspects/H-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -7751,10 +7811,10 @@ features:
     exampleIcon: 'fr/signals/examples/H-C'
     icon:
       - default: 'fr/signals/H'
-      - default: 'fr/signals/aspects/H-cache'
+      - default: 'fr/signals/aspects/H-M_cache'
       - match: 'railway:signal:main:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/aspects/H-cache' }
+          - { exact: 'off', value: 'fr/signals/aspects/H-M_cache' }
           - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-RR-A' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-R-A' }
           - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-RR' }
@@ -7763,6 +7823,18 @@ features:
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-S' }
         default: 'fr/signals/aspects/H-C'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
+      - match: 'railway:signal:main:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/H-O' }
+          - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-O_lit' }
+        default: 'fr/signals/aspects/H-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -7786,7 +7858,8 @@ features:
     exampleIcon: 'fr/signals/examples/C-deactivated'
     icon:
       - default: 'fr/signals/C'
-      - default: 'fr/signals/aspects/C-cache'
+      - default: 'fr/signals/aspects/C-M_cache'
+      - default: 'fr/signals/aspects/C-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -7810,15 +7883,24 @@ features:
     exampleIcon: 'fr/signals/examples/C-C'
     icon:
       - default: 'fr/signals/C'
-      - default: 'fr/signals/aspects/C-cache'
+      - default: 'fr/signals/aspects/C-M_cache'
       - match: 'railway:signal:main:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/aspects/C-cache' }
+          - { exact: 'off', value: 'fr/signals/aspects/C-M_cache' }
           - { exact: 'FR:C', value: 'fr/signals/aspects/C-C' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-S' }
         default: 'fr/signals/aspects/C-C'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
+      - match: 'railway:signal:main:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/C-O' }
+          - { exact: 'FR:C', value: 'fr/signals/aspects/C-O' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-O_lit' }
+          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-O_lit' }
+          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-O_lit' }
+        default: 'fr/signals/aspects/C-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -7950,6 +8032,7 @@ features:
     exampleIcon: 'fr/signals/examples/F-deactivated'
     icon:
       - default: 'fr/signals/F'
+      - default: 'fr/signals/aspects/F-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -7983,6 +8066,17 @@ features:
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-S' }
         default: 'fr/signals/aspects/F-Cv'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
+      - match: 'railway:signal:main:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/F-O' }
+          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/F-O' }
+          - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/F-O_lit' }
+        default: 'fr/signals/aspects/F-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -8005,6 +8099,7 @@ features:
     exampleIcon: 'fr/signals/examples/H-deactivated'
     icon:
       - default: 'fr/signals/H'
+      - default: 'fr/signals/aspects/H-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -8040,6 +8135,19 @@ features:
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-S' }
         default: 'fr/signals/aspects/H-Cv'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
+      - match: 'railway:signal:main:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/H-O' }
+          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/H-O' }
+          - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/H-O_lit' }
+        default: 'fr/signals/aspects/H-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -8063,6 +8171,7 @@ features:
     exampleIcon: 'fr/signals/examples/C-deactivated'
     icon:
       - default: 'fr/signals/C'
+      - default: 'fr/signals/aspects/C-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -8095,6 +8204,16 @@ features:
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-VL' }
           - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-S' }
         default: 'fr/signals/aspects/C-Cv'
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
+      - match: 'railway:signal:main:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/C-O' }
+          - { exact: 'FR:Cv', value: 'fr/signals/aspects/C-O' }
+          - { any: [ 'FR:M', 'FR:(M)' ], value: 'fr/signals/aspects/C-O' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-O_lit' }
+          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-O_lit' }
+          - { any: [ 'FR:S', 'FR:(S)' ], value: 'fr/signals/aspects/C-O_lit' }
+        default: 'fr/signals/aspects/C-O'
       - default: 'fr/plates/ID_Nf'
         position: bottom
       - match: 'railway:signal:traversable'
@@ -8199,7 +8318,12 @@ features:
     exampleIcon: 'fr/signals/examples/F-deactivated'
     icon:
       - default: 'fr/signals/F'
-      - default: 'fr/signals/aspects/F-cache'
+      - default: 'fr/signals/aspects/F-C_cache'
+      - default: 'fr/signals/aspects/F-M_cache'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { any: [ 'FR:F', 'FR:PR', 'FR:BM' ], value: 'fr/signals/aspects/F-blank' }
+        default: 'fr/signals/aspects/F-O'
       - match: 'railway:signal:traversable'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -8218,32 +8342,84 @@ features:
       - { tag: 'railway:signal:main:shape', any: [ 'FR:F', 'FR:E' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
+  # Behind an F, PR or BM identification plate (traversable, or the former main:type):
+  # no clearing light (oeilleton); the layers are shared (YAML anchors) with the
+  # next features, the last one adding the clearing light.
+
   - description: Sémaphore
     country: FR
     exampleIcon: 'fr/signals/examples/F-S'
     icon:
-      - default: 'fr/signals/F'
-      - default: 'fr/signals/aspects/F-cache'
-      - match: 'railway:signal:main:states'
+      - &semaphore-f-base
+        default: 'fr/signals/F'
+      - &semaphore-f-mask-c
+        default: 'fr/signals/aspects/F-C_cache'
+      - &semaphore-f-mask-m
+        default: 'fr/signals/aspects/F-M_cache'
+      - &semaphore-f-lit
+        match: 'railway:signal:main:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/aspects/F-cache' }
+          - { exact: 'off', value: 'fr/signals/aspects/F-M_cache' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-R-A' }
           - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-R' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-VL' }
         default: 'fr/signals/aspects/F-S'
-      - match: 'railway:signal:traversable'
+      - &semaphore-f-plates
+        match: 'railway:signal:traversable'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
           - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
           - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
         position: bottom
-      - match: 'railway:signal:main:type'
+      - &semaphore-f-former-plates
+        match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
           - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
           - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
         position: bottom
+    tags:
+      - { tag: 'railway:signal:main', value: 'FR:S' }
+      - { tag: 'railway:signal:main:form', value: 'light' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:F', 'FR:E' ] }
+      - { tag: 'railway:signal:traversable', any: [ 'FR:F', 'FR:PR', 'FR:BM' ] }
+
+  - description: Sémaphore
+    country: FR
+    exampleIcon: 'fr/signals/examples/F-S'
+    icon:
+      - *semaphore-f-base
+      - *semaphore-f-mask-c
+      - *semaphore-f-mask-m
+      - *semaphore-f-lit
+      - *semaphore-f-plates
+      - *semaphore-f-former-plates
+    tags:
+      - { tag: 'railway:signal:main', value: 'FR:S' }
+      - { tag: 'railway:signal:main:form', value: 'light' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:F', 'FR:E' ] }
+      - { tag: 'railway:signal:main:type', any: [ 'FR:F', 'FR:PR', 'FR:BM' ] }
+
+  - description: Sémaphore
+    country: FR
+    exampleIcon: 'fr/signals/examples/F-S'
+    icon:
+      - *semaphore-f-base
+      - *semaphore-f-mask-c
+      - *semaphore-f-mask-m
+      - *semaphore-f-lit
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
+      - match: 'railway:signal:main:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/F-O' }
+          - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/F-O_lit' }
+          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/F-O_lit' }
+        default: 'fr/signals/aspects/F-O_lit'
+      - *semaphore-f-plates
+      - *semaphore-f-former-plates
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
@@ -8254,7 +8430,12 @@ features:
     exampleIcon: 'fr/signals/examples/H-deactivated'
     icon:
       - default: 'fr/signals/H'
-      - default: 'fr/signals/aspects/H-cache'
+      - default: 'fr/signals/aspects/H-C_cache'
+      - default: 'fr/signals/aspects/H-M_cache'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { any: [ 'FR:F', 'FR:PR', 'FR:BM' ], value: 'fr/signals/aspects/H-blank' }
+        default: 'fr/signals/aspects/H-O'
       - match: 'railway:signal:traversable'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -8273,15 +8454,24 @@ features:
       - { tag: 'railway:signal:main:shape', any: [ 'FR:H', 'FR:G' ] }
       - { tag: 'railway:signal:main:deactivated' }
 
+  # Behind an F, PR or BM identification plate (traversable, or the former main:type):
+  # no clearing light (oeilleton); the layers are shared (YAML anchors) with the
+  # next features, the last one adding the clearing light.
+
   - description: Sémaphore
     country: FR
     exampleIcon: 'fr/signals/examples/H-S'
     icon:
-      - default: 'fr/signals/H'
-      - default: 'fr/signals/aspects/H-cache'
-      - match: 'railway:signal:main:states'
+      - &semaphore-h-base
+        default: 'fr/signals/H'
+      - &semaphore-h-mask-c
+        default: 'fr/signals/aspects/H-C_cache'
+      - &semaphore-h-mask-m
+        default: 'fr/signals/aspects/H-M_cache'
+      - &semaphore-h-lit
+        match: 'railway:signal:main:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/aspects/H-cache' }
+          - { exact: 'off', value: 'fr/signals/aspects/H-M_cache' }
           - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-RR-A' }
           - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-R-A' }
           - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-RR' }
@@ -8289,18 +8479,63 @@ features:
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-VL' }
         default: 'fr/signals/aspects/H-S'
-      - match: 'railway:signal:traversable'
+      - &semaphore-h-plates
+        match: 'railway:signal:traversable'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
           - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
           - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
         position: bottom
-      - match: 'railway:signal:main:type'
+      - &semaphore-h-former-plates
+        match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
           - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
           - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
         position: bottom
+    tags:
+      - { tag: 'railway:signal:main', value: 'FR:S' }
+      - { tag: 'railway:signal:main:form', value: 'light' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:H', 'FR:G' ] }
+      - { tag: 'railway:signal:traversable', any: [ 'FR:F', 'FR:PR', 'FR:BM' ] }
+
+  - description: Sémaphore
+    country: FR
+    exampleIcon: 'fr/signals/examples/H-S'
+    icon:
+      - *semaphore-h-base
+      - *semaphore-h-mask-c
+      - *semaphore-h-mask-m
+      - *semaphore-h-lit
+      - *semaphore-h-plates
+      - *semaphore-h-former-plates
+    tags:
+      - { tag: 'railway:signal:main', value: 'FR:S' }
+      - { tag: 'railway:signal:main:form', value: 'light' }
+      - { tag: 'railway:signal:main:shape', any: [ 'FR:H', 'FR:G' ] }
+      - { tag: 'railway:signal:main:type', any: [ 'FR:F', 'FR:PR', 'FR:BM' ] }
+
+  - description: Sémaphore
+    country: FR
+    exampleIcon: 'fr/signals/examples/H-S'
+    icon:
+      - *semaphore-h-base
+      - *semaphore-h-mask-c
+      - *semaphore-h-mask-m
+      - *semaphore-h-lit
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
+      - match: 'railway:signal:main:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/H-O' }
+          - { any: [ 'FR:RR+A', 'FR:RR+(A)', 'FR:(RR)+A', 'FR:(RR)+(A)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { exact: 'FR:(R)+(A)', value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:RR', 'FR:(RR)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:R', 'FR:(R)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/H-O_lit' }
+          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/H-O_lit' }
+        default: 'fr/signals/aspects/H-O_lit'
+      - *semaphore-h-plates
+      - *semaphore-h-former-plates
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
@@ -8312,7 +8547,12 @@ features:
     exampleIcon: 'fr/signals/examples/C-deactivated'
     icon:
       - default: 'fr/signals/C'
-      - default: 'fr/signals/aspects/C-cache'
+      - default: 'fr/signals/aspects/C-C_cache'
+      - default: 'fr/signals/aspects/C-M_cache'
+      - match: 'railway:signal:traversable'
+        cases:
+          - { any: [ 'FR:F', 'FR:PR', 'FR:BM' ], value: 'fr/signals/aspects/C-blank' }
+        default: 'fr/signals/aspects/C-O'
       - match: 'railway:signal:traversable'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
@@ -8331,30 +8571,78 @@ features:
       - { tag: 'railway:signal:main:deactivated' }
 
   # C type head, fallback if no shape is tagged
+  # Behind an F, PR or BM identification plate (traversable, or the former main:type):
+  # no clearing light (oeilleton); the layers are shared (YAML anchors) with the
+  # next features, the last one adding the clearing light.
+
   - description: Sémaphore
     country: FR
     exampleIcon: 'fr/signals/examples/C-S'
     icon:
-      - default: 'fr/signals/C'
-      - default: 'fr/signals/aspects/C-cache'
-      - match: 'railway:signal:main:states'
+      - &semaphore-default-base
+        default: 'fr/signals/C'
+      - &semaphore-default-mask-c
+        default: 'fr/signals/aspects/C-C_cache'
+      - &semaphore-default-mask-m
+        default: 'fr/signals/aspects/C-M_cache'
+      - &semaphore-default-lit
+        match: 'railway:signal:main:states'
         cases:
-          - { exact: 'off', value: 'fr/signals/aspects/C-cache' }
+          - { exact: 'off', value: 'fr/signals/aspects/C-M_cache' }
           - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-A' }
           - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-VL' }
         default: 'fr/signals/aspects/C-S'
-      - match: 'railway:signal:traversable'
+      - &semaphore-default-plates
+        match: 'railway:signal:traversable'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
           - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
           - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
         position: bottom
-      - match: 'railway:signal:main:type'
+      - &semaphore-default-former-plates
+        match: 'railway:signal:main:type'
         cases:
           - { exact: 'FR:F', value: 'fr/plates/ID_F' }
           - { exact: 'FR:BM', value: 'fr/plates/ID_BM' }
           - { exact: 'FR:PR', value: 'fr/plates/ID_PR' }
         position: bottom
+    tags:
+      - { tag: 'railway:signal:main', value: 'FR:S' }
+      - { tag: 'railway:signal:main:form', value: 'light' }
+      - { tag: 'railway:signal:traversable', any: [ 'FR:F', 'FR:PR', 'FR:BM' ] }
+
+  - description: Sémaphore
+    country: FR
+    exampleIcon: 'fr/signals/examples/C-S'
+    icon:
+      - *semaphore-default-base
+      - *semaphore-default-mask-c
+      - *semaphore-default-mask-m
+      - *semaphore-default-lit
+      - *semaphore-default-plates
+      - *semaphore-default-former-plates
+    tags:
+      - { tag: 'railway:signal:main', value: 'FR:S' }
+      - { tag: 'railway:signal:main:form', value: 'light' }
+      - { tag: 'railway:signal:main:type', any: [ 'FR:F', 'FR:PR', 'FR:BM' ] }
+
+  - description: Sémaphore
+    country: FR
+    exampleIcon: 'fr/signals/examples/C-S'
+    icon:
+      - *semaphore-default-base
+      - *semaphore-default-mask-c
+      - *semaphore-default-mask-m
+      - *semaphore-default-lit
+      # Clearing light (oeilleton): lit except while C, Cv or M is shown.
+      - match: 'railway:signal:main:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/C-O' }
+          - { any: [ 'FR:A', 'FR:(A)' ], value: 'fr/signals/aspects/C-O_lit' }
+          - { any: [ 'FR:VL', 'FR:(VL)' ], value: 'fr/signals/aspects/C-O_lit' }
+        default: 'fr/signals/aspects/C-O_lit'
+      - *semaphore-default-plates
+      - *semaphore-default-former-plates
     tags:
       - { tag: 'railway:signal:main', value: 'FR:S' }
       - { tag: 'railway:signal:main:form', value: 'light' }
@@ -8996,18 +9284,60 @@ features:
       - { tag: 'railway:signal:route_distant', value: 'FR:TIDD' }
       - { tag: 'railway:signal:route_distant:form', value: 'light' }
 
+  # ID5 box (up to 5 directions) when ID4 or ID5 is among the states, otherwise
+  # ID3 box (up to 3); the right light is masked when its direction is not among the states.
+
   - description: Indicateur de Direction
     country: FR
+    exampleIcon: 'fr/signals/examples/ID5-ID5'
     icon:
+      - default: 'fr/signals/ID5'
       - match: 'railway:signal:route:states'
         cases:
-          - { exact: 'FR:ID5', value: 'fr/signals/ID5' }
-          - { exact: 'FR:ID4', value: 'fr/signals/ID4' }
-          - { exact: 'FR:ID2', value: 'fr/signals/ID2' }
-          - { exact: 'FR:ID1', value: 'fr/signals/ID1' }
-        default: 'fr/signals/ID3'
+          - { exact: 'FR:ID5', value: 'fr/signals/aspects/ID5-blank' }
+          - { regex: '^FR:', value: 'fr/signals/aspects/ID5-ID5_cache' }
+      - match: 'railway:signal:route:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/ID5-blank' }
+          - { exact: 'FR:ID5', value: 'fr/signals/aspects/ID5-ID5' }
+          - { exact: 'FR:ID4', value: 'fr/signals/aspects/ID5-ID4' }
+          - { exact: 'FR:ID3', value: 'fr/signals/aspects/ID5-ID3' }
+          - { exact: 'FR:ID2', value: 'fr/signals/aspects/ID5-ID2' }
+          - { exact: 'FR:ID1', value: 'fr/signals/aspects/ID5-ID1' }
+        default: 'fr/signals/aspects/ID5-ID5'
     tags:
       - { tag: 'railway:signal:route', value: 'FR:ID' }
+      - { tag: 'railway:signal:route:form', value: 'light' }
+      - { tag: 'railway:signal:route:states', any: [ 'FR:ID4', 'FR:ID5' ] }
+
+  - description: Indicateur de Direction
+    country: FR
+    exampleIcon: 'fr/signals/examples/ID3-ID3'
+    icon:
+      - default: 'fr/signals/ID3'
+      - match: 'railway:signal:route:states'
+        cases:
+          - { exact: 'FR:ID3', value: 'fr/signals/aspects/ID3-blank' }
+          - { regex: '^FR:', value: 'fr/signals/aspects/ID3-ID3_cache' }
+      - match: 'railway:signal:route:states'
+        cases:
+          - { exact: 'off', value: 'fr/signals/aspects/ID3-blank' }
+          - { exact: 'FR:ID3', value: 'fr/signals/aspects/ID3-ID3' }
+          - { exact: 'FR:ID2', value: 'fr/signals/aspects/ID3-ID2' }
+          - { exact: 'FR:ID1', value: 'fr/signals/aspects/ID3-ID1' }
+        default: 'fr/signals/aspects/ID3-ID3'
+    tags:
+      - { tag: 'railway:signal:route', value: 'FR:ID' }
+      - { tag: 'railway:signal:route:form', value: 'light' }
+
+  - description: Tableau B
+    country: FR
+    exampleIcon: 'fr/boxes/examples/B'
+    icon:
+      - default: 'fr/boxes/single'
+      - default: 'fr/boxes/single/B'
+    tags:
+      - { tag: 'railway:signal:route', value: 'FR:B' }
       - { tag: 'railway:signal:route:form', value: 'light' }
 
   - description: Tableau B
