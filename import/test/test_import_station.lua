@@ -235,13 +235,14 @@ osm2pgsql.process_way({
     name = 'name',
     ['railway:ref'] = 'ref',
     operator = 'operator',
+    usage = 'usage',
   },
   is_closed = true,
   as_polygon = function () return way end,
 })
 assert.eq(osm2pgsql.get_and_clear_imported_data(), {
   stations = {
-    { id = 'way-123-train', feature = 'station', state = 'present', map_reference = 'ref', references = { ['railway-ref'] = 'ref' }, operator = '{"operator"}', station = 'train', name_tags = { name = 'name' }, name = 'name', way = way },
+    { id = 'way-123-train', feature = 'station', state = 'present', map_reference = 'ref', references = { ['railway-ref'] = 'ref' }, operator = '{"operator"}', usage = 'usage', station = 'train', name_tags = { name = 'name' }, name = 'name', way = way },
   },
 })
 
