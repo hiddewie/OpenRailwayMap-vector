@@ -560,7 +560,6 @@ RETURN (
               (feature IN ('station', 'halt') AND usage IN ('main', 'branch'))
                 OR feature = 'yard'
             )
-            AND feature IN ('station', 'yard', 'halt')
             AND NOT (station IN ('light_rail', 'tram', 'subway', 'monorail', 'funicular', 'miniature'))
         WHEN z < 11 THEN
           state NOT IN ('disused', 'abandoned', 'razed')
