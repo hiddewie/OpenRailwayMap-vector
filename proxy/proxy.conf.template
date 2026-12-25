@@ -6,17 +6,14 @@ proxy_cache_path /var/cache/nginx/
                  use_temp_path=off
                  keys_zone=cache:50m;
 
-map $http_referer $block_referrer {
-  # Block all requests without a referrer
-  "" 1;
-  default 0;
-}
-
 server {
   listen 8000 default_server;
   listen [::]:8000 ipv6only=on;
   listen 443 ssl;
   listen [::]:443 ipv6only=on ssl;
+
+  # See https://nginx.org/en/docs/http/ngx_http_referer_module.html
+  valid_referers $VALID_REFERERS;
 
   server_name localhost;
 
@@ -164,9 +161,11 @@ server {
     proxy_read_timeout 600;
     proxy_redirect off;
 
-    if ($block_referrer) {
+    if ($invalid_referer) {
       return 403;
     }
+
+    error_page 403 /error/invalid_referer.txt;
 
     add_header X-Cache-Status $upstream_cache_status;
     add_header Cache-Control "public, max-age=${CLIENT_CACHE_TTL_TILES_FRESH}, stale-if-error=${CLIENT_CACHE_TTL_TILES_STALE}";
@@ -176,5 +175,10 @@ server {
     return 404;
 
     add_header Cache-Control "public, max-age=${CLIENT_CACHE_TTL_NOT_FOUND}" always;
+  }
+
+  location /error/ {
+    internal;
+    root /etc/nginx/internal;
   }
 }
