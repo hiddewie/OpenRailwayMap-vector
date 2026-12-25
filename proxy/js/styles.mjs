@@ -710,11 +710,6 @@ const sources = {
     url: '/points_of_interest,points_of_interest_areas,level_crossings_grouped,level_crossings_grouped_buffered',
     promoteId: 'id',
   },
-  openrailwaymap_diagnostics: {
-    type: 'vector',
-    url: '/diagnostics_signals',
-    promoteId: 'id',
-  },
   openhistoricalmap: {
     type: 'vector',
     tiles: ['https://vtiles.openhistoricalmap.org/maps/osm/{z}/{x}/{y}.pbf'],
