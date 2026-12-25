@@ -372,6 +372,33 @@ CREATE INDEX IF NOT EXISTS signal_features_signal_id_index
 CLUSTER signal_features
   USING signal_features_signal_id_index;
 
+CREATE OR REPLACE VIEW diagnostics_signals_view AS
+  SELECT
+    row_number() over () as id,
+--     way,
+    feature,
+    signal_id,
+    'unknown_signal' AS diagnostic,
+    null::text[] AS parameters
+  FROM (
+    SELECT
+      signal_id,
+      unnest(features) AS feature
+           -- ,
+--       way
+    FROM signal_features sf
+    JOIN signals s
+      ON s.osm_id = sf.signal_id
+   ) split_features
+  WHERE feature LIKE 'general/signal-unknown%';
+
+CREATE MATERIALIZED VIEW IF NOT EXISTS diagnostics_signals AS
+  SELECT
+    *
+  FROM diagnostics_signals_view;
+  
+-- TODO indices
+
 CREATE OR REPLACE VIEW railway_signals_view AS
   SELECT
     osm_id as id,
@@ -443,7 +470,7 @@ CREATE OR REPLACE VIEW railway_signals_view AS
     icon_height[11] as icon_height10,
     icon_height[12] as icon_height11,
     type,
-    EXISTS(SELECT id from diagnostics_signal where signal_id = s.id) AS has_diagnostics
+    EXISTS(SELECT id from diagnostics_signals where signal_id = s.osm_id) AS has_diagnostics
   FROM signals s
   JOIN signal_features sf
     ON s.osm_id = sf.signal_id

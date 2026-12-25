@@ -133,8 +133,6 @@ function create_update_functions_views() {
   $PSQL -f sql/railway_line.sql
   echo " - Routes - "
   $PSQL -f sql/routes.sql
-  echo " - Diagnostics - "
-  $PSQL -f sql/diagnostics.sql
 
   # Tile and API views on processed data
   echo " - Tile views - "
@@ -162,8 +160,6 @@ function refresh_materialized_views() {
   $PSQL -f sql/update_railway_line.sql
   echo " - API facility views - "
   $PSQL -f sql/update_api_views.sql
-  echo " - Diagnostics views - "
-  $PSQL -f sql/update_diagnostics.sql
 }
 
 function print_summary() {
