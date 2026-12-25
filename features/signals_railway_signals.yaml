@@ -3953,12 +3953,12 @@ features:
           - { exact: 'CZ-D1:rychlost_30', value: 'cz/hlavni_navestidlo-speeds/rychlost_30-sign' }
           - { exact: 'CZ-D1:rychlost_50', value: 'cz/hlavni_navestidlo-speeds/rychlost_50-sign' }
           - { exact: 'CZ-D1:rychlost_60', value: 'cz/hlavni_navestidlo-speeds/rychlost_60' }
-          - { exact: 'CZ-D1:rychlost_70', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{70}' }
+          - { exact: 'CZ-D1:rychlost_70', value: 'cz/hlavni_navestidlo-speeds/rychlost_70' }
           - { exact: 'CZ-D1:rychlost_80', value: 'cz/hlavni_navestidlo-speeds/rychlost_80' }
-          - { exact: 'CZ-D1:rychlost_90', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{90}' }
+          - { exact: 'CZ-D1:rychlost_90', value: 'cz/hlavni_navestidlo-speeds/rychlost_90' }
           - { exact: 'CZ-D1:rychlost_100', value: 'cz/hlavni_navestidlo-speeds/rychlost_100' }
-          - { exact: 'CZ-D1:rychlost_110', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{110}' }
-          - { exact: 'CZ-D1:rychlost_120', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{120}' }
+          - { exact: 'CZ-D1:rychlost_110', value: 'cz/hlavni_navestidlo-speeds/rychlost_110' }
+          - { exact: 'CZ-D1:rychlost_120', value: 'cz/hlavni_navestidlo-speeds/rychlost_120' }
         position: bottom
     tags:
       - { tag: 'railway:signal:main', any: [ 'CZ', 'CZ-D1:hlavni_navestidlo' ] }
@@ -4047,12 +4047,12 @@ features:
           - { exact: 'CZ-D1:rychlost_30', value: 'cz/hlavni_navestidlo-speeds/rychlost_30-sign' }
           - { exact: 'CZ-D1:rychlost_50', value: 'cz/hlavni_navestidlo-speeds/rychlost_50-sign' }
           - { exact: 'CZ-D1:rychlost_60', value: 'cz/hlavni_navestidlo-speeds/rychlost_60' }
-          - { exact: 'CZ-D1:rychlost_70', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{70}' }
+          - { exact: 'CZ-D1:rychlost_70', value: 'cz/hlavni_navestidlo-speeds/rychlost_70' }
           - { exact: 'CZ-D1:rychlost_80', value: 'cz/hlavni_navestidlo-speeds/rychlost_80' }
-          - { exact: 'CZ-D1:rychlost_90', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{90}' }
+          - { exact: 'CZ-D1:rychlost_90', value: 'cz/hlavni_navestidlo-speeds/rychlost_90' }
           - { exact: 'CZ-D1:rychlost_100', value: 'cz/hlavni_navestidlo-speeds/rychlost_100' }
-          - { exact: 'CZ-D1:rychlost_110', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{110}' }
-          - { exact: 'CZ-D1:rychlost_120', value: 'cz/hlavni_navestidlo-speeds/hlavni_navestidlo-light-{120}' }
+          - { exact: 'CZ-D1:rychlost_110', value: 'cz/hlavni_navestidlo-speeds/rychlost_110' }
+          - { exact: 'CZ-D1:rychlost_120', value: 'cz/hlavni_navestidlo-speeds/rychlost_120' }
         position: bottom
     tags:
       - { tag: 'railway:signal:combined', any: [ 'CZ', 'CZ-D1:hlavni_navestidlo' ] }
