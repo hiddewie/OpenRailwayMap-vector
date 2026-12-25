@@ -3761,43 +3761,6 @@ const layers = [
   // Diagnostics
 
   {
-    id: 'railway_signals_anchor',
-    type: 'circle',
-    minzoom: 13,
-    source: 'openrailwaymap_signals',
-    'source-layer': 'railway_signals',
-    filter: ['all',
-      ['!', ['all',
-        ['in', ['get', 'railway'], ['literal', ['derail', 'buffer_stop']]],
-        ['in', 'train_protection', ['global-state', 'pois']],
-      ]],
-      ['any',
-        ...signalFeatureIndices.map(featureIndex => ['all',
-          ['!=', ['get', `feature${featureIndex}`], null],
-          ['in', ['get', `category${featureIndex}`], ['global-state', 'signals']],
-        ]),
-      ],
-      filterPitchedFeatures('azimuth'),
-    ],
-    paint: {
-      'circle-radius': 2,
-      'circle-color': colors.text.main,
-      'circle-stroke-width': 2,
-      'circle-stroke-color': ['case',
-        ['boolean', ['feature-state', 'hover'], false], colors.hover.textHalo,
-        colors.halo
-      ],
-    },
-    layout: {
-      'visibility': ['case',
-        ['<', ['global-state', 'date'], defaultDate], 'none',
-        ['==', ['global-state', 'pitched'], false], 'none',
-        ['>', ['length', ['global-state', 'signals']], 0], 'visible',
-        'none',
-      ],
-    },
-  },
-  {
     id: 'diagnostics_signals',
     type: 'circle',
     minzoom: 13,
