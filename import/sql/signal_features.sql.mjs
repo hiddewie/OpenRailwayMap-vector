@@ -375,7 +375,6 @@ CLUSTER signal_features
 CREATE OR REPLACE VIEW diagnostics_signals_view AS
   SELECT
     row_number() over () as id,
---     way,
     feature,
     signal_id,
     'unknown_signal' AS diagnostic,
@@ -384,8 +383,6 @@ CREATE OR REPLACE VIEW diagnostics_signals_view AS
     SELECT
       signal_id,
       unnest(features) AS feature
-           -- ,
---       way
     FROM signal_features sf
     JOIN signals s
       ON s.osm_id = sf.signal_id
@@ -396,8 +393,13 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS diagnostics_signals AS
   SELECT
     *
   FROM diagnostics_signals_view;
-  
--- TODO indices
+
+CREATE INDEX IF NOT EXISTS diagnostics_signals_signal_id_index
+  ON diagnostics_signals
+    USING btree(signal_id);
+
+CLUSTER diagnostics_signals
+  USING diagnostics_signals_signal_id_index;
 
 CREATE OR REPLACE VIEW railway_signals_view AS
   SELECT
