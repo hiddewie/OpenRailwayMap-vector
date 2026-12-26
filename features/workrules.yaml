@@ -176,31 +176,35 @@ workrules:
 
   # --- SE --- #
 
-  - name: 'E2'
+  - name: 'System E1 (ERTMS level 1)'
+    country: 'SE'
+    value: 'SE:E1'
+
+  - name: 'System E2 (ERTMS level 2)'
     country: 'SE'
     value: 'SE:E2'
 
-  - name: 'E3'
+  - name: 'System E3 (ERTMS level 3)'
     country: 'SE'
     value: 'SE:E3'
 
-  - name: 'F'
+  - name: 'System F (Förenklad trafik)'
     country: 'SE'
     value: 'SE:F'
 
-  - name: 'H'
+  - name: 'System H (Hinderfrihetskontroll)'
     country: 'SE'
     value: 'SE:H'
 
-  - name: 'M'
+  - name: 'System M (Manuell)'
     country: 'SE'
     value: 'SE:M'
 
-  - name: 'R'
+  - name: 'System R (Radioblock)'
     country: 'SE'
     value: 'SE:R'
 
-  - name: 'S'
+  - name: 'System S (Spärrfärd)'
     country: 'SE'
     value: 'SE:S'
 
