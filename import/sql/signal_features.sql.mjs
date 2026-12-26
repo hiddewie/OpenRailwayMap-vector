@@ -442,7 +442,8 @@ CREATE OR REPLACE VIEW railway_signals_view AS
     icon_height[10] as icon_height9,
     icon_height[11] as icon_height10,
     icon_height[12] as icon_height11,
-    type
+    type,
+    coalesce("railway:signal:combined:function", "railway:signal:main:function") as function
   FROM signals s
   JOIN signal_features sf
     ON s.osm_id = sf.signal_id
@@ -515,11 +516,14 @@ CREATE OR REPLACE FUNCTION railway_signals(z integer, x integer, y integer)
         icon_height9,
         icon_height10,
         icon_height11,
-        type
+        type,
+        function
       FROM railway_signals_view
       WHERE way && ST_TileEnvelope(z, x, y)
         -- conditionally include features based on zoom level
         AND CASE
+          WHEN z < 13 THEN
+            function IN ('entry', 'block', 'exit')
           WHEN z < 14 THEN
             type IS NULL OR type NOT IN ('tram')
           ELSE
@@ -591,7 +595,8 @@ DO $do$ BEGIN
           "icon_height9": "number",
           "icon_height10": "number",
           "icon_height11": "number",
-          "type": "string"
+          "type": "string",
+          "function": "string"
         }
       }
     ]
