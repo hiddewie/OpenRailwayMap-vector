@@ -147,6 +147,8 @@ function refresh_materialized_views() {
   echo " == Updating materialized views == "
   echo " - Operators - "
   $PSQL -f sql/update_operators.sql
+  echo " - Diagnostics - "
+  $PSQL -f sql/update_diagnostics.sql
   echo " - Signal features - "
   $PSQL -f sql/update_signal_features.sql
   echo " - Linking views - "
