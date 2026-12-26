@@ -3479,6 +3479,30 @@ const sourceLayers = {
         })),
       }]),
     ),
+    diagnostics: {
+      mapState: {
+        diagnostics: true,
+      },
+      key: [
+        'has_diagnostics'
+      ],
+      features: [
+        {
+          legend: 'diagnostics',
+          type: 'point',
+          properties: {
+            feature0: 'general/signal-unknown',
+            category0: 'main',
+            railway: 'signal',
+            type: 'line',
+            azimuth: null,
+            deactivated0: false,
+            direction_both: false,
+            has_diagnostics: true,
+          },
+        },
+      ],
+    },
   },
 
   // POIs
