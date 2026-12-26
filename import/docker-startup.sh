@@ -116,6 +116,8 @@ function create_update_functions_views() {
   $PSQL -f sql/signal_features.sql
   echo " - Operators - "
   $PSQL -f sql/operators.sql
+  echo " - Diagnostics - "
+  $PSQL -f sql/diagnostics.sql
 
   # Post processing
   echo " - Linking views - "

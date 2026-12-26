@@ -1,0 +1,6 @@
+$schema: ./schema/diagnostics.yaml
+
+diagnostics:
+  unknown_signal:
+    title: Unknown signal
+    description: TODO # TODO

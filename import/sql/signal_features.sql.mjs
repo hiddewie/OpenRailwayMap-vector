@@ -472,7 +472,8 @@ CREATE OR REPLACE VIEW railway_signals_view AS
     icon_height[11] as icon_height10,
     icon_height[12] as icon_height11,
     type,
-    EXISTS(SELECT id from diagnostics_signals where signal_id = s.osm_id) AS has_diagnostics
+    EXISTS(SELECT id from diagnostics_signals where signal_id = s.osm_id) AS has_diagnostics,
+    (select array_agg(hstore(ARRAY[ARRAY['label', d.title], ARRAY['description', d.description], ARRAY['color', 'red']]) order by ds.id) from diagnostics_signals ds join diagnostics d on ds.diagnostic = d.diagnostic where signal_id = s.osm_id) as diagnostics
   FROM signals s
   JOIN signal_features sf
     ON s.osm_id = sf.signal_id
