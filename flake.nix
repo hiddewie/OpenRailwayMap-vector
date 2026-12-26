@@ -2,11 +2,17 @@
   description = "OpenRailwayMap vector tiles: database, import, tile server, API and web site as NixOS services";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+  # Only for `systemConfigs`, the services on a Linux distribution other than NixOS.
+  inputs.system-manager = {
+    url = "github:numtide/system-manager/release-26.11";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs =
     {
       self,
       nixpkgs,
+      system-manager,
     }:
     let
       lib = nixpkgs.lib;
@@ -94,6 +100,24 @@
           ) linuxSystems
         )
       ) hosts;
+
+      # The same services in the systemd of another Linux distribution, with system-manager:
+      # `system-manager switch --flake .#production-x86_64-linux` on the server, as root.
+      systemConfigs = lib.listToAttrs (
+        map (
+          system:
+          lib.nameValuePair "production-${system}" (
+            system-manager.lib.makeSystemConfig {
+              modules = [
+                self.nixosModules.default
+                ./nix/system-manager.nix
+                ./nix/system-manager-production.nix
+                { nixpkgs.hostPlatform = system; }
+              ];
+            }
+          )
+        ) linuxSystems
+      );
 
       # `nix fmt`: treefmt as nixpkgs itself uses it, with only nixfmt so the
       # upstream JS/Python/YAML stay untouched.

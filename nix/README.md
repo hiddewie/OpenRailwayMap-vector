@@ -45,6 +45,18 @@ nixos-rebuild switch --flake .#production-x86_64-linux --target-host root@<serve
 
 `nix/production.nix` carries the service settings (public host name, data file, firewall) and the SSH keys; the disk and boot loader settings come from `nix/image.nix` and must match the actual machine (replace them with the `hardware-configuration.nix` that `nixos-generate-config` produces on it).
 
+### On another Linux distribution, with system-manager
+
+The same services can instead run in the systemd of an existing Linux distribution, such as Ubuntu or Debian, with [system-manager](https://github.com/numtide/system-manager): `systemConfigs.production-x86_64-linux` (`nix/system-manager-production.nix`).
+It is the same module; `nix/system-manager.nix` adds NixOS's PostgreSQL module, which system-manager does not include itself.
+With Nix installed on the server, as root:
+```shell
+nix run github:numtide/system-manager/release-26.11 -- switch --flake github:hiddewie/OpenRailwayMap-vector#production-x86_64-linux
+```
+
+From then on it pulls its configuration itself: a timer (`system.autoUpgrade`) runs `system-manager switch` with the latest configuration from this repository, so no deployment credentials are needed.
+PostgreSQL, nginx, the import, Martin and the API run as ordinary units of the distribution's systemd, alongside its own.
+
 ### Using the module in your own NixOS configuration
 
 To run the OpenRailwayMap on a NixOS host you configure yourself, add this repository to the host's flake inputs and import the NixOS module:
