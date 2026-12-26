@@ -372,6 +372,35 @@ CREATE INDEX IF NOT EXISTS signal_features_signal_id_index
 CLUSTER signal_features
   USING signal_features_signal_id_index;
 
+CREATE OR REPLACE VIEW diagnostics_signals_view AS
+  SELECT
+    row_number() over () as id,
+    feature,
+    signal_id,
+    'unknown_signal' AS diagnostic,
+    null::text[] AS parameters
+  FROM (
+    SELECT
+      signal_id,
+      unnest(features) AS feature
+    FROM signal_features sf
+    JOIN signals s
+      ON s.osm_id = sf.signal_id
+   ) split_features
+  WHERE feature LIKE 'general/signal-unknown%';
+
+CREATE MATERIALIZED VIEW IF NOT EXISTS diagnostics_signals AS
+  SELECT
+    *
+  FROM diagnostics_signals_view;
+
+CREATE INDEX IF NOT EXISTS diagnostics_signals_signal_id_index
+  ON diagnostics_signals
+    USING btree(signal_id);
+
+CLUSTER diagnostics_signals
+  USING diagnostics_signals_signal_id_index;
+
 CREATE OR REPLACE VIEW railway_signals_view AS
   SELECT
     osm_id as id,
@@ -442,7 +471,9 @@ CREATE OR REPLACE VIEW railway_signals_view AS
     icon_height[10] as icon_height9,
     icon_height[11] as icon_height10,
     icon_height[12] as icon_height11,
-    type
+    type,
+    EXISTS(SELECT id from diagnostics_signals where signal_id = s.osm_id) AS has_diagnostics,
+    (select array_agg(hstore(ARRAY[ARRAY['label', d.title], ARRAY['description', d.description], ARRAY['color', 'red']]) order by ds.id) from diagnostics_signals ds join diagnostics d on ds.diagnostic = d.diagnostic where signal_id = s.osm_id) as diagnostics
   FROM signals s
   JOIN signal_features sf
     ON s.osm_id = sf.signal_id
@@ -515,7 +546,8 @@ CREATE OR REPLACE FUNCTION railway_signals(z integer, x integer, y integer)
         icon_height9,
         icon_height10,
         icon_height11,
-        type
+        type,
+        has_diagnostics
       FROM railway_signals_view
       WHERE way && ST_TileEnvelope(z, x, y)
         -- conditionally include features based on zoom level
@@ -591,7 +623,8 @@ DO $do$ BEGIN
           "icon_height9": "number",
           "icon_height10": "number",
           "icon_height11": "number",
-          "type": "string"
+          "type": "string",
+          "has_diagnostics": "boolean"
         }
       }
     ]

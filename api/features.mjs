@@ -1275,6 +1275,14 @@ const features = {
         name: 'Description',
         paragraph: true,
       },
+      diagnostics: {
+        name: 'Diagnostics',
+        list: {
+          colorProperty: 'color',
+          labelProperty: 'label',
+          descriptionProperty: 'description',
+        },
+      },
     },
   },
   'openrailwaymap_boxes-signals_signal_boxes': {

@@ -100,6 +100,9 @@ body {
   cursor: pointer;
   background-color: var(--bs-secondary-bg-subtle);
 }
+.maplibregl-popup-content .popup-content-list > li.link-description {
+  cursor: help;
+}
 
 .maplibregl-popup-content .color-marker {
   display: inline-block;
@@ -112,6 +115,20 @@ body {
   line-height: 1rem;
   box-sizing: border-box;
   /* background color is set dynamically */
+}
+
+.maplibregl-popup-content .item-tooltip {
+  display: inline-block;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: .6rem;
+  vertical-align: baseline;
+  margin-left: 0.4rem;
+  line-height: 1rem;
+  box-sizing: border-box;
+  float: right;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill-rule='evenodd' viewBox='0 0 20 20'%3E %3Cpath fill='gray' d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E %3C/svg%3E");
+  background-size: 1.3rem;
 }
 
 /** Patch Maplibre GL to respect the page theme */
