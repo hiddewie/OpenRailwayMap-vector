@@ -112,12 +112,12 @@ function create_update_functions_views() {
   $PSQL -f sql/api_milestone_functions.sql
 
   # YAML data
-  echo " - Signal features - "
-  $PSQL -f sql/signal_features.sql
   echo " - Operators - "
   $PSQL -f sql/operators.sql
   echo " - Diagnostics - "
   $PSQL -f sql/diagnostics.sql
+  echo " - Signal features - "
+  $PSQL -f sql/signal_features.sql
 
   # Post processing
   echo " - Linking views - "
