@@ -22,6 +22,7 @@ from openrailwaymap_api.feature_api import FeatureAPI
 DEFAULT_HTTP_HEADERS = {
   'User-Agent': f'OpenRailwayMap API (https://openrailwaymap.app), httpx {httpx.__version__}, Python {sys.version}'
 }
+WIKIDATA_BASE_URL = os.environ.get('WIKIDATA_BASE_URL', 'https://www.wikidata.org')
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +43,7 @@ async def lifespan(app):
         logger.info('Connected to database')
         app.state.database = pool
 
-        async with httpx.AsyncClient(timeout=3.0, headers=DEFAULT_HTTP_HEADERS) as http_client:
+        async with httpx.AsyncClient(timeout=3.0, headers=DEFAULT_HTTP_HEADERS, base_url=WIKIDATA_BASE_URL) as http_client:
             logger.info('Created HTTP client')
             app.state.http_client = http_client
 
