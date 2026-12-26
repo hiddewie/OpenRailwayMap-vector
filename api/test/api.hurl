@@ -777,8 +777,17 @@ jsonpath "$.properties['railway:signal:speed_limit_distant:speed']" count == 2
 jsonpath "$.properties['railway:signal:speed_limit_distant:speed'][0]" == "?"
 jsonpath "$.properties['railway:signal:speed_limit_distant:speed'][1]" == "off"
 
-# Unknown signal
+# Unknown signal (without diagnostics)
 GET {{base_url}}/feature/openrailwaymap_signals/railway_signals/2071478980
+HTTP 200
+Content-Type: application/json
+[Asserts]
+jsonpath "$.properties.osm_id" == 2071478980
+jsonpath "$.properties.feature0" == "general/signal-unknown-combined"
+jsonpath "$.properties.diagnostics" not exists
+
+# Unknown signal (with diagnostics)
+GET {{base_url}}/feature/openrailwaymap_signals/railway_signals/2071478980?diagnostics=true
 HTTP 200
 Content-Type: application/json
 [Asserts]

@@ -1129,6 +1129,7 @@ const features = {
         name: 'Derailer',
       },
     },
+    diagnosticsProperty: 'diagnostics',
     properties: {
       feature0: {
         name: 'Primary signal',

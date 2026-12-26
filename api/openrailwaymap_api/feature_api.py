@@ -32,9 +32,9 @@ class FeatureAPI:
         self.database = database
         self.wikidata_api = wikidata_api
 
-    async def __call__(self, *, source, layer, id, lang=None):
+    async def __call__(self, *, source, layer, id, lang, diagnostics):
         source_layer = source if layer is None else f'{source}-{layer}'
-        catalog_data = await self.feature_catalog_data(source_layer, id, lang)
+        catalog_data = await self.feature_catalog_data(source_layer, id, lang, diagnostics)
         if not catalog_data:
             return None
 
@@ -63,7 +63,7 @@ class FeatureAPI:
             'images': images,
         }
 
-    async def feature_catalog_data(self, catalog_key, id, lang=None):
+    async def feature_catalog_data(self, catalog_key, id, lang, diagnostics):
         if catalog_key not in features:
             return None
         catalog = features[catalog_key]
@@ -87,6 +87,8 @@ class FeatureAPI:
             {field['field'] for field in localized_fields.values()}
         ) - (
             localized_fields.keys()
+        ) - (
+            set([catalog['diagnosticsProperty']] if ('diagnosticsProperty' in catalog and not diagnostics) else [])
         )
 
         sql_query = f"""

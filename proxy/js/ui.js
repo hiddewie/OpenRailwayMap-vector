@@ -2951,6 +2951,9 @@ function popupContent(feature, abortController) {
     if (supportsLocalization && language) {
       url.searchParams.set('lang', language)
     }
+    if (configuration.diagnostics ?? defaultConfiguration.diagnostics) {
+      url.searchParams.set('diagnostics', true)
+    }
 
     return fetch(url, {
       signal: abortController.signal,
