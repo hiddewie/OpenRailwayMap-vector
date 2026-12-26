@@ -3,4 +3,4 @@ $schema: ./schema/diagnostics.yaml
 diagnostics:
   unknown_signal:
     title: Unknown signal
-    description: TODO # TODO
+    description: This signal has an unknown feature. Signal features are determined by the tagging rules implemented in OpenRailwayMap. Verify the tagging in OpenStreetMap, or create an issue for OpenRailwayMap to implement the signal tagging and show this signal feature as an icon.
