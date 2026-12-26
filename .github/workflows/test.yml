@@ -81,6 +81,8 @@ jobs:
           docker compose run --rm --no-deps import import
 
       - name: Start API
+        env:
+          WIKIDATA_BASE_URL: http://localhost:6666
         run: |
           docker compose up --wait --no-deps api
 

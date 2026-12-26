@@ -122,6 +122,7 @@ services:
       - POSTGRES_USER=postgres
       - POSTGRES_HOST=db
       - POSTGRES_DB=gis
+      - WIKIDATA_BASE_URL
     ports:
       - '5000:5000'
     develop:

@@ -51,7 +51,7 @@ class WikidataAPI:
         }
 
     async def wikidata_image_file(self, id):
-        url = f"https://www.wikidata.org/w/rest.php/wikibase/v1/entities/items/{id}/statements"
+        url = f"/w/rest.php/wikibase/v1/entities/items/{id}/statements"
         params = {
             'property': 'P18',
         }
@@ -86,7 +86,7 @@ class WikidataAPI:
         return best_statement['value']['content'], None
 
     async def wikimedia_file_metadata(self, file_name):
-        url = "https://www.wikidata.org/w/api.php"
+        url = "/w/api.php"
         params = {
             'action': 'query',
             'prop': 'imageinfo',
