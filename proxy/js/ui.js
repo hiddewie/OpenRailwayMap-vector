@@ -35,6 +35,8 @@ const localizationDisabledControl =  document.getElementById('localizationDisabl
 const localizationAutomaticControl =  document.getElementById('localizationAutomatic');
 const localizationCustomControl =  document.getElementById('localizationCustom');
 const localizationCustomLanguageControl =  document.getElementById('localizationCustomLanguage');
+const diagnosticsDisabledControl =  document.getElementById('diagnosticsDisabled');
+const diagnosticsEnabledControl =  document.getElementById('diagnosticsEnabled');
 const backgroundMapContainer = document.getElementById('background-map');
 const newsBackdrop = document.getElementById('news-backdrop');
 const newsContent = document.getElementById('news-content');
@@ -359,6 +361,13 @@ function showConfiguration(tab) {
     localizationCustomLanguageControl.disabled = false;
   }
   localizationCustomLanguageControl.value = configuration.localizationCustomLanguage ?? locale.language;
+
+  const diagnostics = configuration.diagnostics ?? defaultConfiguration.diagnostics;
+  if (diagnostics) {
+    diagnosticsEnabledControl.checked = true;
+  } else {
+    diagnosticsDisabledControl.checked = true;
+  }
 
   configurationBackdrop.style.display = 'block';
 }
@@ -1183,6 +1192,14 @@ function customLocalization(language) {
   languageControl.selectLanguage(configuredLanguage());
 }
 
+function onDiagnosticsChange(diagnostics) {
+  updateConfiguration('diagnostics', diagnostics);
+
+  if (map.loaded()) {
+    map.setGlobalStateProperty('diagnostics', diagnostics);
+  }
+}
+
 function configuredLanguage() {
   const localization = configuration.localization ?? defaultConfiguration.localization;
   if (localization === 'automatic') {
@@ -1525,6 +1542,7 @@ const defaultConfiguration = {
   localization: 'automatic',
   legendConfiguration: 'all',
   legendCountry: null,
+  diagnostics: false,
 };
 let configuration = readConfiguration(localStorage);
 configuration = migrateConfiguration(localStorage, configuration);
@@ -1574,6 +1592,7 @@ const map = new maplibregl.Map({
     showConstructionInfrastructure: ['construction', 'construction-proposed'].includes(configuration.futureInfrastructure ?? defaultConfiguration.futureInfrastructure),
     showProposedInfrastructure: (configuration.futureInfrastructure ?? defaultConfiguration.futureInfrastructure) === 'construction-proposed',
     hillshade: configuration.backgroundHillShade ?? defaultConfiguration.backgroundHillShade,
+    diagnostics: configuration.diagnostics ?? defaultConfiguration.diagnostics,
     ...selectedStyle,
   },
   ...(configuration.view || defaultConfiguration.view),

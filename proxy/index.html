@@ -267,6 +267,22 @@
               Control whether localization is enabled and what languages are used. When specifying custom languages, use one or more language codes separated by a comma in order of preference as specified in <a href="https://en.wikipedia.org/wiki/ISO_639-1" target="_blank">ISO_639-1</a>, for example <code>de, jp, en</code> for German, Japanese and English.
             </small>
           </div>
+          <div class="mb-4">
+            <label class="form-label">OpenStreetMap diagnostics</label>
+            <div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="diagnostics" id="diagnosticsDisabled" value="disabled" checked onchange="onDiagnosticsChange(false)">
+                <label class="form-check-label" for="diagnosticsDisabled">Disabled</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="diagnostics" id="diagnosticsEnabled" value="enabled" checked onchange="onDiagnosticsChange(true)">
+                <label class="form-check-label" for="diagnosticsEnabled">Enabled</label>
+              </div>
+            </div>
+            <small class="form-text">
+              OpenStreetMap diagnostics show features on the map that have incorrect or missing data in OpenStreetMap or OpenRailwayMap. Enable diagnostics and click the feature to show more information about the diagnostic, and how to resolve it.
+            </small>
+          </div>
         </form>
       </div>
       <div class="modal-body" id="configure-standard-body">

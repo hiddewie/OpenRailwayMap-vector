@@ -3785,6 +3785,7 @@ const layers = [
     },
     layout: {
       'visibility': ['case',
+        ['!', ['global-state', 'diagnostics']], 'none',
         ['<', ['global-state', 'date'], defaultDate], 'none',
         ['>', ['length', ['global-state', 'signals']], 0], 'visible',
         'none',
@@ -5555,6 +5556,9 @@ const makeStyle = () => ({
     tracks: {
       // Values: usage, speed, train_protection, voltage_frequency, maximum_current, power, gauge, loading_gauge, track_class, axle_load, metre_load, operator, owner, routes, passenger_lines, plain
       default: 'usage',
+    },
+    diagnostics: {
+      default: false,
     },
   },
 });
