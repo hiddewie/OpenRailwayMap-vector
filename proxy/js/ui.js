@@ -3299,19 +3299,26 @@ function popupContent(feature, abortController) {
 
             const popupList = createDomElement('ul', 'popup-content-list', popupValuesContainer);
             value.forEach(group => {
-              const color = group[list.colorProperty]
+              const color = list.colorProperty && group[list.colorProperty]
               const label = group[list.labelProperty]
-              const routeId = group[list.routeIdProperty]
+              const description = list.descriptionProperty && group[list.descriptionProperty]
+              const routeId = list.routeIdProperty && group[list.routeIdProperty]
 
-              const popupListItem = createDomElement('li', routeId ? 'link-item' : '', popupList);
+              const popupListItem = createDomElement('li', `${routeId ? 'link-item ' : ''}${description ? 'link-description' : ''}`, popupList);
 
               if (color) {
                 const itemColor = createDomElement('span', 'color-marker', popupListItem);
                 itemColor.style.backgroundColor = color;
               }
               if (label) {
-                const itemLabel = createDomElement('span', undefined, popupListItem);
+                const itemLabel = createDomElement('span', 'item-label', popupListItem);
                 itemLabel.innerHTML = label;
+              }
+              if (description) {
+                popupListItem.title = description;
+
+                const descripitonLabel = createDomElement('span', 'item-tooltip', popupListItem);
+                descripitonLabel.title = description;
               }
 
               if (routeId) {

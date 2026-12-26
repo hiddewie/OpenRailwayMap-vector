@@ -1280,6 +1280,7 @@ const features = {
         list: {
           colorProperty: 'color',
           labelProperty: 'label',
+          descriptionProperty: 'description',
         },
       },
     },
