@@ -3294,63 +3294,51 @@ const sourceLayers = {
         key: [
           'railway',
           'feature0',
-          'category0',
         ],
         matchKeys: [
           [
             'railway',
             'feature1',
-            'category1',
           ],
           [
             'railway',
             'feature2',
-            'category2',
           ],
           [
             'railway',
             'feature3',
-            'category3',
           ],
           [
             'railway',
             'feature4',
-            'category4',
           ],
           [
             'railway',
             'feature5',
-            'category5',
           ],
           [
             'railway',
             'feature6',
-            'category6',
           ],
           [
             'railway',
             'feature7',
-            'category7',
           ],
           [
             'railway',
             'feature8',
-            'category8',
           ],
           [
             'railway',
             'feature9',
-            'category9',
           ],
           [
             'railway',
             'feature10',
-            'category10',
           ],
           [
             'railway',
             'feature11',
-            'category11',
           ],
         ],
         features: signal_features
@@ -3482,7 +3470,7 @@ const sourceLayers = {
             feature0: `general/signal-unknown-${type}`,
             category0: category,
             railway: 'signal',
-            type: 'line',
+            type: null,
             azimuth: null,
             deactivated0: false,
             direction_both: false,

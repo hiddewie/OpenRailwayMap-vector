@@ -2454,7 +2454,7 @@ class LegendControl {
         Object.entries(legendData.sourceLayers)
           .map(([sourceLayer, sections]) => [sourceLayer,
             Object.entries(sections)
-              .filter(([section, {mapState}]) => Object.keys(mapState || {}).every(key => mapGlobalState[key] === mapState[key]))
+              .filter(([section, {mapState}]) => Object.keys(mapState || {}).every(key => Array.isArray(mapGlobalState[key]) ? mapGlobalState[key].includes(mapState[key]) : mapGlobalState[key] === mapState[key]))
               .map(([section, _]) => section)])
       )
 
