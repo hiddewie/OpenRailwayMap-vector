@@ -777,6 +777,18 @@ jsonpath "$.properties['railway:signal:speed_limit_distant:speed']" count == 2
 jsonpath "$.properties['railway:signal:speed_limit_distant:speed'][0]" == "?"
 jsonpath "$.properties['railway:signal:speed_limit_distant:speed'][1]" == "off"
 
+# Unknown signal
+GET {{base_url}}/feature/openrailwaymap_signals/railway_signals/2071478980
+HTTP 200
+Content-Type: application/json
+[Asserts]
+jsonpath "$.properties.osm_id" == 2071478980
+jsonpath "$.properties.feature0" == "general/signal-unknown-combined"
+jsonpath "$.properties.diagnostics" count == 1
+jsonpath "$.properties.diagnostics[0].label" == "Unknown signal"
+jsonpath "$.properties.diagnostics[0].color" == "red"
+jsonpath "$.properties.diagnostics[0].description" == "This signal has an unknown feature. Signal features are determined by the tagging rules implemented in OpenRailwayMap. Verify the tagging in OpenStreetMap, or create an issue for OpenRailwayMap to implement the signal tagging and show this signal feature as an icon."
+
 # Turntable
 GET {{base_url}}/feature/openrailwaymap_points_of_interest/points_of_interest/way-16109013
 HTTP 200
