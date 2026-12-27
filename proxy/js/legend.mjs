@@ -2517,23 +2517,23 @@ const sourceLayers = {
         tracks: 'voltage_frequency',
       },
       key: [],
-      features: [
-        {
-          legend: 'Railway line (historical)',
-          type: 'line',
-          minzoom: 5,
-          properties: {
-            class: 'railway',
-            type: 'rail',
-            usage: 'main',
-            service: null,
-            tunnel: 0,
-            bridge: 0,
-            ref: 'H1',
-            name: 'H1 Name',
-          },
+      features: electrificationLegends.voltageFrequency.map(({legend, voltage, frequency}) => ({
+        legend,
+        type: 'line',
+        properties: {
+          class: 'railway',
+          type: 'rail',
+          usage: 'main',
+          service: null,
+          tunnel: 0,
+          bridge: 0,
+          ref: null,
+          name: null,
+          voltage: String(voltage),
+          frequency: String(frequency),
+          electrification: 'rail',
         },
-      ],
+      })),
     },
     maximum_current: {
       mapState: {
