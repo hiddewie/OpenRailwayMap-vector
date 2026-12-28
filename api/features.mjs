@@ -732,6 +732,18 @@ const features = {
       electrified: {
         name: 'Electrified',
       },
+      voltage: {
+        name: 'Voltage',
+        format: {
+          template: '%d V',
+        },
+      },
+      frequency: {
+        name: 'Frequency',
+        format: {
+          template: '%s Hz',
+        },
+      },
       start_date: {
         name: 'Since',
       },
