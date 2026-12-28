@@ -35,6 +35,8 @@ const localizationDisabledControl =  document.getElementById('localizationDisabl
 const localizationAutomaticControl =  document.getElementById('localizationAutomatic');
 const localizationCustomControl =  document.getElementById('localizationCustom');
 const localizationCustomLanguageControl =  document.getElementById('localizationCustomLanguage');
+const diagnosticsDisabledControl =  document.getElementById('diagnosticsDisabled');
+const diagnosticsEnabledControl =  document.getElementById('diagnosticsEnabled');
 const backgroundMapContainer = document.getElementById('background-map');
 const newsBackdrop = document.getElementById('news-backdrop');
 const newsContent = document.getElementById('news-content');
@@ -359,6 +361,13 @@ function showConfiguration(tab) {
     localizationCustomLanguageControl.disabled = false;
   }
   localizationCustomLanguageControl.value = configuration.localizationCustomLanguage ?? locale.language;
+
+  const diagnostics = configuration.diagnostics ?? defaultConfiguration.diagnostics;
+  if (diagnostics) {
+    diagnosticsEnabledControl.checked = true;
+  } else {
+    diagnosticsDisabledControl.checked = true;
+  }
 
   configurationBackdrop.style.display = 'block';
 }
@@ -1183,6 +1192,14 @@ function customLocalization(language) {
   languageControl.selectLanguage(configuredLanguage());
 }
 
+function onDiagnosticsChange(diagnostics) {
+  updateConfiguration('diagnostics', diagnostics);
+
+  if (map.loaded()) {
+    map.setGlobalStateProperty('diagnostics', diagnostics);
+  }
+}
+
 function configuredLanguage() {
   const localization = configuration.localization ?? defaultConfiguration.localization;
   if (localization === 'automatic') {
@@ -1525,6 +1542,7 @@ const defaultConfiguration = {
   localization: 'automatic',
   legendConfiguration: 'all',
   legendCountry: null,
+  diagnostics: false,
 };
 let configuration = readConfiguration(localStorage);
 configuration = migrateConfiguration(localStorage, configuration);
@@ -1574,6 +1592,7 @@ const map = new maplibregl.Map({
     showConstructionInfrastructure: ['construction', 'construction-proposed'].includes(configuration.futureInfrastructure ?? defaultConfiguration.futureInfrastructure),
     showProposedInfrastructure: (configuration.futureInfrastructure ?? defaultConfiguration.futureInfrastructure) === 'construction-proposed',
     hillshade: configuration.backgroundHillShade ?? defaultConfiguration.backgroundHillShade,
+    diagnostics: configuration.diagnostics ?? defaultConfiguration.diagnostics,
     ...selectedStyle,
   },
   ...(configuration.view || defaultConfiguration.view),
@@ -2435,7 +2454,7 @@ class LegendControl {
         Object.entries(legendData.sourceLayers)
           .map(([sourceLayer, sections]) => [sourceLayer,
             Object.entries(sections)
-              .filter(([section, {mapState}]) => Object.keys(mapState || {}).every(key => mapGlobalState[key] === mapState[key]))
+              .filter(([section, {mapState}]) => Object.keys(mapState || {}).every(key => Array.isArray(mapGlobalState[key]) ? mapGlobalState[key].includes(mapState[key]) : mapGlobalState[key] === mapState[key]))
               .map(([section, _]) => section)])
       )
 
@@ -2932,6 +2951,9 @@ function popupContent(feature, abortController) {
     if (supportsLocalization && language) {
       url.searchParams.set('lang', language)
     }
+    if (configuration.diagnostics ?? defaultConfiguration.diagnostics) {
+      url.searchParams.set('diagnostics', true)
+    }
 
     return fetch(url, {
       signal: abortController.signal,
@@ -3299,19 +3321,26 @@ function popupContent(feature, abortController) {
 
             const popupList = createDomElement('ul', 'popup-content-list', popupValuesContainer);
             value.forEach(group => {
-              const color = group[list.colorProperty]
+              const color = list.colorProperty && group[list.colorProperty]
               const label = group[list.labelProperty]
-              const routeId = group[list.routeIdProperty]
+              const description = list.descriptionProperty && group[list.descriptionProperty]
+              const routeId = list.routeIdProperty && group[list.routeIdProperty]
 
-              const popupListItem = createDomElement('li', routeId ? 'link-item' : '', popupList);
+              const popupListItem = createDomElement('li', `${routeId ? 'link-item ' : ''}${description ? 'link-description' : ''}`, popupList);
 
               if (color) {
                 const itemColor = createDomElement('span', 'color-marker', popupListItem);
                 itemColor.style.backgroundColor = color;
               }
               if (label) {
-                const itemLabel = createDomElement('span', undefined, popupListItem);
+                const itemLabel = createDomElement('span', 'item-label', popupListItem);
                 itemLabel.innerHTML = label;
+              }
+              if (description) {
+                popupListItem.title = description;
+
+                const descripitonLabel = createDomElement('span', 'item-tooltip', popupListItem);
+                descripitonLabel.title = description;
               }
 
               if (routeId) {

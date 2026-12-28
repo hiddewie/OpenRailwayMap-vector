@@ -1129,6 +1129,7 @@ const features = {
         name: 'Derailer',
       },
     },
+    diagnosticsProperty: 'diagnostics',
     properties: {
       feature0: {
         name: 'Primary signal',
@@ -1274,6 +1275,14 @@ const features = {
       description: {
         name: 'Description',
         paragraph: true,
+      },
+      diagnostics: {
+        name: 'Diagnostics',
+        list: {
+          colorProperty: 'color',
+          labelProperty: 'label',
+          descriptionProperty: 'description',
+        },
       },
     },
   },

@@ -36,6 +36,17 @@ RUN --mount=type=bind,source=import/sql/operators.sql.mjs,target=operators.sql.m
   node operators.sql.mjs \
     > /build/operators.sql
 
+FROM node:24-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 AS build-diagnostics
+
+WORKDIR /build
+
+RUN npm install yaml
+
+RUN --mount=type=bind,source=import/sql/diagnostics.sql.mjs,target=diagnostics.sql.mjs \
+  --mount=type=bind,source=features/diagnostics.yaml,target=diagnostics.yaml \
+  node diagnostics.sql.mjs \
+    > /build/diagnostics.sql
+
 FROM debian:trixie-slim@sha256:cedb1ef40439206b673ee8b33a46a03a0c9fa90bf3732f54704f99cb061d2c5a AS test
 
 # https://serverfault.com/questions/949991/how-to-install-tzdata-on-a-ubuntu-docker-image
@@ -93,6 +104,9 @@ COPY --from=build-signals \
 
 COPY --from=build-operators \
   /build/operators.sql sql/operators.sql
+
+COPY --from=build-diagnostics \
+  /build/diagnostics.sql sql/diagnostics.sql
 
 ENTRYPOINT ["/openrailwaymap/docker-startup.sh"]
 

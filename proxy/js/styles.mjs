@@ -3758,6 +3758,42 @@ const layers = [
     },
   },
 
+  // Diagnostics
+
+  {
+    id: 'diagnostics_signals',
+    type: 'circle',
+    minzoom: 13,
+    source: 'openrailwaymap_signals',
+    'source-layer': 'railway_signals',
+    filter: ['all',
+      ['any',
+        ...signalFeatureIndices.map(featureIndex => ['all',
+          ['!=', ['get', `feature${featureIndex}`], null],
+          ['in', ['get', `category${featureIndex}`], ['global-state', 'signals']],
+        ]),
+      ],
+      ['get', 'has_diagnostics'],
+    ],
+    paint: {
+      'circle-radius': 16,
+      'circle-color': 'transparent',
+      'circle-opacity': 0.8,
+      'circle-stroke-width': 3,
+      'circle-stroke-color': 'red',
+      'circle-blur': 0.25,
+    },
+    layout: {
+      'visibility': ['case',
+        ['!', ['global-state', 'diagnostics']], 'none',
+        ['<', ['global-state', 'date'], defaultDate], 'none',
+        ['>', ['length', ['global-state', 'signals']], 0], 'visible',
+        'none',
+      ],
+    },
+  },
+
+
   // Stations
 
   {
@@ -5520,6 +5556,9 @@ const makeStyle = () => ({
     tracks: {
       // Values: usage, speed, train_protection, voltage_frequency, maximum_current, power, gauge, loading_gauge, track_class, axle_load, metre_load, operator, owner, routes, passenger_lines, plain
       default: 'usage',
+    },
+    diagnostics: {
+      default: false,
     },
   },
 });

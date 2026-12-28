@@ -132,9 +132,11 @@ async def feature_source_layer(
         id: str,
         layer: str | None = None,
         lang: Annotated[str | None, Query()] = None,
+        diagnostics: Annotated[bool | None, Query()] = False,
 ):
     api = FeatureAPI(app.state.database, WikidataAPI(app.state.http_client))
-    response = await api(source=source, layer=layer, id=id, lang=lang)
+    print(diagnostics)
+    response = await api(source=source, layer=layer, id=id, lang=lang, diagnostics=diagnostics is not None and diagnostics)
 
     if response is None:
         raise HTTPException(status_code=404, detail="Feature not found")

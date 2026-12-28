@@ -3350,11 +3350,13 @@ const sourceLayers = {
               country: feature.country,
               properties: {
                 feature0: iconFeature.icon,
+                category0: category,
                 railway: 'signal',
                 type: 'line',
                 azimuth: null,
                 deactivated0: false,
                 direction_both: false,
+                has_diagnostics: false,
               },
               variants: iconFeature.variants.map(variant => ({
                 legend: variant.legend,
@@ -3373,11 +3375,13 @@ const sourceLayers = {
           type: 'point',
           properties: {
             feature0: 'general/invisible',
+            category0: 'main',
             railway: 'signal',
             type: 'line',
             azimuth: 135.5,
             deactivated0: false,
             direction_both: false,
+            has_diagnostics: false,
           },
           variants: [
             {
@@ -3393,11 +3397,13 @@ const sourceLayers = {
           type: 'point',
           properties: {
             feature0: 'de/ks-combined',
+            category0: 'main',
             railway: 'signal',
             type: 'line',
             azimuth: null,
             deactivated0: true,
             direction_both: false,
+            has_diagnostics: false,
           },
         },
       ],
@@ -3462,15 +3468,41 @@ const sourceLayers = {
           type: 'point',
           properties: {
             feature0: `general/signal-unknown-${type}`,
+            category0: category,
+            railway: 'signal',
+            type: null,
+            azimuth: null,
+            deactivated0: false,
+            direction_both: false,
+            has_diagnostics: false,
+          },
+        })),
+      }]),
+    ),
+    diagnostics: {
+      mapState: {
+        diagnostics: true,
+      },
+      key: [
+        'has_diagnostics'
+      ],
+      features: [
+        {
+          legend: 'diagnostics',
+          type: 'point',
+          properties: {
+            feature0: 'general/signal-unknown',
+            category0: 'main',
             railway: 'signal',
             type: 'line',
             azimuth: null,
             deactivated0: false,
             direction_both: false,
+            has_diagnostics: true,
           },
-        })),
-      }]),
-    ),
+        },
+      ],
+    },
   },
 
   // POIs

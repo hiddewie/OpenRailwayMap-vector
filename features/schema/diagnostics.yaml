@@ -1,0 +1,19 @@
+"$id": "https://openrailwaymap.app/schema/diagnostics.yaml"
+type: object
+properties:
+  diagnostics:
+    type: object
+    description: The diagnostic, the key is used in the diagnostics of map features
+    additionalProperties:
+      type: object
+      properties:
+        title:
+          type: string
+          description: The title of the diagnostic to be shown in lists
+        description:
+          type: string
+          description: The description of the diagnostic, can be shown in a tooltip for additional information.
+      additionalProperties: false
+  $schema:
+    type: string
+additionalProperties: false
