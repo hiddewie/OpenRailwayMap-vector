@@ -87,7 +87,7 @@ RETURN (
             AND service IS NULL
             AND (
               feature IN ('rail', 'ferry') AND usage IN ('main', 'branch', 'industrial')
-                OR (feature = 'light_rail' AND usage IN ('main', 'branch'))
+                OR (feature IN ('light_rail', 'subway') AND usage IN ('main', 'branch'))
             )
         WHEN z < 11 THEN
           state IN ('present', 'construction', 'proposed')
