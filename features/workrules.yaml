@@ -208,6 +208,10 @@ workrules:
     country: 'SE'
     value: 'SE:S'
 
+  - name: 'Museibanornas Riksorganisations modell för säkerhetsordning'
+    country: 'SE'
+    value: 'SE:MRO'
+
   # --- US --- #
 
   - name: 'CSX Transportation'
