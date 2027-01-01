@@ -8,19 +8,23 @@ const radio = yaml.parse(fs.readFileSync('features/radio.yaml', 'utf8'))
 
 const defaultDate = (new Date()).getFullYear();
 /**
+ * Pitch angle under which the view will be considered pitched.
+ */
+const pitchedViewAngle = 30;
+/**
  * Maximum view angle for which a feature will be shown on the map using a pitched view, in degrees.
  */
 const pitchedVisibleAngle = 75;
 
 const filterPitchedFeatures = (azimuthProperty) =>
   ['any',
-    ['==', ['global-state', 'pitched'], false],
+    ['<', ['pitch'], pitchedViewAngle],
     ['all',
       ['!=', ['get', azimuthProperty], null],
       ['let', 'diff',
         ['%',
           ['+',
-            ['-', ['get', azimuthProperty], ['global-state', 'bearing']],
+            ['-', ['get', azimuthProperty], ['bearing']],
             540,
           ],
           360,
@@ -4223,7 +4227,7 @@ const layers = [
     layout: {
       'visibility': ['case',
         ['<', ['global-state', 'date'], defaultDate], 'none',
-        ['==', ['global-state', 'pitched'], false], 'none',
+        ['<', ['pitch'], pitchedViewAngle], 'none',
         ['>', ['length', ['global-state', 'signals']], 0], 'visible',
         'none',
       ],
@@ -4275,7 +4279,7 @@ const layers = [
         ['<', ['global-state', 'date'], defaultDate], 'none',
         ['all',
           ['>', ['length', ['global-state', 'signals']], 0],
-          ['==', ['global-state', 'pitched'], false],
+          ['<', ['pitch'], pitchedViewAngle],
         ], 'visible',
         'none',
       ],
@@ -4351,7 +4355,7 @@ const layers = [
               ], // Offset from previous icons
               2 * featureIndex, // Gap of 2 pixels for halo and spacing
               ['case',
-                ['==', ['global-state', 'pitched'], false],
+                ['<', ['pitch'], pitchedViewAngle],
                 ['case',
                   ['all',
                     ['in', ['get', 'railway'], ['literal', ['derail', 'buffer_stop']]],
@@ -4428,7 +4432,7 @@ const layers = [
             ], // Offset from previous icons
             2 * featureIndex, // Gap of 2 pixels for halo and spacing
             ['case',
-              ['==', ['global-state', 'pitched'], false],
+              ['<', ['pitch'], pitchedViewAngle],
                ['case',
                 ['all',
                   ['in', ['get', 'railway'], ['literal', ['derail', 'buffer_stop']]],
@@ -4506,12 +4510,12 @@ const layers = [
       'text-font': font.regular,
       'text-size': 9,
       'text-anchor': ['case',
-        ['==', ['global-state', 'pitched'], false], 'top',
+        ['<', ['pitch'], pitchedViewAngle], 'top',
         'bottom',
       ],
       'text-offset': ['interpolate', ['linear'],
         ['case',
-          ['==', ['global-state', 'pitched'], false],
+          ['<', ['pitch'], pitchedViewAngle],
           ['+',
             ['case',
               // First visible icon
@@ -5514,12 +5518,6 @@ const makeStyle = () => ({
     },
     theme: {
       default: 'light',
-    },
-    bearing: {
-      default: null,
-    },
-    pitched: {
-      default: false,
     },
     stationLowZoomLabel: {
       default: 'label',
