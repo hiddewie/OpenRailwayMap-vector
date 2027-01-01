@@ -6836,7 +6836,7 @@ features:
     tags:
       - { tag: 'railway:signal:electricity', any: [ 'ES-RCF:FI14A', 'ES-RCF:FI14B' ] }
       - { tag: 'railway:signal:electricity:form', value: 'sign' }
-      - { tag: 'railway:signal:electricity:type', value: 'end_of_catenaxy' }
+      - { tag: 'railway:signal:electricity:type', value: 'end_of_catenary' }
 
   - description: Cierre parcial del regulador
     country: ES
