@@ -6733,13 +6733,13 @@ features:
   - description: Señal avanzada tipo Adif de 4 focos
     country: ES
     icon:
-      - default: 'es/Adif-FF-4'
+      - default: 'es/Adif-FF-4-naranja'
       - match: 'railway:signal:distant:states'
         cases:
-          - { any: ['ES-RCF:FF1A', 'ES-RCF:FF2', 'ES-RCF:FF3A'], value: 'es/4-FF1A' }
-          - { any: ['ES-RCF:FF5A', 'ES-RCF:FF6'], value: 'es/4-FF5A' }
-        default: 'es/4-FF1A'
-    exampleIcon: 'es/Adif-4'
+          - { any: ['ES-RCF:FF1A', 'ES-RCF:FF2', 'ES-RCF:FF3A'], value: 'es/4-FF3A' }
+          - { any: ['ES-RCF:FF5A', 'ES-RCF:FF6'], value: 'es/4-FF8' }
+        default: 'es/4-FF3A'
+    exampleIcon: 'es/Adif-4-naranja'
     tags:
       - { tag: 'railway:signal:distant', value: 'ES-RCF:FF' }
       - { tag: 'railway:signal:distant:shape', value: 'ES-Adif:4' }
