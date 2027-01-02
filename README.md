@@ -67,7 +67,7 @@ The [deployment documentation](deployment/README.md) describes how the OpenRailw
 
 ## License
 
-Copyright © 2024–2025 Hidde Wieringa
+Copyright © 2024–2027 Hidde Wieringa
 
 The [original map style (CartoCSS)](https://github.com/OpenRailwayMap/OpenRailwayMap-CartoCSS/)
 is copyright © 2017–2019 Michael Reichert
